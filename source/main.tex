@@ -1,0 +1,677 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=25mm,bottom=26mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,graphicx,xcolor}
+\usepackage{hyperref}
+\definecolor{accent}{HTML}{145958}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+  pdftitle={At most 85 Nash equilibria in a nondegenerate 6 by 6 bimatrix game},
+  pdfauthor={Shicheng Cao},pdfsubject={Game theory and convex polytopes}}
+\urlstyle{same}
+\pagestyle{myheadings}
+\markright{\small Shicheng Cao\hfill Vertex deletion and Nash equilibria\qquad}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{0pt plus 0.8pt}
+\setlength{\emergencystretch}{1.6em}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 2pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Sel}{\mathcal S}
+\newcommand{\Fac}{\mathcal F}
+\newcommand{\miss}{\mathcal T}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\dd}{\setminus}
+% Replace the next two lines only if the affiliation or contact details change.
+\newcommand{\affiliation}{Independent Researcher}
+\newcommand{\contact}{\href{mailto:berserkerorlando@gmail.com}{berserkerorlando@gmail.com}%
+\enspace$\cdot$\enspace\href{mailto:scao0035@student.monash.edu}{scao0035@student.monash.edu}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\Large\bfseries\boldmath At most 85 Nash equilibria in a nondegenerate\\[3pt]
+ \(6\times6\) bimatrix game\par}
+\vspace{12pt}
+{\large Shicheng Cao\par}
+\vspace{3pt}
+{\small \affiliation\par}\vspace{2pt}{\small\contact\par}
+\vspace{5pt}
+{\small December 2026\par}
+\end{center}
+\begin{abstract}
+A nondegenerate two-player game with six pure strategies per player has
+at most 85 Nash equilibria. The proof counts facets exposed by deleting
+a vertex from a simplicial six-polytope. A missing triangle can become a
+face under at most four individual deletions. Each triangle restored four times forces a distinct facet to be excluded. The two counts give a first
+bound of 88 complementary pairs, including the artificial pair. Equality
+would partition twelve labels into classes of five. We also show that
+75 equilibria are optimal in a family obtained by allowing simultaneous
+local changes to one cyclic polar, with the other polar unrestricted.
+Neither argument requires a classification of polytopes or a computer search.
+\end{abstract}
+
+\section{The bounds}
+
+Write $M(6,6)$ for the largest number of Nash equilibria of a
+nondegenerate $6\times6$ bimatrix game. Nondegeneracy means that against
+a mixed strategy supported on $k$ pure strategies the opponent has at most
+$k$ pure best responses. We count distinct strategy pairs, including
+pure equilibria.
+
+The construction of von Stengel~\cite{vS} gives 75 equilibria, exceeding
+the 63 in the coordination game. The upper bound obtained by counting
+all vertices of one best-response polytope is 111, as recorded, for
+example, by Ickstadt, Theobald and Tsigaridas~\cite{ITT}. We obtain the following bound.
+\begin{theorem}\label{thm:main}
+Every nondegenerate $6\times6$ bimatrix game has at most 85 Nash
+equilibria. In particular, $75\le M(6,6)\le85$.
+\end{theorem}
+
+The gap in the vertex count comes from compatibility with the second
+polytope. Among the six-element facets of one polar, at most two
+contained in any given seven labels can take part in equilibria.
+Our main step is to count this restriction with multiplicities produced
+by deleting vertices. A triangle that fails to be a face can increase the
+resulting capacity, but only at a cost elsewhere in the same polytope.
+
+Ickstadt, Theobald and von Stengel~\cite[Theorem~6]{ITvS26} proved
+optimality of the swap labeling for two dual cyclic polytopes in the
+$6\times n$ case with $n$ even. Their obstruction count already uses just
+the six-dimensional member for the upper bound. In
+Section~\ref{sec:cyclic} we give a different covering argument at $n=6$
+that survives a family of simultaneous four-to-three replacements.
+
+Once both polars have twelve vertices, the proof separates two cases.
+If one polar has complete graph, Sections~\ref{sec:delete} and~\ref{sec:equality}
+use the deletion count on that side alone. If both graphs have missing
+edges, Section~\ref{sec:missing} compares the vertex figures at a
+single label on the two sides. In particular, the proof uses the index
+property underlying the stable-set bound of \cite{ITvS} but does not
+require the classification used there for the $5\times5$ problem.
+
+\newpage
+\section{Complementary facets}
+
+Add a constant to every entry of each player's payoff matrix so
+that both matrices $A,B$ are strictly positive. This preserves best
+responses. The best-response polytopes are
+\[
+ P=\{x\in\R^6:x\ge0,\ B^{\mathsf T}x\le\mathbf1\},\qquad
+ Q=\{y\in\R^6:y\ge0,\ Ay\le\mathbf1\}.
+\]
+Write $\Omega$ for the twelve labels, one for each pure strategy of
+each player. A row label means a zero coordinate in $P$ or a tight
+payoff inequality in $Q$. A column label has the reverse convention.
+
+We recall the labeled-polytope correspondence and the index property
+from \cite[Sections 2--5, in particular Theorem~2 and Lemma~5]{ITvS}.
+Both polytopes are bounded, full-dimensional and simple. For example,
+a point of $P$ with support size $k>0$ has $6-k$ zero coordinates
+and at most $k$ tight payoff inequalities, by nondegeneracy after
+normalization. The origin has six tight labels. At a vertex
+there must be six linearly independent tight constraints, so each
+tight label there defines a facet. The same holds in $Q$. In particular,
+every label tight anywhere defines a facet, since it is also tight
+at a vertex.
+
+Complementary label sets at a pair of vertices give an equilibrium after
+normalization, with the sole exception of the artificial pair $(0,0)$.
+If either vector is zero, complementarity forces the other to be
+zero as well. Otherwise each strategy used has payoff one in the
+unnormalized coordinates and all other payoffs are at most one. Conversely, for mixed strategies $\bar x,\bar y$ in equilibrium,
+take $x=\bar x/(\bar x^{\mathsf T}B\bar y)$ and
+$y=\bar y/(\bar x^{\mathsf T}A\bar y)$. Every label is then tight
+on at least one side. Since each side admits at most six tight labels,
+both points lie on six facets, hence are vertices by simplicity.
+
+The equilibrium vertices on either side are partitioned by index into two stable sets of equal
+size, counting the artificial pair. Thus their total $N$ is even, and
+there are $N-1$ Nash equilibria.
+
+Translate interior points of $P,Q$ to the origin and let $K,L$ denote
+their polars. Both are simplicial six-polytopes. They have at most twelve vertices each, as some
+inequalities can be redundant. A vertex of $P$ corresponds to a facet
+of $K$ on exactly its six tight labels, and likewise for $Q$ and $L$. Identify a facet with its
+set of vertex labels. Write $\Fac(K)$ for the facet set and put
+\[
+ \Sel_K=\{F\in\Fac(K):\Omega\dd F\in\Fac(L)\}.
+\]
+Complementation gives a bijection $\Sel_K\longleftrightarrow\Sel_L$,
+and both sets have size $N$. Members of $\Sel_K$ are called
+\emph{selected}. Their adjacency graph, with adjacency along a ridge
+(a face of codimension two), is bipartite by the index property.
+
+For a seven-element subset $W$ of $\Omega$ let $m_W$ be the number of
+selected facets of $K$ contained in $W$. Then
+\begin{equation}\label{eq:capacity}
+ m_W\le2.
+\end{equation}
+In fact their complementary facets all contain the five labels of
+$\Omega\dd W$. If such a facet exists, those five labels form a ridge
+of $L$, incident to exactly two facets. This is the clique obstruction
+in \cite[Corollary~1]{ITvS}. The next two sections use
+\eqref{eq:capacity} alone for an arbitrary family $\Sel\subseteq\Fac(K)$
+of size $N$, without requiring that it come from a game.
+
+\section{Counting newly exposed facets}\label{sec:delete}
+
+Suppose throughout this section and the next that $K$ has twelve
+vertices and complete graph. Perturb the vertices into general affine
+position, so any seven are affinely independent. We can do this
+without changing the labeled facets. Old facets persist because their
+supporting inequalities at all other vertices are strict. Every ridge
+of an old facet still has both its incident facets, so connectedness
+of the facet adjacency graph excludes any additional facets.
+
+\subsection{A partition for each deletion}
+
+Write $K_{-i}$ for the convex hull after deleting vertex $i$.
+A facet $Y$ of $K_{-i}$ is \emph{new} if it is not a facet of $K$.
+Its hyperplane strictly separates $i$ from all remaining vertices
+outside $Y$. Let $B_i$ count these new facets and put $B_*=\sum_i B_i$.
+For each seven-set $W$, write $b_W$ for the number of $i\in W$ for
+which $W\dd\{i\}$ is new after deleting $i$. We call these $i$ the
+\emph{separating omissions} of $W$, and $b_W$ its weight. Thus $B_*=\sum_W b_W$.
+
+\begin{lemma}\label{lem:partition}
+For each $i$, the groups
+\[
+ \{F\in\Fac(K):F\subset Y\cup\{i\}\},
+ \qquad Y\text{ new in }K_{-i},
+\]
+partition the facets containing $i$, allowing empty groups. Consequently,
+\begin{equation}\label{eq:weight}
+ \sum_{W\supset F}b_W=6 \quad(F\in\Fac(K)),\qquad
+ 6N=\sum_W b_W m_W\le 2 B_* .
+\end{equation}
+All sums over $W$ run over seven-sets.
+\end{lemma}
+
+\begin{proof}
+Every member of the group contains $i$, since $Y$ itself is not an
+old facet. For an old facet $F$ containing $i$, the ridge
+$F\dd\{i\}$ remains a ridge after deletion. Its other original facet
+avoids $i$ and persists. The second facet after deletion must be new,
+and is the unique $Y$ indexing a group containing $F$. This proves the
+partition. Count the six choices of $i\in F$ to get the first identity,
+then sum it over the selected facets and apply \eqref{eq:capacity}.
+\end{proof}
+
+\subsection{Missing triangles}
+
+A \emph{missing triangle} is a triple $T$ of vertices that does not span
+a face. Let $\miss$ be the family of these triples and $s=|\miss|$.
+A vertex $i\notin T$ \emph{restores} $T$ if $T$ is a face of $K_{-i}$.
+Let $r(T)$ be the number of such vertices.
+
+\begin{lemma}\label{lem:count}
+With $V=|\Fac(K)|$ one has
+\begin{equation}\label{eq:count}
+ V=112-s,\qquad B_*=252+\sum_{T\in\miss}\bigl(r(T)-3\bigr).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $f_j$ for the number of $j$-dimensional faces. For a simplicial six-polytope,
+$f_5=f_2-2f_1+2f_0$. For completeness, use Euler's equation and
+the sum of Euler's equations over all vertex links,
+\begin{align*}
+ f_0-f_1+f_2-f_3+f_4-f_5&=0,\\
+ 2f_1-3f_2+4f_3-5f_4+6f_5&=2f_0.
+\end{align*}
+Eliminate $f_3,f_4$ using $f_4=3f_5$ from ridge incidence.
+With complete graph on $n$ vertices, the facet count therefore equals
+$\binom n3-2\binom n2+2n$ minus the number of missing triangles.
+The constant is 112 for $n=12$ and 77 for $n=11$.
+
+All old faces avoiding the deleted vertex remain faces, so the graph
+stays complete and no new missing triple can occur. Each $T\in\miss$
+remains missing after exactly $9-r(T)$ deletions. The twelve deleted
+polytopes thus have $12\cdot77-\sum_T(9-r(T))$ facets in total.
+Each old facet is counted six times. Subtracting $6V$ proves the claim.
+\end{proof}
+
+\begin{lemma}\label{lem:restore}
+Every missing triangle has $r(T)\le4$. If $r(T)=4$ and $R$ is its
+set of restoring vertices, then $U=T\cup R$ satisfies $b_U=4$.
+The facets contained in $U$ are exactly $U\dd\{t\}$ for $t\in T$.
+\end{lemma}
+
+\begin{proof}
+Translate a point of the affine hull of $T$ to zero and quotient by
+the two-dimensional direction space of that hull. The other nine
+vertices give vectors $w_j$ in dimension four. Every four are linearly
+independent by general position. A strictly positive linear functional
+on these vectors would expose $T$. Thus zero lies in their convex hull
+by strict separation.
+
+Call a set of labels a minimal support if the convex hull of its vectors contains zero and no proper subset has this property. Every minimal support has exactly five elements by
+Carath\'eodory's theorem and linear independence. The restoring labels
+are precisely the intersection of all minimal supports.
+
+Fix a minimal support $A$ with $\sum_{j\in A}\lambda_jw_j=0$ and all
+$\lambda_j>0$. For $c$ outside $A\cup T$, express $-w_c$ as a linear
+combination of the $w_j$ for $j\in A$. Add a multiple of
+$(\lambda_j)_{j\in A}$ to the coefficient vector so that the smallest
+new coefficient is zero. All others are positive, as two zeros would
+yield a dependence on at most four vectors including $w_c$.
+This gives a second minimal support replacing one member of $A$ by
+$c$, and proves $r(T)\le4$.
+
+In case of equality every $c\notin U$ belongs to a minimal support,
+by the replacement just proved. That support must be $R\cup\{c\}$.
+Hence the barycentric coordinates of $c$ on the affine basis $U$
+are negative at all four labels of $R$. They are positive at all
+three labels of $T$. Indeed they are nonzero, and if only one or two
+were positive, the corresponding vertex or edge of $K$ would meet the
+convex hull of the other points of the affine dependence. A face cannot
+do so, by its exposing functional.
+
+For each label in $U$ the corresponding coordinate function is one
+there and zero at the other six labels. Its signs just determined on
+all exterior points prove the two assertions about $U$.
+\end{proof}
+
+\begin{proposition}\label{prop:88}
+Let $\HH=\{T\in\miss:r(T)=4\}$ and $h=|\HH|$. Then
+\begin{equation}\label{eq:twobounds}
+ 3N\le252+h,\qquad N\le112-s-h\le112-2h .
+\end{equation}
+In particular $N\le88$, and $N\le84$ when $h=0$.
+\end{proposition}
+
+\begin{proof}
+The first inequality follows from \eqref{eq:weight} and \eqref{eq:count}.
+Each $T\in\HH$ gives three facets on $U=T\cup R$, of which at least one
+is unselected. The three omissions recover $T$, so these seven-sets are
+distinct. Their facet triples are disjoint, since a shared facet would
+receive weight at least $4+4>6$ in \eqref{eq:weight}. This gives the
+second inequality. Twice the first bound plus the last gives
+$7N\le616$.
+\end{proof}
+
+\section{Why equality at 88 is impossible}\label{sec:equality}
+
+Suppose $N=88$. Equality in \eqref{eq:twobounds} gives $s=h=12$ and
+$V=100$. Every missing triangle has four restorers. Each of the twelve
+facet triples from Lemma~\ref{lem:restore} contains exactly one unselected
+facet, accounting for all twelve unselected facets. Equality in
+\eqref{eq:weight} also gives
+\begin{equation}\label{eq:sat}
+ b_W>0\quad\Longrightarrow\quad m_W=2 .
+\end{equation}
+We show that the twelve four-element sets of restoring labels, counted
+with multiplicity, would have to satisfy incompatible incidence rules.
+
+\subsection{Each label occurs four times}
+
+For a simplicial five-polytope on $n$ vertices and $e$ edges,
+\begin{equation}\label{eq:five}
+ f_4=2e-6n+12 .
+\end{equation}
+Indeed the boundary and vertex-link Euler equations are
+$n-e+f_2-f_3+f_4=2$ and $2e-3f_2+4f_3-5f_4=0$,
+and ridge incidence gives $2f_3=5f_4$.
+
+For a label $i$, let $s_i$ count missing triangles containing $i$
+and let $a_i$ count restoring sets containing $i$. The vertex figure
+of $K$ at $i$ has eleven vertices and $\binom{11}{2}-s_i$ edges.
+By \eqref{eq:five} the number $v_i$ of facets of $K$ through $i$ is
+$56-2s_i$. Deleting $i$ leaves $s-s_i-a_i$ missing triangles,
+so the number of new facets is
+\[
+ B_i=77-s+s_i+a_i-(V-v_i)=21-s_i+a_i.
+\]
+By the partition in Lemma~\ref{lem:partition} and \eqref{eq:sat},
+exactly $2B_i$ facets through $i$ are selected. Thus $v_i-2B_i=14-2a_i$
+are unselected. Each restoring set containing $i$ contributes a distinct
+unselected facet through $i$. Hence $a_i\le14-2a_i$, so $a_i\le4$.
+The sum of the $a_i$ is $4h=48$, forcing $a_i=4$ for every label.
+
+\subsection{Every triple of restoring labels repeats}
+
+Fix $T\in\HH$ with restoring set $R$. Write $U=T\cup R$ and fix $a\in R$.
+We claim that another restoring set has the form
+\begin{equation}\label{eq:exchange}
+ (R\dd\{a\})\cup\{p\}\quad\text{for some }p\notin U.
+\end{equation}
+For every $z\notin U$ put $W_z=(U\dd\{a\})\cup\{z\}$ and let
+$k_z$ count all facets of $K$ contained in $W_z$. We have
+\begin{equation}\label{eq:columns}
+ \sum_{z\notin U} k_z=3,\qquad \sum_{z\notin U} b_{W_z}=3.
+\end{equation}
+For the first identity, any such facet must omit a label $t$ of $T$.
+The ridge $U\dd\{a,t\}$ has one completion by $a$, and its other
+completion must be outside $U$ since $U\dd\{a\}$ contains $T$.
+Conversely every facet counted on the left arises from
+one of these three ridges. Each $t$ thus contributes exactly once.
+
+For the second identity write $z_j$ for the barycentric coordinate of
+$z$ at $j$ in the basis $U$. At the inserted label $z$ in the basis
+$W_z$, the coordinates of $a$ and of another exterior point $p\notin
+U\cup\{z\}$ are $1/z_a<0$ and $p_a/z_a>0$, respectively.
+At any retained $j\in U\dd\{a\}$ their coordinates are
+\[
+ -z_j/z_a \quad\text{and}\quad p_j-z_jp_a/z_a .
+\]
+The first is positive on $T$. For $j\in R\dd\{a\}$ it is negative,
+and the second is negative for all other $p$ precisely when
+$z_j/z_a$ is smallest among the five ratios at $j,a$.
+There are no ties, since equality would put an
+exterior point in the hyperplane of six points of $W_z$. Each of the three retained
+restoring labels therefore contributes once, proving \eqref{eq:columns}.
+
+By \eqref{eq:sat}, every positive $b_{W_z}$ requires $k_z\ge2$.
+Consequently just one $z$ has positive weight, and that weight is three.
+For this $z$, $k_z$ cannot equal three. Otherwise an unselected facet
+in $W_z$ would also lie in a seven-set of weight four from
+Lemma~\ref{lem:restore}, contradicting the weight sum six at that facet.
+Thus $k_z=2$.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.98\linewidth]{transition.pdf}
+\caption{The exchange in \eqref{eq:exchange}, with $R=\{a,b,c,d\}$
+and $T=\{t,u,v\}$. Symbols classify omissions in each row.
+The last row comes from the missing triangle $\{z,u,v\}$.}
+\label{fig:exchange}
+\end{figure}
+
+To see how $p$ in \eqref{eq:exchange} arises, consider the two
+columns in Figure~\ref{fig:exchange} where the symbols change.
+Let $t$ be the unique label of $T$ whose omission from $W_z$ fails
+to give a facet. The coordinate of $a$ at $t$ in this basis is positive,
+so some $p\notin U\cup\{z\}$ has negative coordinate there.
+In the affine dependence expressing $p$ in this basis, the two sign
+classes, including $p$ on the negative side, are
+\[
+ T'=(T\dd\{t\})\cup\{z\},\qquad
+ (R\dd\{a\})\cup\{t,p\}.
+\]
+Indeed the two facet omissions give positive coordinates, and the
+three separating omissions give negative ones. After dividing the
+dependence by the sum of its positive coefficients, the two sides
+express the same point as a convex combination of their respective
+vertices. Thus $T'$ is missing.
+
+\pagebreak[4]
+Each of its four restorers
+must lie in the negative class, since otherwise this obstruction would
+survive deletion. The label $t$ cannot restore $T'$. If it did, the
+seven-set of $T'$ and its four restorers would contain $T$. Yet in
+such a seven-set every triple other than $T'$ lies in one of its three
+facets. This proves \eqref{eq:exchange}.
+
+\subsection{The divisibility contradiction}
+
+Fix $i$ and remove it from the four restoring sets containing it.
+The resulting four triples have the property that each pair in each
+triple occurs in another \emph{distinct} triple, by
+\eqref{eq:exchange} applied while retaining $i$ and that pair.
+Starting with $xyz$, the other three triples must therefore be
+$xyu,xzv,yzw$ with $u,v,w$ outside $\{x,y,z\}$.
+Repeating $xu$ forces $u=v$, and repeating $yu$ forces $u=w$.
+The four triples are exactly the boundary of a tetrahedron.
+
+Join two labels if they occur in a common restoring set. Each vertex
+of this graph has four neighbors and they form a clique, as just
+proved. Each connected component is therefore a complete graph on
+five vertices. This is impossible on twelve vertices. We have shown
+the following purely polytopal bound.
+\begin{proposition}\label{prop:complete}
+Let $K$ be a simplicial six-polytope with complete graph on twelve
+vertices. If at most two members of a family of facets are contained
+in each seven-set, the family has at most 87 members.
+\end{proposition}
+
+\section{Missing labels and edges}\label{sec:missing}
+
+The vertex figure at a vertex has one vertex per incident edge
+and one facet per incident facet. The correspondence of facets preserves
+ridge adjacency.
+
+For games, Proposition~\ref{prop:complete} and evenness of $N$ give
+$N\le86$ whenever \emph{either} polar has complete graph on twelve
+vertices. We treat the remaining cases using elementary restrictions
+on the bipartite subgraphs of vertex figures.
+
+If a label is absent on one side, all selected facets on the other
+side contain it. A vertex figure there has at most eleven vertices,
+hence at most 56 facets by \eqref{eq:five} with $e\le\binom n2$.
+We may therefore suppose that both sides have twelve vertices and
+\emph{both} graphs have a missing edge.
+
+\begin{lemma}\label{lem:four}
+A simple four-polytope with nine facets cannot have a bipartite
+induced subgraph omitting at most two vertices.
+\end{lemma}
+
+\begin{proof}
+First, its graph is not bipartite. Otherwise its dual boundary would
+admit a proper four-coloring by Joswig~\cite[Theorem~4.5]{Joswig}.
+Every facet uses all four colors. A color occurs on at least two
+vertices, since a ridge missing that color has two completions.
+The color class sizes must therefore be $2,2,2,3$. When a class
+has size two, each facet containing one of these vertices has a
+counterpart with the other, by completing the opposite ridge.
+Thus the boundary is the suspension of the link of either vertex
+in that class. This link retains all the other vertices.
+Removing the three size-two classes successively would give
+a zero-sphere on three vertices, which is impossible.
+
+We show that deleting at most two vertices cannot remove the obstruction.
+Fix a two-coloring of the remaining graph with classes $X,Y$.
+In any $k$-regular graph with deleted set $D$, if $a,b$ count edges
+from $D$ to $X,Y$, respectively, counting edges between $X$ and $Y$ gives
+\[
+ k(|X|-|Y|)=a-b.
+\]
+In particular, in a cubic graph with one vertex deleted all three
+neighbors of that vertex have the same color, since $a+b=3$.
+
+At a deleted vertex of the four-polytope, the four incident facets
+each contain three of the four neighbors, omitting a different one.
+A facet avoiding the other deletion forces its three neighbors to be
+monochromatic by the cubic observation. For one deletion, or for two
+nonadjacent deletions, at least two such facets are available at each
+deleted vertex, since three shared facets would put the two vertices
+on an edge. The coloring thus extends over the deletions.
+For adjacent deletions, the three surviving neighbors at each endpoint
+are monochromatic. Their colors must be opposite, since otherwise
+$a-b=\pm6$ for the full four-regular graph. Again the coloring extends,
+contradicting nonbipartiteness.
+\end{proof}
+
+\begin{lemma}\label{lem:link}
+Let $J$ be a simplicial five-polytope and let a family of its facets
+induce a bipartite graph under ridge adjacency.
+\begin{enumerate}
+\item If $J$ has at most ten vertices, the family has size at most 36.
+\item If $J$ has eleven vertices and its graph is incomplete, the
+family has size at most 50.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Let $q$ be the number of missing edges in the graph of $J$ and
+let $D$ be the omitted facets. A degree-nine vertex of $J$ has a
+four-dimensional vertex figure on nine vertices. In its dual simple
+four-polytope the chosen facets through this vertex correspond to a
+bipartite vertex set. By Lemma~\ref{lem:four} this vertex belongs to
+at least three members of $D$.
+
+With at most nine vertices there are at most 30 facets by
+\eqref{eq:five}. With ten there are $42-2q$. If $q\le2$, at least
+$10-2q$ vertices have degree nine, so $5|D|\ge3(10-2q)$.
+For $q=0,1,2$ this leaves at most $36,35,34$ facets, respectively.
+For $q\ge3$ the total is already at most 36.
+
+With eleven vertices there are $56-2q$ facets. For $q=1$ the
+endpoints of the missing edge each have degree nine, and the sets of
+facets through them are disjoint. This forces six omissions. For $q=2$
+at least one vertex has degree nine, forcing three omissions.
+For $q\ge3$ there are at most 50 facets in total.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Suppose both graphs are incomplete on twelve vertices.
+Take an endpoint $i$ of a missing edge in $K$. Its vertex figure
+has at most ten vertices. On $L$ the figure at $i$ has at most ten
+vertices or has eleven and still lacks an edge, since then every
+missing edge of $L$ avoids $i$. On each side the selected facets through
+$i$ induce a bipartite graph in that figure. Each pair uses $i$ once. Lemma~\ref{lem:link} thus gives $N\le36+50=86$.
+Together with the complete-graph and missing-label cases this proves
+the bound after subtracting the artificial pair.
+\end{proof}
+
+\begin{corollary}\label{cor:profile}
+If either polar has twelve vertices and is $3$-neighborly (every triple is a face), the game has
+at most 83 Nash equilibria. If a game has 85 Nash equilibria, then
+on every side with complete graph on twelve vertices one has
+$6\le h\le13$ and $s+h\le26$.
+\end{corollary}
+\begin{proof}
+In the first case $s=h=0$ and Proposition~\ref{prop:88} gives $N\le84$.
+In the second substitute $N=86$ in \eqref{eq:twobounds}.
+\end{proof}
+
+\section{A sharp bound near the cyclic polytope}\label{sec:cyclic}
+
+Label the vertices of $C_6(12)$ in cyclic order by $\mathbb Z/12\mathbb Z$.
+Its facets are exactly the six-sets in which all cyclic runs of consecutive
+labels have even length. Indeed, on the moment curve a hyperplane through
+six points evaluates, up to a nonzero factor, as the polynomial with
+those six simple roots. Its values at the remaining points have constant
+sign precisely when the number of intervening roots is even between
+successive remaining points, including cyclic wraparound.
+
+Put $U_i=\{i,i+1,\ldots,i+6\}$. Its four original facets omit offsets
+$0,2,4,6$. Choose a set $T$ of starts with no consecutive pair on the
+cycle. At each $i\in T$ remove those four facets and insert the three
+six-sets in $U_i$ omitting offsets $1,3,5$. The removed families are
+pairwise disjoint. We include $T=\varnothing$. This is a single round of
+changes of the original facet family. We make no realizability assumption
+on the resulting set system for the stable-set assertion.
+
+\begin{theorem}\label{thm:cyclic}
+Every stable set in the graph of these six-sets, adjacent when they
+share five labels, has size at most 38. If either polar of a
+nondegenerate $6\times6$ game has this facet family up to relabeling,
+the game has at most 75 Nash equilibria. This bound is attained in
+the family.
+\end{theorem}
+
+\begin{proof}
+Write $A_i,\ldots,J_i$ for the translates by $i$ of the representatives
+below. Strings list individual labels before translation.
+\[
+\begin{array}{c@{\quad}l@{\qquad}c@{\quad}l@{\qquad}c@{\quad}l@{\qquad}c@{\quad}l@{\qquad}c@{\quad}l}
+ A&012345&B&012356&C&013456&D&012367&E&013467\\
+ F&014567&G&012378&H&013478&I&014578&J&014589
+\end{array}
+\]
+The single run gives $A$. Runs of lengths four and two give five
+types, one for each possible gap following the longer run.
+For three runs of length two, the cyclic gaps have types
+$(1,1,4),(1,2,3),(1,3,2),(2,2,2)$. These account for all the
+original facets. The translates of $J$ have period four, and all
+other types have period twelve.
+
+For each $i$ use the five cliques
+\begin{align*}
+ K_i&=\{A_i,A_{i+1},B_i,C_i\},\\
+ L_i&=\{B_{i+1},D_i,E_i\}, & R_i&=\{C_i,E_i,F_i\},\\
+ P_i&=\{D_{i+1},G_i,H_i\}, & Q_i&=\{F_{i+7},G_i,I_{i+7}\}.
+\end{align*}
+The five-label intersections can be checked at $i=0$ by translation.
+The first clique is precisely the family removed at a chosen start.
+Each old vertex of type $A$ through $G$ occurs twice, each of type
+$H,I$ once, and those of type $J$ have yet to be covered.
+
+We append sixteen edges so that every old vertex occurs twice,
+requiring the edge $\{H_{i-1},I_{i-1}\}$ for each $i\in T$.
+Mark the required subscripts $i-1$. In each residue class $r$ modulo
+four choose $k_r$ unmarked subscripts with $k_r+k_{r+1}=2$.
+If all classes have an unmarked subscript, take one per class.
+Otherwise a completely marked class has two completely unmarked
+neighboring classes because the marks are nonconsecutive. Choose two
+in each of these neighboring classes and none elsewhere.
+
+For each chosen subscript $j$ append $\{H_j,J_{j-1}\}$ and
+$\{I_j,J_j\}$. For each other subscript append $\{H_j,I_j\}$.
+These are edges by the displayed representatives. Four subscripts
+were chosen, and each $J_r$ now occurs $k_r+k_{r+1}=2$ times.
+We have a list of $60+16=76$ cliques.
+
+\newpage
+
+Let $S$ be a stable set after the replacements and let $u$ be
+the number of inserted vertices in $S$. The three inserted vertices
+at a start form a clique, so $u\le |T|$. Count the occurrences of
+the old vertices of $S$ in the list. Every clique contributes at most
+one, and each $K_i$ with $i\in T$ contributes zero. Each inserted
+vertex of $S$ forces one \emph{additional} zero contribution, as follows.
+
+\begin{itemize}
+\item Omitting offset 5 gives a vertex adjacent to every member of
+$L_i$. Omitting offset 1 does the same for $R_{i-1}$.
+\item Omitting offset 3 gives a vertex adjacent to $D_{i-1}$ and
+$F_i$. If both $L_{i-1}$ and $R_i$ meet $S$, their representatives
+must be $E_{i-1}$ and $E_i$, since $B_i,C_i$ were removed.
+These representatives exclude $H_{i-1}$ and $I_{i-1}$, respectively,
+so the required edge on this pair contributes zero.
+\end{itemize}
+The additional cliques are distinct across starts because the pairs
+of subscripts $\{i-1,i\}$ are disjoint. Therefore
+\[
+ 2(|S|-u)\le76-|T|-u,\qquad 2|S|\le76-|T|+u\le76 .
+\]
+Applying this to each of the two index classes gives $N\le76$.
+The cyclic construction in \cite{vS,ITvS26} realizes 76 complementary
+pairs at $T=\varnothing$.
+\end{proof}
+
+At 75 Nash equilibria each index class must use one inserted vertex at every
+modified start. Thus any game exceeding 75 equilibria would have to
+avoid the entire family of Theorem~\ref{thm:cyclic} on both sides.
+In particular the candidate values for the maximum left by the
+general bound and parity are $75,77,79,81,83,85$. Determining which
+of these values is the maximum remains open.
+
+\paragraph{Use of AI tools.}
+OpenAI's ChatGPT and Codex were used extensively to develop the
+mathematical arguments, explore proof strategies, check intermediate
+claims, and draft and typeset the manuscript. The accompanying script
+checks the finite incidence calculations in Section~\ref{sec:cyclic}
+and is optional.
+
+\begin{thebibliography}{9}
+
+\bibitem{ITvS}
+C.~Ickstadt, T.~Theobald, and B.~von Stengel.
+A stable-set bound and maximal numbers of Nash equilibria in bimatrix
+games. \href{https://arxiv.org/abs/2411.12385v3}{arXiv:2411.12385v3},
+2025.
+
+\bibitem{ITvS26}
+C.~Ickstadt, T.~Theobald, and B.~von Stengel.
+Equilibrium numbers in non-square bimatrix games.
+\href{https://arxiv.org/abs/2609.24878v3}{arXiv:2609.24878v3}, 2026.
+
+\bibitem{ITT}
+C.~Ickstadt, T.~Theobald, and E.~Tsigaridas.
+\href{https://doi.org/10.1007/s00182-024-00902-6}{Semidefinite games}.
+\emph{International Journal of Game Theory} 53 (2024), 827--857.
+
+\bibitem{Joswig}
+M.~Joswig.
+Projectivities in simplicial complexes and colorings of simple polytopes.
+\href{https://arxiv.org/abs/math/0102186v3}{arXiv:math/0102186v3}, 2001.
+
+\bibitem{vS}
+B.~von Stengel.
+\href{https://doi.org/10.1007/PL00009438}{New maximal numbers of
+equilibria in bimatrix games}.
+\emph{Discrete \& Computational Geometry} 21 (1999), 557--568.
+\end{thebibliography}
+\end{document}

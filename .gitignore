@@ -1,0 +1,7 @@
+/source/*.aux
+/source/*.log
+/source/*.out
+/source/*.synctex.gz
+/source/main.pdf
+__pycache__/
+*.pyc
