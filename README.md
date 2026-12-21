@@ -52,4 +52,16 @@ To cite this version, use the Zenodo DOI for v1.0.0.
 
 For the work across all versions, use [10.5281/zenodo.25466971](https://doi.org/10.5281/zenodo.25466971). This DOI resolves to the latest version. [CITATION.cff](CITATION.cff) recommends the specific version above.
 
-OpenAI's ChatGPT and Codex were used extensively in developing the arguments, exploring proof strategies, checking intermediate claims and preparing the manuscript. The paper includes a disclosure. The author welcomes independent mathematical scrutiny.
+### Statement on human and AI contributions
+
+I selected the problem, initiated this project, and coordinated the research. OpenAI's GPT-6.3, working through Codex, developed nearly all of the mathematical arguments and proofs in this preprint. It also explored alternative proof strategies, checked intermediate claims, and drafted the manuscript. I used ChatGPT to help me understand the arguments as they developed.
+
+I have not independently verified the proofs in full. I welcome independent scrutiny of all the results and invite readers to flag any gaps or errors in [Issues](https://github.com/StarrynightOrlando/nash-6x6/issues).
+
+### A personal note
+
+During my master's studies, I tried to solve this problem on my own. I took a fairly conventional approach that relied heavily on computation. I tried to write programs to narrow the range of possible values for the maximum number of equilibria. I did not succeed, and at the time I attributed that failure to gaps in my mathematical training.
+
+What struck me about GPT-6.3's approach was how much it could infer about the whole polytope by removing just one vertex at a time. Watching it move back and forth between geometry and counting, I felt as though I, too, could see the AI dance.
+
+I wish my token budget had allowed me to follow that line of inquiry further. Corollary 9 gives a conditional upper bound of 83, but one question I had hoped to settle remains open in this work. Can we rule out exactly 83 Nash equilibria in a nondegenerate 6 × 6 game?
