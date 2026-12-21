@@ -1,5 +1,7 @@
 # Nash equilibria in nondegenerate 6 × 6 bimatrix games
 
+[![DOI 10.5281/zenodo.25466972](https://zenodo.org/badge/DOI/10.5281/zenodo.25466972.svg)](https://doi.org/10.5281/zenodo.25466972)
+
 **Shicheng Cao** · Independent Researcher · December 2026
 
 [**Read the nine-page preprint**](preprint.pdf) · [LaTeX source](source/main.tex) · [Optional incidence check](source/check_cyclic.py)
@@ -44,6 +46,10 @@ The check covers finite incidence statements in Section 6 only. The general uppe
 
 ## Citation and disclosure
 
-Please cite the version you use. The recommended citation is in [CITATION.cff](CITATION.cff).
+To cite this version, use the Zenodo DOI for v1.0.0.
+
+> Cao, S. (2026). *At most 85 Nash equilibria in a nondegenerate 6 × 6 bimatrix game* (Version 1.0.0) [Preprint]. Zenodo. [https://doi.org/10.5281/zenodo.25466972](https://doi.org/10.5281/zenodo.25466972)
+
+For the work across all versions, use [10.5281/zenodo.25466971](https://doi.org/10.5281/zenodo.25466971). This DOI resolves to the latest version. [CITATION.cff](CITATION.cff) recommends the specific version above.
 
 OpenAI's ChatGPT and Codex were used extensively in developing the arguments, exploring proof strategies, checking intermediate claims and preparing the manuscript. The paper includes a disclosure. The author welcomes independent mathematical scrutiny.
