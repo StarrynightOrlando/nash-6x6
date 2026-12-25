@@ -1,0 +1,255 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=23mm,bottom=24mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor,booktabs,microtype,fancyhdr,hyperref}
+\definecolor{tealproof}{HTML}{005D61}
+\definecolor{ink}{HTML}{172B3D}
+\hypersetup{colorlinks=true,linkcolor=tealproof,urlcolor=tealproof,
+  pdftitle={Vertex deletion and the maximum number of Nash equilibria in 4 by n games for even n},
+  pdfsubject={Proposed proof for independent checking, 25 December 2026}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{tealproof}\textsf{GAME THEORY \enspace / \enspace RESEARCH NOTE}}
+\fancyhead[R]{\small\textsf{25 DEC 2026 \quad $\cdot$ \quad DRAFT FOR REVIEW}}
+\fancyfoot[L]{\small\color{tealproof}\textsf{Vertex deletion in four dimensions}}
+\fancyfoot[R]{\small\textsf{\thepage}}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\emergencystretch}{1.8em}
+\newcommand{\Hdr}[2]{\par\vspace{4pt}{\Large\bfseries\color{tealproof}#1\quad #2}\par\vspace{2pt}}
+\newcommand{\subh}[1]{\par\smallskip{\bfseries\color{tealproof}#1}\enspace}
+\newcommand{\lk}{\operatorname{lk}}
+\newcommand{\Sset}{\mathcal S}
+\newcommand{\F}{\mathcal F}
+\newcommand{\R}{\mathbb R}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\dd}{\setminus}
+\newcommand{\gap}{\medskip}
+\linespread{1.09}
+\begin{document}
+{\color{ink}\fontsize{20.74}{25}\selectfont\bfseries
+Vertex deletion and the maximum number of\\
+Nash equilibria in \(4\times n\) games for even \(n\)\par}
+\vspace{5pt}
+\textbf{Proposed theorem.} Write \(M(4,n)\) for the largest number of distinct Nash equilibria,
+pure or mixed, of a nondegenerate bimatrix game with four row strategies and \(n\) column
+strategies. For every even \(n\ge2\), the proposed formula is
+\[
+\boxed{\displaystyle M(4,n)=\frac{n(n+4)}2-1.}
+\]
+Ickstadt, Theobald and von Stengel [1, Section~5.1, (16)] give the lower bound and prove
+optimality for dual cyclic polytopes. Wadhawan [2] gives a finite classification argument
+for \(4\times6\) and a conditional result for \(4\times8\). The upper bound below adapts the vertex
+deletion count in Cao [3, Section~3] to missing edges in dimension four. Its final step compares
+two descriptions of the same edge link. It uses no enumeration of polytope types.
+\[
+\begin{array}{c|rrrrrr}
+n & 2&4&6&8&10&12\\ \hline
+M(4,n) & 5&15&29&47&69&95
+\end{array}
+\]
+
+\Hdr{1}{From games to a family of tetrahedra}
+Put \(m=n+4\). Add a constant to each player's payoffs to make both matrices \(A,B\)
+strictly positive. This preserves best responses. Consider the simple polytopes
+\[
+ P=\{x\in\R^4_{\ge0}:B^{\mathsf T}x\le\mathbf1\},\qquad
+ Q=\{y\in\R^n_{\ge0}:Ay\le\mathbf1\}.
+\]
+Use the standard \(m\) labels [1]. Row \(i\) denotes \(x_i=0\) on \(P\) and \((Ay)_i=1\)
+on \(Q\). Column \(j\) denotes \((B^{\mathsf T}x)_j=1\) on \(P\) and \(y_j=0\) on \(Q\).
+A mixed strategy with support size \(k\) has at most \(k\) pure best responses by
+nondegeneracy. Hence at every vertex the number of tight labels equals the dimension.
+A pair is completely labeled when each label appears once. Write \(N\) for the count
+including \((0,0)\). Every other such pair has both vectors nonzero. Normalizing each
+by its coordinate sum gives an equilibrium since every strategy played faces a tight
+payoff inequality. Conversely, divide each player's mixed strategy by the opponent's
+best payoff against it. The two resulting feasible points have all labels between them.
+Since tight constraints at a feasible point extend to a vertex, both points must be
+vertices. Thus the number of equilibria is \(N-1\).
+
+\textbf{Parity.} Fix a label and consider pairs covering all other labels. At a fully labeled
+pair drop the fixed label by following the unique edge that releases it. At a pair missing
+it, one other label is duplicated, and either occurrence can be dropped. These moves
+are reversible since every move retains the other \(m-1\) labels. The two kinds of pairs
+thus have degrees one and two, respectively, in a finite graph. In particular \(N\) is even.
+
+\textbf{Capacity.} Let \(K\) be the polar of \(P\) after translating an interior point to zero.
+The tetrahedral facets of \(K\) are the four tight labels at vertices of \(P\). Select a facet
+when the complementary \(n\) labels occur at a vertex of \(Q\). They determine at most
+one such vertex, so the selected family \(\Sset\) has size \(N\). For every five-set \(W\),
+\[
+ \#\{F\in\Sset:F\subset W\}\le2. \tag{1}
+\]
+Indeed, the partner vertices lie on the same \(n-1\) facets of \(Q\), hence on one edge
+whenever such a partner exists. The rest of the upper bound uses only (1) and parity.
+
+\newpage
+\Hdr{2}{What a single deletion can restore}
+A simplicial four-polytope on \(v\) vertices with \(s\) missing edges has
+\[
+ f_3=f_1-f_0=\tfrac12 v(v-3)-s
+\]
+by Euler's formula and \(f_2=2f_3\). If \(K\) has fewer than \(m\) vertices, this gives
+\(N\le(m-1)(m-4)/2<m(m-4)/2\). Otherwise perturb the \(m\) vertices so that any
+five are affinely independent, keeping the labeled facets. This is possible since each
+old facet has all other vertices strictly to one side. All old facets persist under a small
+perturbation, and their ridges already have both incident facets. Connectivity of the
+facet adjacency graph excludes additional facets. Every single deletion now leaves a
+simplicial four-polytope, since \(m\ge6\).
+
+Let \(s\) be the number of missing edges of \(K\), and \(u=f_3(K)-N\) the number of
+unselected tetrahedra. Suppose \(N>m(m-4)/2\). The threshold is even for even \(m\),
+so \(N\ge m(m-4)/2+2\). Consequently
+\[
+                         s+u\le m/2-2. \tag{2}
+\]
+For a vertex \(i\), write \(d_i\) for its degree and \(u_i\) for the number of unselected
+tetrahedra containing it. Form \(K_{-i}\) by taking the convex hull of the other vertices.
+Write \(a_i\) for the number of missing edges that become edges in \(K_{-i}\). Such an
+edge is \emph{restored} by \(i\). Let \(B_i\) count the facets of \(K_{-i}\) that are new.
+
+\subh{Lemma 1.} \(B_i=d_i-3+a_i\), and \(u_i+2a_i\ge2\).
+
+The link of \(i\) is a triangulated two-sphere on \(d_i\) vertices, with \(2d_i-4\) triangles.
+Here the link of a face in a boundary complex consists of all disjoint faces whose
+union with it is a face. All old faces avoiding \(i\) persist by their supporting hyperplanes. Since \(f_1(K_{-i})=f_1(K)-d_i+a_i\), we get
+\[
+ B_i=f_3(K_{-i})-\bigl(f_3(K)-(2d_i-4)\bigr)=d_i-3+a_i.
+\]
+Each tetrahedron \(F\) through \(i\) has a triangle \(F\dd\{i\}\) on an old facet avoiding
+\(i\). This facet survives. Across that triangle in \(K_{-i}\) there is exactly one new facet
+\(Y\), since the only other original facet there was \(F\). Assign \(F\) to \(Y\). Its labels
+lie in \(Y\cup\{i\}\). Thus (1) gives
+\[
+  2d_i-4-u_i\le2B_i=2d_i-6+2a_i .
+\]
+Rearranging gives the second assertion. \hfill\(\square\)
+
+\subh{Lemma 2.} A missing edge can be restored by at most three vertices if \(m\ge8\),
+and at most four if \(m=6\).
+
+For a missing pair \(x,y\), translate \(x\) to zero and quotient by the line through \(x,y\).
+The other \(m-2\) images in \(\R^3\) have every three linearly independent. The origin is
+in their convex hull, since strict separation would expose the edge \(xy\). A minimal
+subset containing zero in its convex hull has four points by Carath\'eodory's theorem
+and independence. Conversely, any supporting functional exposing \(xy\) must descend to a functional
+strictly positive on the other images, up to a sign. Thus every restorer must belong
+to this four-point subset. Otherwise its convex hull still contains zero after deletion. If another image \(z\) exists, the four points positively span \(\R^3\), so
+\(-z\) is a nonnegative combination of at most three of them by conic Carath\'eodory.
+This gives a second obstruction using \(z\) and at most three original points. Each
+restorer must lie in both obstructions. \hfill\(\square\)
+
+\newpage
+\Hdr{3}{Why two restorers force a contradiction}
+For \(m=6\), summing Lemma 1 and using Lemma 2 gives
+\(12\le4u+8s\le8\) by (2), a contradiction. Assume \(m\ge8\).
+Let
+\[
+ H=\{i:u_i=0,\ a_i=1\},\qquad p=|H|.
+\]
+For \(i\notin H\), Lemma 1 and integrality imply \(u_i+a_i\ge2\). Each unselected facet
+contributes four incidences. Each missing edge contributes at most three restorations.
+Thus
+\[
+ 2m-p\le\sum_i(u_i+a_i)\le4u+3s,\qquad
+ \boxed{\ s+8\le p\le3s\ }. \tag{3}
+\]
+Indeed \(4u+3s=4(u+s)-s\le2m-8-s\), and each member of \(H\) restores
+one edge. Hence \(s\ge4\), \(m\ge12\), and \(d_i\ge m-1-s\ge m/2+1\ge7\).
+
+\textbf{The \(4\times6\) shortcut.} For \(m=10\), the supposition \(N\ge32\) gives \(s+u\le3\),
+whereas (3) gives \(s\ge4\). Thus \(N\le30\) without the following lemma.
+
+\subh{Lemma 3.} For \(i\in H\), let \(e_i=\{x,y\}\) be the edge it restores. Then
+\(\lk_K(i)\) is a bipyramid with apices \(x,y\) over a cycle of length \(d_i-2\ge5\).
+
+All \(2d_i-4\) facets through \(i\) are selected, and \(B_i=d_i-2\). Thus every new facet
+receives exactly two assignments in Lemma 1. The link of \(xy\) in the boundary of
+\(K_{-i}\) is a simple cycle \(C\). For each edge \(ab\) of \(C\), the tetrahedron \(xyab\)
+is new because \(xy\) was missing. Neither of its two assigned facets can contain
+\(xy\). The only possibilities are therefore \(ixab\) and \(iyab\), and both must occur.
+
+Consequently the two cones \(x*C\) and \(y*C\) lie in \(\lk_K(i)\). Their union is
+a triangulated two-sphere. Every edge already has its two incident triangles there.
+The triangle adjacency graph of \(\lk_K(i)\) is connected, so this union is the entire
+link. \hfill\(\square\)
+
+\subh{Comparing the links.} By (3), some missing edge \(e=\{x,y\}\) has a set
+\(G=\{j\in H:e_j=e\}\) of size two or three. Choose distinct \(j,k\in G\). There exists
+\(i\in H\dd(G\cup e)\) adjacent to both \(j\) and \(k\). Indeed at least \(p-5\ge s+3\)
+candidates remain, and each failed candidate requires a distinct missing edge to \(j\)
+or \(k\). In particular \(e_i\ne e\).
+
+For \(v=j,k\), consider the common link
+\[
+ \lk_{\lk_K(v)}(i)=\lk_K(\{i,v\})=\lk_{\lk_K(i)}(v).
+\]
+On the left, \(i\) is an equatorial vertex because \(i\notin e\). Its link is a four-cycle
+with \(x,y\) opposite. Indeed, each apex is joined to both cyclic neighbors of \(i\) in that
+link. On the right, \(v\) must also be equatorial, since an apex would have link length at
+least five. Let \(C_i\) be the equator at \(i\) and \(N_{C_i}(v)\) the two neighbors of \(v\) in it.
+The opposite pairs in the same four-cycle are now \(e_i\) and \(N_{C_i}(v)\). Because
+\(e\ne e_i\), we obtain
+\[
+                 N_{C_i}(j)=e=N_{C_i}(k).
+\]
+This would make \(x,j,y,k,x\) an entire cycle component of \(C_i\), contradicting its
+length of at least five. Thus \(N\le m(m-4)/2\). \hfill\(\square\)
+
+\newpage
+\Hdr{4}{Attainment and scope}
+Here is a direct count for the swap construction of [1, Theorem 3 and (16)]. Set
+\(r=m/2\ge3\). Give the vertices of cyclic polytopes \(C_4(m)\) and \(C_n(m)\) the
+respective cyclic orders
+\[
+ a_1,b_1,a_2,b_2,\ldots,a_r,b_r
+ \qquad\text{and}\qquad
+ b_1,a_1,b_2,a_2,\ldots,b_r,a_r .
+\]
+In even dimension, Gale evenness says that a facet has only even cyclic runs of
+selected labels. Indeed, evaluation on the moment curve of a hyperplane through
+the chosen points gives a polynomial with those simple roots. Its signs at the
+remaining points must agree, and the wraparound run is even by parity.
+
+In the first order the four-label facets are unions of two disjoint cycle edges. Their
+decompositions are unique since \(m>4\). The complement of a four-set in the second
+order is a facet precisely when its four omitted labels alternate between the \(a\) and
+\(b\) types in that order. This is the even-run test on the gaps between omitted labels.
+
+Write \(E_i=\{a_i,b_i\}\), \(D_i=\{b_i,a_{i+1}\}\) with indices modulo \(r\).
+Two \(E\)'s always pass. One \(E\) and one disjoint \(D\) pass as well, because the
+two labels of the \(D\) occupy consecutive blocks and the \(E\) occupies a different
+block. Two \(D\)'s pass unless their indices are consecutive modulo \(r\). In that case
+the second order reads \(b_i,b_{i+1},a_{i+1},a_{i+2}\) starting at \(b_i\), so they fail.
+There are exactly \(r\) such unordered pairs. The complementary count is
+\[
+ \binom m2-m-r=\frac{m(m-4)}2.
+\]
+\textbf{Realization.} Take the simple polars and choose any complementary pair as the two
+origins. Declare its four labels on the first side to be rows and the remaining \(n\)
+labels to be columns. On each side use the independent slacks of the origin facets
+as coordinates. The other inequalities have strictly positive right-hand sides at the
+origin and scale to right-hand side one. This gives \(P,Q\) as on page 1. Boundedness
+ensures a positive maximum against every nonzero nonnegative vector, even if some
+payoff entries are negative. Simplicity gives nondegeneracy by counting zero
+coordinates and tight payoff inequalities after scaling. Removing the artificial pair
+gives \(m(m-4)/2-1\) Nash equilibria. \hfill\(\square\)
+
+\subh{Status.} This AI-generated proof draft awaits independent verification. The main
+step to check is Lemma 3 and the comparison of the two edge links. No claim of
+priority is made. The proof uses neither the proposed \(6\times6\) upper bound in [3]
+nor any unpublished refinement of it.
+
+\par\medskip{\bfseries\color{tealproof}References}\par
+{\small
+[1] C. Ickstadt, T. Theobald and B. von Stengel. \emph{Equilibrium numbers in non-square
+bimatrix games}. \href{https://arxiv.org/abs/2609.24878v3}{arXiv:2609.24878v3}, 2026.\par
+[2] A. Wadhawan. \emph{The maximum number of Nash equilibria in a nondegenerate
+\(4\times6\) game is 29}. 22 December 2026.
+\href{https://github.com/SoulSniper-V2/nash-equilibria-4x6/blob/d51df8f9bb49bc047a165fe61aa1012b129237cb/equilibria-4x6.tex}{GitHub manuscript, commit d51df8f}.\par
+[3] S. Cao. \emph{At most 85 Nash equilibria in a nondegenerate \(6\times6\) bimatrix game}.
+Preprint v1, 2026. \href{https://doi.org/10.5281/zenodo.25466972}{doi:10.5281/zenodo.25466972}.\par}
+\end{document}
+
