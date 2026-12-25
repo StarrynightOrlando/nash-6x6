@@ -1,0 +1,14 @@
+n=8 ring=4 completions=135 keys=10
+n=8 union=10
+markings (u,v): {(0, 16): 1, (1, 16): 16, (2, 16): 120}
+n=9 ring=4 completions=10686 keys=151
+n=9 ring=6 completions=980 keys=64
+n=9 union=207
+markings (u,v): {(3, 19): 16, (3, 21): 2, (4, 19): 223, (4, 20): 248, (4, 21): 92, (4, 22): 15, (4, 23): 8, (4, 24): 1}
+histograms for u=3: {(3, 0, 6, 0): 2, (3, 1, 4, 1): 12, (4, 0, 3, 2): 4}
+after deletion u=3 keys=1 markings=2
+after deletion u=4 keys=17 markings=364
+signatures=379 records=1461
+d=3 roots=1 matrices=18 survivors=0
+d=4 roots=34 matrices=103 survivors=0
+PASS

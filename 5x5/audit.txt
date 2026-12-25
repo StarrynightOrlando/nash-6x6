@@ -1,0 +1,7 @@
+audit n=8 ring=4 completions=135
+audit n=9 ring=4 completions=10686
+audit n=9 ring=6 completions=980
+audit signatures 379 records 1461
+audit d=3 matrices=180 symmetric assignments=0
+audit d=4 matrices=1944 symmetric assignments=0
+AUDIT PASS
