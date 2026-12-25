@@ -1,0 +1,9 @@
+/tmp/
+/lit/
+__pycache__/
+/data/ten.txt
+/data/eleven.txt
+/data/screen17/*.log
+/data/screen17/*.txt
+/data/screen17/*.stat
+/data/cyclic_base.res

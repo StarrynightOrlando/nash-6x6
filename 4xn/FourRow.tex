@@ -1,0 +1,514 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[hmargin=28mm,top=25mm,bottom=26mm,headheight=14pt,headsep=20.92pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\usepackage{hyperref}
+\definecolor{linktone}{HTML}{145958}
+\hypersetup{colorlinks=true,allcolors=linktone,
+  pdftitle={Counting Nash equilibria in nondegenerate 4 by n bimatrix games},
+  pdfauthor={Shicheng Cao},pdfsubject={Game theory and convex polytopes}}
+\newcommand{\authorname}{Shicheng Cao}
+\newcommand{\paperdate}{December 2026}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\slshape\authorname}
+\fancyhead[R]{{\small\slshape Vertex deletion and Nash equilibria}\hspace{20pt}\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\lk}{\operatorname{lk}}
+\newcommand{\calS}{\mathcal S}
+\newcommand{\setm}{\setminus}
+\newcommand{\br}[1]{[#1]}
+\newcommand{\email}[1]{\href{mailto:#1}{#1}}
+\setlength{\emergencystretch}{1.5em}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+
+\title{Counting Nash equilibria in nondegenerate\\[3pt]\boldmath $4\times n$ bimatrix games}
+\author{\authorname}
+\date{\paperdate}
+\begin{document}
+\thispagestyle{plain}
+\makeatletter
+\begingroup
+\centering
+{\Large\bfseries\@title\par}
+\vspace{12pt}
+{\large\@author\par}
+\vspace{3pt}
+{\small Independent Researcher\\[2pt]
+\email{berserkerorlando@gmail.com}\enspace$\cdot$\enspace\email{scao0035@student.monash.edu}\\[5pt]
+\@date\par}
+\endgroup
+\makeatother
+\vspace{.824pt}
+\begin{abstract}
+\vspace{.824pt}
+We study the maximum number of Nash equilibria in nondegenerate
+$4\times n$ bimatrix games. For even $n$ we prove that the maximum is
+$n(n+4)/2-1$. The upper bound follows by deleting vertices of a simplicial
+four-polytope and comparing two descriptions of the link of an edge.
+For $n=7$ a computer-assisted proof using published polytope classifications
+gives a maximum of 31. For odd $n\ge9$ we give general bounds and determine
+the maximum for several families of games with nine or eleven columns.
+We also exhibit a family showing why a balanced coloring of the selected
+facets alone cannot establish the proposed bound for odd $n$.
+\end{abstract}
+
+\section{The bounds}\label{sec1}
+Write $M(4,n)$ for the largest number of distinct Nash equilibria of a nondegenerate
+$4\times n$ bimatrix game, counting both pure and mixed equilibria. A game is
+nondegenerate if, against any mixed strategy of either player supported on $k$ pure
+strategies, the opponent has at most $k$ pure best replies.
+
+Ickstadt, Theobald, and von Stengel \cite[Theorems 3 and 5, equation (16)]{IT}
+give a construction for even $n$ and prove its optimality for dual cyclic
+polytopes. Wadhawan \cite{W} proves the unrestricted bound for $n=6$ by
+classification and gives an upper bound for $n=8$ under a neighborliness
+assumption. We obtain the following bounds without an enumeration.
+
+\begin{theorem}\label{thm:analytic}
+For a nondegenerate four-row game the following bounds hold.
+\begin{align*}
+ M(4,n)&=\frac{n(n+4)}{2}-1
+     &&\text{for even }n\ge2,\\[2pt]
+ \frac{(n+1)^2}{2}-1\ \le\ M(4,n)&\le\frac{n^2+4n-3}{2}
+     &&\text{for odd }n\ge9.
+\end{align*}
+\end{theorem}
+
+The proof adapts the deletion count of \cite[Section 3]{Cao} to missing edges
+in dimension four. It uses no bound on six-row games. For seven columns
+we use a separate argument based on the classifications of Firsching
+\cite{F} and the determinant tests in Section~\ref{sec8}.
+
+\begin{theorem}[Computer-assisted]\label{thm:seven}
+The maximum number of Nash equilibria in a nondegenerate $4\times7$ bimatrix game is $31$.
+\end{theorem}
+
+The swap construction of \cite{IT} gives the lower bounds below. For $n=1$
+there is a unique best row. For $n=3,5$ the upper bounds follow from
+\cite[Proposition 3 and Theorem 4]{IT}, transposing the $3\times4$ game.
+\begin{center}
+\begin{tabular}{lrrrrrr}
+\toprule
+Odd $n$&1&3&5&7&9&11\\ \midrule
+Attained&1&7&17&31&49&71\\
+General upper bound&1&7&17&31&57&81\\ \bottomrule
+\end{tabular}
+\end{center}
+
+The lower bounds for $n=9,11$ are sharp if the first polar is cyclic.
+Section~\ref{sec6both} also treats two larger classes for $n=9$.
+The unrestricted case remains open for odd $n\ge9$.
+
+\section{Complementary facets}\label{sec2}
+
+Let $m=n+4$. Adding a constant to each player's payoffs makes both matrices $A,B$ positive without changing best responses. The bounded full-dimensional best-response polytopes are
+\[
+ P=\{x\in\R^4_{\ge0}:B^{\mathsf T}x\le\mathbf1\},\qquad
+ Q=\{y\in\R^n_{\ge0}:Ay\le\mathbf1\}.
+\]
+The labels are rows and columns. A row $i$ labels $x_i=0$ and $(Ay)_i=1$. A column $j$ labels $(B^{\mathsf T}x)_j=1$ and $y_j=0$.
+
+\paragraph{Labels.}
+On a side of dimension $D$ a nonzero feasible point of support $k$ has $D-k$ zero coordinates. If a payoff constraint is tight, all tight payoff constraints are best replies after normalization, so there are at most $k$. At the origin only coordinate labels are tight. A vertex has $D$ independent active normals, hence exactly $D$ labels. The polytope is simple. Each constraint tight anywhere is tight at a vertex and there defines a facet by local independence. Other constraints give absent labels.
+
+A completely labeled vertex pair covers all $m$ labels, each once. A zero vector forces the other vector to be zero. In every other pair each played strategy has payoff one against the opposite unnormalized vector. Normalizing by the coordinate sums gives a Nash equilibrium. Conversely divide each mixed strategy by the opponent's positive best payoff against it. The resulting points cover all labels, hence each attains its own upper limit on tight labels. These tight constraints persist at a vertex of the minimal face containing the point, so they are independent and the point itself is that vertex. The two operations are inverse. Writing $N$ for the total number of completely labeled pairs, including $(0,0)$, we have $N-1$ Nash equilibria.
+
+\paragraph{Parity.}
+Fix any label and use as nodes all vertex pairs covering the other $m-1$ labels. At a fully labeled pair release the fixed label on its side along the unique edge that retains the other tight labels. Otherwise there is exactly one duplicate, once on each side. Release either occurrence. Every move is reversible because the entering label is the fixed one or a duplicate. The degrees are one and two respectively, so $N$ is even.
+
+\paragraph{Capacity.}
+Translate an interior point of $P$ to zero and take its polar $K$. Its tetrahedral facets record the four labels of vertices of $P$. A facet is selected if the complementary $n$ labels occur at a vertex of $Q$. They specify at most one vertex. Thus $|\calS|=N$ for the selected family $\calS$. For every five-set $W$ of labels,
+\begin{equation}\label{cap}
+ |\{F\in\calS:F\subseteq W\}|\le2 .
+\end{equation}
+Indeed, if a partner exists, the $n-1$ labels outside $W$ specify a face of $Q$ locally of dimension one at that partner. This edge has only two endpoints. Different selected facets have different partners.
+
+\paragraph{Facets and positions.}
+For a simplicial four-polytope with $v$ vertices and $s$ missing edges, Euler's relation and $f_2=2f_3$ give $f_3=f_1-f_0=v(v-3)/2-s$. If $v<m$, this is at most $(m-1)(m-4)/2$. Otherwise perturb the vertices to make every five affinely independent. Every old facet persists by strict support. Its triangular ridges still have both neighbors. Connectivity of facet adjacency rules out additional facets. Carry the selection along by its labels.
+
+\section{Vertex deletion}\label{sec3both}
+\subsection{Facets exposed by deletion}\label{sec3}
+
+Assume $m\ge6$ and $v=m$. Write $U=m(m-3)/2$, $u=f_3(K)-N$, so that $N=U-s-u$. The link of a face consists of the disjoint faces that complete it to a face of the boundary. The link of a vertex $i$ of degree $d_i$ is a triangulated two-sphere with $2d_i-4$ triangles.
+
+Delete $i$ by taking the convex hull $K_{-i}$ of the other points. It is four-dimensional and simplicial, even for $m=6$. Let $a_i$ count the missing edges restored by this deletion, let $B_i$ count new facets and let $u_i$ count unselected facets through $i$.
+
+\begin{lemma}\label{lem1}
+$B_i=d_i-3+a_i$ and $u_i+2a_i\ge2$.
+\end{lemma}
+\begin{proof}
+All old faces avoiding $i$ persist. The edge count changes by $-d_i+a_i$, the vertex count by $-1$, and $2d_i-4$ facets are lost. This proves the formula for $B_i$. Each old facet $F$ containing $i$ leaves a triangle opposite $i$ whose other old neighbor persists. Across it in $K_{-i}$ there is a unique new facet $Y$. Assign $F$ just once, to $Y$. All its labels belong to $Y\cup\{i\}$. By \eqref{cap},
+\[
+ 2d_i-4-u_i\le 2B_i=2d_i-6+2a_i.\qedhere
+\]
+\end{proof}
+\begin{lemma}\label{lem2}
+A missing edge has at most three restorers for $m\ge7$, and at most four for $m=6$.
+\end{lemma}
+\begin{proof}
+For a missing pair $x,y$, translate $x$ to zero and quotient by the line through $x,y$. Every three remaining images in $\R^3$ are independent. An exposing linear functional for exactly $xy$ is equivalent, up to sign, to a functional strictly positive on all other images. By strict separation their convex hull contains zero. A minimal obstruction has exactly four images by Carath\'eodory and independence. It contains every restorer. Its four points positively span $\R^3$. For another image $z$, conic Carath\'eodory expresses $-z$ by at most three of these four. Adding $z$ and normalizing gives a second obstruction sharing at most three images with the first. Every restorer belongs to both.
+\end{proof}
+
+\begin{lemma}\label{lem3}
+Put $H=\{i:u_i=0,\ a_i=1\}$, $p=|H|$. For $i\in H$, the link of $i$ is a bipyramid with apices the endpoints of the restored edge $e_i=xy$, over a simple cycle of length $d_i-2$.
+\end{lemma}
+\begin{proof}
+All $2d_i-4=2B_i$ old facets through $i$ are selected. Every group of Lemma~\ref{lem1} therefore receives exactly two facets. The link of $xy$ in the boundary of $K_{-i}$ is a simple cycle $C$. Each of its edges $ab$ gives a new facet $xyab$. The only possible old assignments are $ixab,iyab$, since either other choice contains $xy$. Both occur. Thus the two cones $x*C$ and $y*C$ belong to the link of $i$. Each base edge has both apices and each cone edge has both cyclic neighbors. Every edge of their union already has two triangles. Triangle adjacency is connected in the link of $i$, so the union is the whole link.
+\end{proof}
+
+\paragraph{A second equality case.}
+If $a_i=0$, $u_i=2$ and $d_i\ge5$, the $d_i-3$ new tetrahedra form a path under triangle adjacency. Indeed, they are the visible patch described in Section~\ref{sec6}. Its boundary has $2d_i-4$ triangles, so it has $(4(d_i-3)-(2d_i-4))/2=d_i-4$ internal triangles. Its connected dual graph is a tree. Every group again receives two selected facets, hence has at least two boundary triangles. No tree vertex can have degree above two. The two end tetrahedra each account for one unselected assignment. For example, if $m=13$, $s=0$ and $N=58$, then $\sum u_i=28$ and each $u_i\ge2$. At least eleven of the thirteen deletions must have this path structure.
+
+\subsection{Comparing two edge links}\label{sec4}
+
+Put $T=m(m-4)/2$. Assume $N>T$. The evenness of $N$ is essential here. For even $m$, $m(m-4)$ is divisible by four. For odd $m$, $m(m-4)\equiv1\pmod 4$. Thus
+\[
+ s+u=U-N\le
+ \begin{cases}m/2-2 & (m\text{ even}),\\
+ (m-3)/2 & (m\text{ odd}).
+ \end{cases}
+\]
+At $m=6$, summing Lemma~\ref{lem1} gives $12\le4u+8s\le8$, impossible. For $m\ge7$, an integer pair outside $H$ has $u_i+a_i\ge2$. Lemma~\ref{lem2} bounds the total number of restorations. Hence
+\[
+ 2m-p\le\sum_i (u_i+a_i)\le 4u+3s,\qquad
+ \begin{cases}s+8 & (m\text{ even})\\s+6 &(m\text{ odd})\end{cases}
+ \ \le p\le3s .
+\]
+For $m=8,10$, this forces $s\ge4$ while $s+u\le2,3$ respectively. In particular the $4\times6$ bound uses neither enumeration nor Lemma~\ref{lem3}.
+For even $m\ge12$ we have $d_i\ge m-1-s\ge m/2+1\ge7$. For odd $m\ge13$ we have $d_i\ge(m+1)/2\ge7$. Only these two ranges enter the next argument.
+
+\begin{lemma}\label{lem4}
+For $m\ge7$ and minimum degree at least seven, $p\ge s+6$ is impossible.
+\end{lemma}
+\begin{proof}
+As $p>s$, some missing edge $e=xy$ has a group $G=\{j\in H:e_j=e\}$ of size two or three. Take distinct $j,k\in G$. At least $p-5\ge s+1$ candidates remain in $H\setm(G\cup\{x,y\})$. A candidate not adjacent to both $j,k$ costs at least one missing edge, different for different failed candidates. Choose a surviving $i$, so $e_i\ne e$.
+
+For each $v=j,k$ the following is an identity of labeled complexes,
+\[
+ \lk_{\lk_K(v)}(i)=\lk_K(\{i,v\})=\lk_{\lk_K(i)}(v).
+\]
+On the left $i$ is equatorial, so the common link is a four-cycle with $x,y$ opposite. On the right $v$ cannot be an apex, whose link would have length $d_i-2\ge5$. Thus $v$ lies on the equator $C_i$, and the two opposite pairs are $e_i$ and the two neighbors of $v$ in $C_i$. The latter pair must be $e$ for both $j$ and $k$. The four different vertices $x,j,y,k$ exhaust one another's two neighbors and form a four-cycle component of $C_i$. This contradicts connectedness and length at least five.
+\end{proof}
+
+This proves $N\le T$ in the stated ranges. Rounding to an even integer gives the upper bounds in Theorem~\ref{thm:analytic} after subtraction of one. The length argument would fail on a four-vertex equator. No such inference is used for $m=11$.
+
+\paragraph{An absent label.}
+For odd $m\ge9$, if $v\le m-1$, apply the even bound just proved to $m-1$ labels when $v=m-1$, since only capacity and parity were needed. For $v\le m-2$ use the facet count directly. Either way $N\le(m-1)(m-5)/2$, two below the swap count.
+
+\section{The cyclic construction}\label{sec5}
+
+On the moment curve, a hyperplane through $d$ specified vertices evaluates as a nonzero polynomial of degree $d$ with those simple roots. It supports precisely when the signs at all omitted vertices agree. Equivalently, between successive omissions in linear order the selected runs have even length. In even dimension the run through the cut is even as well.
+
+\paragraph{Even columns.}
+Let $m=2r$, $r\ge3$. Use cyclic polytopes of dimensions $4,n$ with orders
+\[
+ a_1,b_1,\ldots,a_r,b_r\qquad\text{and}\qquad b_1,a_1,\ldots,b_r,a_r .
+\]
+The tetrahedral facets of the first polytope are pairs of disjoint cycle edges. The decomposition is unique since the selected set does not fill the cycle. Write $E_i=a_ib_i$, $D_i=b_ia_{i+1}$, with cyclic subscripts. Complementarity requires the four omissions in the second order to alternate in type. Two $E$'s pass, as do disjoint $E,D$ from distinct blocks. Two $D$'s pass unless their indices are consecutive around the cycle, when the types in order from $b_i$ read $b,b,a,a$. There are $r$ failing unordered pairs even for $r=3$. The count is $\binom{m}{2}-m-r=m(m-4)/2$.
+
+\paragraph{Odd columns.}
+Append $c$ to both orders, so $m=2r+1$, $r\ge3$. In the second order, the four omissions must alternate in position parity in linear order. No test across the cut is imposed. Excluding $c$ from the first facet leaves $r$ edges $E_i$ and $r-1$ edges $D_i$ of a path. The passing pairs of the three types $EE,ED,DD$ number
+\[
+ \binom r2,\qquad (r-1)(r-2),\qquad \binom{r-1}2-(r-2).
+\]
+With $b_rc$ the other edge contributes one more odd position to the two odd positions $b_r,c$, so alternation fails. With $ca_1$ the choices $E_2,\ldots,E_r,D_2,\ldots,D_{r-1}$ pass. The remaining disjoint edge $D_1$ fails since $a_1,a_2$ then appear consecutively among the omissions at even positions. Adding $2r-3$ gives $2(r-1)^2=(n+1)^2/2$ pairs. This is also the specialization of \cite[Theorem 7]{IT}, with the artificial pair included.
+
+\paragraph{Realization.}
+Take simple polars after centering. Choose one complementary pair as origins and its four labels on the first side as rows. On either side write the chosen origin inequalities as $H_I z\le h_I$ and put $z_0=H_I^{-1}h_I$. The independent slacks $t=h_I-H_Iz$ transform the remaining inequalities into
+\[
+    (-H_jH_I^{-1})t\le h_j-H_jz_0,\qquad j\notin I .
+\]
+The right sides are strictly positive. After division the left sides form $B^{\mathsf T}$ on the first side and $A$ on the second. Boundedness makes the maximum of these linear forms positive on every nonzero nonnegative direction. Otherwise an entire ray would be feasible. Scaling by that maximum and counting tight inequalities in a simple polytope proves nondegeneracy. Thus the earlier normalization applies even if some entries are negative. One pair is artificial. This completes the proof of Theorem~\ref{thm:analytic}.
+
+\section{Seven columns}\label{sec5both}
+\subsection{A covering by smaller polytopes}\label{sec6}
+
+We prove Theorem~\ref{thm:seven} by excluding \emph{any subset} of 34 selected facets. This covers larger even counts without assuming a monotonicity property of games. Section~\ref{sec4} excludes missing first-side labels. Move $K$ into general position. It now has eleven vertices and $44-s$ facets, so $s\le10$.
+
+\paragraph{Inputs.}
+We use the two classification results of Firsching \cite[Theorems 21(iii) and 25(i)]{F}. If $s=0$, the polytope is neighborly (every pair is an edge). Use all 13,935 neighborly eleven-vertex types directly. If $s>0$, delete a vertex of minimum degree and use all 162,004 simplicial ten-vertex types as possible bases. The ten-vertex files come from the export associated with \cite{M}. The eleven-vertex facets are recovered from rational realizations \cite{Data}. Every proposed tetrahedron is checked by integer determinants for strict support. Finding 44 certifies completeness for each such realization. Within both lists we tested for duplicate types by incidence invariants and exact graph isomorphism for ties. The published classifications and the correspondence of the ten-vertex file to its catalogue are external inputs.
+
+\paragraph{Choice of vertex.}
+Write $d=10-c$ for the minimum degree, so $1\le c\le6$. Among the vertices of degree $d$ choose one with the fewest restorations $a$. The base has $s_0=s-c-a$ missing edges and $35-s_0$ facets. Its maximum number of missing incident edges is at most $c$. Every base vertex missing $c$ edges must be adjacent to the deleted vertex after reinsertion. If $c=1$ the missing edges form a matching, $s\le5$ and there are $2s$ minimum-degree vertices. Lemma~\ref{lem2} gives $a\le\lfloor3s/(2s)\rfloor=1$ for our choice.
+
+\paragraph{Visible facets.}
+Looking from the deleted point, the visible base facets are precisely the new facets counted by Lemma~\ref{lem1}. They are connected through ridges. To see this, project from the point onto a strictly separating hyperplane. The first intersections of rays with the base project to a face-to-face subdivision of its convex shadow. A generic segment between relative interiors crosses cells by ridges. The boundary ridges separate visible and invisible facets. Equivalently, the two supporting affine functions at a ridge have opposite signs at the point exactly when a positive combination vanishes there. These are precisely the triangles that form facets when coned to the reinserted point.
+
+Every vertex of the visible patch lies on its boundary. An interior vertex of the patch would have its whole facet star visible, so would belong to no surviving or coned facet. This contradicts extremality. The patch therefore uses exactly $d$ labels and its boundary has $2d-4$ triangles. All $a$ restored edges are interior edges of the patch. Its boundary sphere already uses $3d-6$ edges, giving
+\[
+ B=d-3+a,\qquad
+ 0\le a\le\min\{10-c-s_0,(d-3)(d-4)/2\}.
+\]
+For $c=1$ also impose $a\le1$ and $s_0+1+a\le5$. These tests allow extra patches, which is safe in an upper bound.
+
+\subsection{Visible patches and Gale vectors}\label{sec7}
+
+Use the least facet in a patch as root. Keep a connected set, a frontier of neighboring facets, and a blocked set of chosen or previously skipped facets. For the next frontier member branch on inclusion, adding its unblocked neighbors, or permanently skip it. Any target connected set is reached by following membership in that set. Test every visited set of allowable size. The number of labels never decreases. The boundary triangle count changes by $4-2h$ when a facet with $h$ chosen neighbors is added, so it cannot decrease by more than four per further step. A nonempty proper patch has at least four boundary triangles (its mod-two boundary is a nonempty two-cycle). Stop beyond the largest admissible size over degrees. Keep the invisible facets and cone the boundary. Check the minimum degree via vertex incidence counts, and require the tetrahedra to have four neighbors and nonempty edge stars to have size at least three.
+
+\paragraph{The second side in dimension three.}
+Center and polarize $Q$, adding strictly interior points for absent labels. Let $Z$ have its eleven labeled points as columns with a row of ones appended. A basis of $\ker Z$ gives the columns of an $11\times3$ matrix $G$ with rows $g_j$. These rows are called Gale vectors. A selected four-set $F$ has a complementary facet. An affine functional vanishing on that facet and strictly positive elsewhere gives
+\[
+             \sum_{j\in F}\lambda_j g_j=0,\qquad \lambda_j>0 .
+\]
+For general $n$ the same construction uses $m=n+4$ labels. The four rows have rank three, since a kernel vector of $Z$ vanishing on $F$ would be a dependence on the affinely independent complementary facet. These strict positive circuits persist under small perturbation of $G$. We may assume all triple determinants are nonzero. Only necessity is used.
+
+For a sorted four-set $F=(v_0,\ldots,v_3)$, cofactor expansion requires the four signs
+\begin{equation}\label{cof}
+ (-1)^j\operatorname{sgn}\det G_{F\setm\{v_j\}},\qquad j=0,\ldots,3,
+\end{equation}
+to agree. Orient the boundary of $K$ coherently. Comparing the sorted orientation of each tetrahedron to this orientation and multiplying by its common sign in \eqref{cof} gives opposite colors at adjacent selected tetrahedra. Indeed the induced boundary orientations on the common triangle cancel while its determinant is fixed. Thus a selected induced subgraph must be bipartite. We need no balance assumption.
+
+\paragraph{Odd cycles.}
+The tetrahedra around each edge form a cycle. Every odd such star requires at least one omission. A packing of disjoint odd stars is a lower bound on omissions. We also use breadth-first search to find an odd cycle from two adjacent vertices at the same level and their tree paths to a common ancestor. Branch by omitting a vertex on the cycle. With fixed inclusions, branch on the first omitted eligible vertex, fixing earlier ones. Once bipartite, enumerate any remaining omissions to reach exactly 34. This covers every required subset. The preliminary pass only tests existence at size at least 34.
+
+\subsection{Determinant tests and the final count}\label{sec8}
+
+\paragraph{Propagation.}
+Choose one sign in \eqref{cof} on each connected component and propagate by shared triples. Fix the first choice up to simultaneous reversal. For any pair $a,b$ and any selected $F$, the nonzero terms $\det(g_a,g_b,g_j)$ with $j\in F\setm\{a,b\}$ must have both signs, by applying that functional to the positive dependence. Impose the last sign if all known terms agree and one is unknown.
+
+For bracket determinants of rank $r$, let $I$ have $r-2$ distinct elements, and $a,b,c,d$ be four other labels. We use
+\begin{equation}\label{GP}
+ [Iab][Icd]-[Iac][Ibd]+[Iad][Ibc]=0.
+\end{equation}
+This follows from the two-dimensional determinant identity after quotienting the span of $I$. Account for permutations when sorting. The three signed terms cannot all have the same sign. Two equal signs force the opposite third sign, which fixes a last unknown factor. Iterate these necessary tests at rank three. An unresolved record is retained.
+
+\paragraph{The first side revisited.}
+Use homogeneous coordinates of $K$ at rank five, still in general position. For every facet $F$, the determinants $[Fj]$ have the same sign over $j\notin F$. Choose one overall orientation. Propagating the facet constraints and \eqref{GP} gives either a sign contradiction or a partial table. For each fully signed relation with one sign different from the other two, the absolute value of that exceptional product is strictly larger than either other absolute product. The certificate gives a positive integer multiplicity to each comparison used. Adding exponents shows identical multiplicities of every absolute determinant on both sides. Multiplying the strict inequalities is impossible. This is a biquadratic final polynomial argument as in \cite{F}. No floating-point decision is used to exclude a type.
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Stage of the test for 34 selected facets & Records\\\midrule
+Patch visits passing the size and boundary tests &265,311,289\\
+Degree screen passed, including the direct neighborly list &191,866,694\\
+After the odd-star packing and regularity tests &3,206,302\\
+Admit a bipartite induced subset of size at least 34 &58,076\\
+Subsets of exactly 34, with base multiplicity &2,387,625\\
+Component orientations up to overall sign &2,411,881\\
+Survive the rank-three propagation &461\\
+Distinct ordered facet lists among those records &187\\
+Excluded by rank-five signs alone / strict products &170 / 17\\\bottomrule
+\end{tabular}
+\end{center}
+The counts include repetitions of isomorphic objects. The final 187 lists are distinct by ordered encoding, without quotienting by isomorphism. No list remains. Hence $N\le32$ and Section~\ref{sec5} attains it. This proves Theorem~\ref{thm:seven} subject to the catalogue inputs of Section~\ref{sec6}.
+
+\section{Restricted first polars for nine and eleven columns}\label{sec6both}
+\subsection{Local changes to a cyclic polytope}\label{sec9}
+
+Let $\mathcal C_m$ be the tetrahedra of the cyclic four-polytope in order $0,\ldots,m-1$. In the five-set $W_i=(i,\ldots,i+4)$, with subscripts modulo $m$, the tetrahedra omitting offsets $0,2,4$ form the full star of the edge $(i+1,i+3)$. A local change replaces those three tetrahedra by the two omitting offsets $1,3$. We allow one simultaneous round at starts with no consecutive pair on the cycle. The old triples of facets are then disjoint. We include the empty round. No assertion about realizability of all updated families is needed.
+
+\begin{proposition}[Computer-assisted]
+If the first polar has, up to relabeling, such an updated facet family for $m=13$, then $N\le50$. If it is cyclic for $m=15$, then $N\le72$. The second side is unrestricted.
+\end{proposition}
+\begin{proof}
+Introduce a Boolean variable for the sign of every sorted triple of Gale vectors, fixing one by overall reversal. Encode \eqref{GP} in rank three for every core and four remaining labels. The six factors are distinct. The 16 forbidden patterns are obtained by choosing a common product sign and one factor sign for each product. Include the minus sign of the middle term. A variable asserting selection of a tetrahedron implies the four implications around the directed cycle of signs in \eqref{cof}, hence equality. We need only implications from selection.
+
+In the simultaneous-change case one variable per start indicates a change. Forbid neighboring starts. Each removed facet requires its start to be inactive if selected. Each inserted facet requires its start active if selected. Rotation sends some active start to zero whenever the set of starts is nonempty, so separate the cyclic case and force start zero in the other case.
+
+For $L$ possible selection variables $x_i$ and goal $b$ use a forward counter with $k=L-b$. The atom $H_{ij}$ records at least $j$ omissions among the first $i$ positions. Propagate the count forward and increment it at $\neg x_i$, forbidding overflow $k+1$. States $j>i$ or $i-j\ge b$ are unnecessary since they cannot occur on a path to overflow. A selection of size at least $b$ extends to a satisfying counter by using its actual prefix counts.
+
+\begin{center}
+\begin{tabular}{llrrr}
+\toprule
+$m$&First side&Goal&Clauses&Checked additions\\ \midrule
+13&Cyclic&52&104,612&70,730\\
+13&One change (cross-check)&52&104,505&50,185\\
+13&Nonempty simultaneous round&52&107,473&323,164\\
+15&Cyclic&74&243,027&282,197\\\bottomrule
+\end{tabular}
+\end{center}
+The checker negates each proposed clause and verifies a contradiction by unit propagation using the clauses already available. It checks the empty clause, ignoring deletions. This proves unsatisfiability by induction. Parity and Section~\ref{sec5} now give the asserted class maxima.
+\end{proof}
+
+The proposition does not cover an arbitrary first polar. We next consider a different class of first polars with thirteen vertices.
+
+\subsection{One-vertex extensions of a cyclic base}\label{sec10}
+
+\begin{proposition}[Computer-assisted]
+For $n=9$, suppose the first polar has thirteen vertices and deleting some vertex by convex hull leaves a cyclic four-polytope on twelve vertices. Then $N\le50$ with no restriction on the second side or on the number of restored edges. The bound is attained within the class.
+\end{proposition}
+\begin{proof}
+Both the original polytope and this particular base are simplicial, so a simultaneous generic perturbation preserves both facet lists. Assume a selected subset of size 52 exists. In the notation of Section~\ref{sec6} write $d$ for the degree of the new vertex and $a$ for the number of edges restored on deletion. The base is complete, hence
+\[
+    s=12-d+a\le13,\qquad |A|=d-3+a\le22,
+\]
+where $A$ is the visible patch in the base.
+
+We spell out the order used to generate $A$. Center the base at zero. Its facets have equations $h\cdot z=1$ where $h$ runs over the vertices of the simple polar. Sort them by decreasing $h\cdot z_*$ for the external point $z_*$, breaking ties by a generic change of viewing point that preserves strict visibility. The visible facets come first. Except for the first, each has at least one earlier neighbor, since any nonmaximizing vertex of a polytope has an improving edge. Its intersection with the preceding union consists exactly of its triangles shared with earlier neighbors and their subfaces. Indeed, if an earlier facet contains a given subface, apply the same improving-edge argument in the dual face for that subface.
+
+There cannot be three earlier neighbors. Their three common triangles with the current tetrahedron meet at a vertex $v$. In the dual face of $v$, the current vertex has all three incident edges pointing to higher values, so minimizes the functional there. All facets through $v$ would be visible, contradicting survival of $v$. Thus one triangle is glued, introducing a new vertex, or two are glued, introducing no vertex. In the latter case the edge between the vertices opposite the glued triangles must be new to the patch by the intersection property. This proves coverage without invoking a catalogue of thirteen-vertex polytopes.
+
+\medskip\noindent\textit{Finite check.}\enspace
+Starting with one facet, \texttt{visible.py} tries every adjacent addition by these two rules. It stores the smallest bit mask in each dihedral orbit of a patch. The rules depend only on the current patch and commute with the group action. The quantity $a=|A|-d+3$ never decreases. Stop it above 13 and test the final bound $12-d+a\le13$ separately. The resulting 100,898 candidate patches include all relevant possibilities. Cone the boundary and apply the tests of Sections~\ref{sec7} and~\ref{sec8} with thirteen labels and 52 selections.
+
+There are 2,426 candidates after the bipartite screen. They give 28,096,457 subsets and 29,722,407 component orientations up to sign. None survives rank-three propagation. The cyclic thirteen-vertex example has a cyclic deletion and attains 50 pairs.
+\end{proof}
+
+This extension result does not assume that a noncyclic polytope can always be reduced to a cyclic one. The case where every single deletion is noncyclic remains a separate problem.
+
+\section{Necessary conditions for an odd counterexample}\label{sec7both}
+\subsection{Missing edges and low degrees}\label{sec11}
+
+Suppose $m\ge13$ is odd and $N> (m-3)^2/2$. Both counts are even, so $s+u\le(3m-13)/2$. By Section~\ref{sec4} all $m$ first-side labels occur. We record further restrictions independent of the classifications.
+
+\paragraph{At least three omissions.}
+If at most two tetrahedra are unselected, the coloring of Section~\ref{sec7} extends to the entire dual graph. To prove this, note that in a cubic graph with one vertex removed, any bipartition of what remains puts all its former neighbors on the same side. The difference of the two incidence counts to the removed vertex is an odd multiple of three with absolute value at most three.
+
+For an omitted tetrahedron $X$ and a label $v$ belonging to no other omitted tetrahedron, apply this cubic observation to the dual graph of the link of $v$. The three neighbors of $X$ across triangles containing $v$ have the same color. With two private labels these triples overlap and cover all four neighbors. This extends the coloring for one omission or two nonadjacent omissions. For adjacent omissions $X,Y$, each has one private label. Their respective triples of remaining neighbors must have opposite colors. Otherwise the difference of the two color classes' incidences to the omitted pair is $\pm6$, which is impossible since the full graph is four-regular and the difference is divisible by four. This proves extendibility.
+
+Consequently every edge link is even. Color one tetrahedron with four distinct colors and transport across shared triangles, assigning the unused color to the new vertex. Around each edge the two remaining colors alternate and return consistently. These walks bound the dual two-cells. The dual two-skeleton is simply connected because it is the two-skeleton of a cell decomposition of the three-sphere. Transport is therefore path independent. The star of any vertex is connected through triangles containing it, so this properly colors the entire graph of $K$ with four colors. Its color class sizes $b_j$ imply
+\[
+   s\ge\sum_{j=1}^4\binom{b_j}{2}\ge m^2/8-m/2>(3m-13)/2
+       \qquad (m\ge13).
+\]
+Thus $u\ge3$ and $s\le(3m-19)/2$.
+
+\paragraph{Low degrees.}
+For a fixed $i$, old selected facets avoiding $i$ persist. On $K_{-i}$ retain all facets whose four Gale vectors from Section~\ref{sec7} positively span $\R^3$. This includes every surviving selection. Each five-set has capacity two. Indeed, nonnegative dependences on its five vectors normalized to sum one form at most a segment, and each positive circuit on four labels is an endpoint. The count is even. Perturb the vectors generically preserving the signs of all triples, and map the boundary linearly on each tetrahedron to its four vectors. Count intersections of a generic ray from zero with the image triangles with multiplicity. Each triangle is counted twice across the tetrahedra. A single image tetrahedron contributes an odd count exactly when it contains zero. Thus the even proof bounds the number of surviving selections by $(m-1)(m-5)/2$. A degree-four vertex lies on at most two selected tetrahedra by capacity, ruling it out. The link at degree five is a triangular bipyramid (a triangulated sphere on five vertices has nine edges). Its two disjoint triples of triangles through the apices each lose one by capacity. At most four selections contain $i$. Hence degree five forces $N=(m-3)^2/2+2$, exactly four selections through $i$ and equality in the even bound on the surviving selection.
+
+\paragraph{Consequences for nine columns.}
+An improvement over 49 requires $s\le10$ and no cyclic deletion. The minimum degree is at least five, and Section~\ref{sec13} improves this to six. At the general upper endpoint $N=58$ one has $s+u=7$, so $s\le4$ and the minimum degree is at least eight. These are necessary conditions only.
+
+\subsection{A realization criterion and a first counterexample}\label{sec12}
+
+Conversely, let $K$ be a simplicial four-polytope on $q$ labeled vertices, and let $G$ be any list of $q$ vectors in $\R^3$ with all triple determinants nonzero. Mark every facet whose four vectors have a strictly positive dependence. If at least one is marked, the number of marks is exactly the number of completely labeled pairs in some nondegenerate $4\times(q-4)$ game.
+
+Indeed the four vectors of one mark positively span space. Assign positive weights to the other rows and cancel their weighted sum with a nonnegative combination of those four. Add a positive dependence on the four to ensure strict positivity everywhere. Rescale the rows by these weights, preserving marks, so their sum is zero. Take a basis of the orthogonal complement of the columns of this rescaled $G$ as the rows of $Z$, choosing the all-ones vector as one row. Its columns are homogeneous coordinates in dimension $q-4$. Any $q-3$ columns are independent, since a kernel vector supported on them would vanish at three independent Gale rows. An affine support with zeros at the complement of a marked facet is precisely a row-space vector positive on that facet and zero elsewhere. Such a vector exists exactly for a mark. The convex hull is simplicial, and any unused interior points give strictly redundant polar inequalities. Section~\ref{sec5} realizes the labeled polars, including these redundant labels. This proves the assertion.
+
+\paragraph{A minimal failure.}
+Let $n\ge9$ be the first odd column count violating the proposed odd formula. Write $m=n+4$, $q=m-1$, and let $L(n)=(n+1)^2/2$ denote the proposed pair count. For any two labels $i,j$ a counterexample must have
+\[
+ \nu_i+\nu_j-\nu_{ij}\ \ge\ N-L(n-2)\ \ge\ 2n+2 ,
+\]
+where $\nu$ counts selected facets containing the indicated labels. Indeed, after deleting both points, all old selected facets avoiding them remain positive circuits. The preceding realization bounds their number by $L(n-2)$, even if additional facets become marked. The first side is in generic position. No monotonicity of game equilibria is assumed.
+
+\paragraph{Rigidity at the intervening even optimum.}
+On $q$ labels consider any such marked configuration attaining
+$E=q(q-4)/2$ pairs. Deleting one vertex leaves at most $(q-4)^2/2=L(n-2)$ marks. Thus every vertex has at least $2(q-4)$ incident marks. Their average is exactly this number. If $b_i$ counts missing edges incident with $i$, then
+\[
+ u_i=2(q-1-b_i)-4-2(q-4)=2-2b_i .
+\]
+The missing edges form a matching and every facet through any endpoint is marked.
+
+Suppose this matching has $s>0$ edges. Its $2s$ endpoints each have $a_i\ge1$, while $\sum a_i\le3s$. Some endpoint $i$ lies in $H$. Write $ii'$ for its missing edge and $xy$ for the one it restores. Lemma~\ref{lem3} gives a bipyramid with equator $C$ on all the other $q-4$ labels besides $i,i',x,y$.
+
+\subsection{Excluding degree five}\label{sec13}
+
+In the link of $x$, the star of $i$ is the cone over $C$, and the complementary triangulated disk has exactly one interior vertex, $i'$. Every vertex of this link has even degree since all facets through $x$ are marked and their adjacency graph is bipartite. A chord of the disk between nonconsecutive boundary vertices would cut off a polygon with no interior vertex on the side away from $i'$. That polygon has an ear away from the endpoints of the chord. For a triangle take its third vertex. For a larger polygon use two nonadjacent ears, obtained from leaves of its triangle adjacency tree. The ear vertex would have degree two in the disk and degree three in the sphere, impossible. Thus the disk has no chord, and is the cone from $i'$. The same holds for the link of $y$.
+
+It follows that the entire join of the four-cycle $(i,x,i',y)$ with $C$ occurs in the boundary. This join is closed across every triangular ridge, so connectivity makes it the whole boundary. Every vertex of $C$ would then miss $|C|-3>1$ edges within $C$, contradicting the matching. Therefore $s=0$ at this even optimum.
+
+\paragraph{Unmarked facets do not share a triangle.}
+Every vertex now has $a_j=0$, $u_j=2$. Use the path argument of Section~\ref{sec3}. Every end tetrahedron of the visible path has a label unique to that tetrahedron. Indeed, start at the other end and follow the path. Each addition can introduce at most one label, and the $d_j-3$ tetrahedra use $d_j$ labels, forcing equality at every step. Each of the three boundary triangles at the last end contains its unique label.
+
+Suppose two unmarked facets share the triangle $abc$ and have fourth labels $z,w$. For each $j\in\{a,b,c\}$ these are the two unmarked facets through $j$, one at each end of the path. The unique end label on the $z$ side must be $z$, since the other triangle at the opposite end also contains the other two labels of $abc\setm\{j\}$. Thus $jz$ has exactly three incident tetrahedra. In the link of $z$ the adjacent vertices $a,b$ would both have degree three. Two adjacent degree-three vertices in a triangulated two-sphere force the tetrahedral boundary, by closing the two stars. Here there are $q-1>4$ vertices. This is impossible.
+
+\paragraph{Back to the odd counterexample.}
+At degree five, Section~\ref{sec11} forces the surviving marked facets to attain $E$ after one deletion. No further tetrahedron can be marked. The $B_i=2+a_i$ new tetrahedra are therefore unmarked. They form a connected visible patch with at least two members, contrary to the preceding conclusion. A first odd counterexample has minimum degree at least six. By Theorem~\ref{thm:seven}, the minimum degree restriction applies at nine columns. The preceding rigidity result applies to extremizers on twelve labels.
+
+\paragraph{The missing induction step.}
+If every configuration above $L(n)$ admitted two deletions losing at most $2n$ marks net of newly marked facets, the smaller odd case would give a contradiction. We have no proof of this assertion. It is a sufficient condition, stronger than needed for some configurations.
+
+\section{A limitation of balanced colorings}\label{sec14}
+
+\begin{proposition}
+For $m=2r+1$, $r\ge3$, the cyclic first polar admits a selected family of
+\[
+ 2r(r-2)+2\lceil r/2\rceil
+\]
+facets satisfying \eqref{cap} with an induced bipartite adjacency graph and equal color classes. This exceeds the swap count by $2\lceil r/2\rceil-2$.
+\end{proposition}
+\begin{proof}
+Use cyclic indices modulo $m$. Index facets by $F_{j,d}=\{j,j+1,j+d,j+d+1\}$ for $2\le d\le r$. For every even $0\le j<r$ color $F_{j,2}$ red and $F_{2r-1-j,2}$ blue. For the other layers use these intervals of starting positions, each of length $r$, leaving one position blank per layer.
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Layer & Red starts & Blue starts\\\midrule
+$d=2t\ge4$ &$1-t,\ldots,r-t$ &$r+1-t,\ldots,2r-t$\\
+$d=2t+1\ge3$ &$r+1-t,\ldots,2r-t$ &$-t,\ldots,r-1-t$\\\bottomrule
+\end{tabular}
+\end{center}
+We check every adjacency. A shared triple containing one consecutive pair and an isolated label permits moving the latter's partner one step from one side to the other. A shared consecutive triple permits extending either end. Thus successive layers connect $j$ to $j$ and $j-1$ in the next layer. Within layer two there are also adjacencies by a unit shift, and within the last layer by a shift of $\pm r$ from reordering the two cycle edges. There are no others.
+
+The unit shifts in layer two never connect equal colors, including at the wrap. Its red starts have $j,j-1$ blue or blank in layer three, and its blue starts have $j,j-1$ red or blank. For two subsequent layers the displayed intervals place each red interval together with its left shift in the next blue interval enlarged by the single blank, and conversely. An interval of length $r$ cannot contain two starts at cyclic distance $r$, handling the last layer. Each five-set induces a clique on the facets it contains, so the coloring implies capacity. Counting each color gives the result.
+\end{proof}
+
+\paragraph{What the construction separates.}
+For $m=11$ this yields 36 tetrahedra, 18 of each color, while the seven-column theorem allows only 32 complementary pairs. A balanced abstract coloring need not be realizable by the other player's polytope. This family precludes any proof of the swap value from the first polar, capacity and balanced bipartiteness alone. It gives no counterexample game.
+
+\paragraph{Open question.}
+Is $M(4,n)=(n+1)^2/2-1$ for all odd $n$? The values through seven and the restricted results are consistent with it. The even-even conjecture in \cite[Conjecture 2]{IT} does not assert this odd formula. A possible route is to control positive Gale circuits on general four-dimensional boundaries without enumerating their types.
+
+\section{Verification of the computations}\label{sec15}
+The result for seven columns uses the two classifications and data sets
+described in Section~\ref{sec6}. The analytic bounds in Theorem~\ref{thm:analytic}
+are independent of these inputs.
+
+The accompanying programs encode a tetrahedron with labels $i,j,k,l$ by
+$2^i+2^j+2^k+2^l$, starting the labels at zero. They can be run from the
+project directory with \texttt{Verify.ps1 -Full -Relabel}. The option
+\texttt{-RebuildData} regenerates the input tables from the original catalogues.
+
+\paragraph{Enumeration.}
+The programs \texttt{inputs.py} and \texttt{catalogue.py} prepare and check the
+two catalogues. The programs \texttt{screen.c} and \texttt{orient.c} implement
+the search in Section~\ref{sec5both}. We repeat the search after permuting the
+labels and changing the order of the facets. Agreement under relabeling is a
+consistency check. The covering argument is given in Sections~\ref{sec6}
+and~\ref{sec7}.
+
+\paragraph{An alternative computation.}
+As a cross-check, we also grew visible patches by the ordering argument
+of Section~\ref{sec10}. At each step we attached a tetrahedron along one
+or two triangles and identified equal patches reached in different orders.
+A separate odd-cycle search recovered the same 58,076 candidate records.
+For the resulting 2,387,625 selections we encoded the cofactor conditions
+and all three-term sign relations of rank three as Boolean clauses.
+MiniSat returned the same 461 surviving selections, compared by base
+identifier, facet list and selected subset. This check uses the same
+catalogues. The proof in Section~\ref{sec8} does not rely on the solver.
+
+\paragraph{Certificates.}
+The program \texttt{check.py} verifies the sign contradictions and the
+integer multiplicities in the strict product comparisons. The linear
+programs used to find the multiplicities are unnecessary for verification.
+The Lean program \texttt{Check.lean} independently checks the final
+certificates against the 187 ordered facet lists. The Lean kernel checks
+the counting implications and the comparison of links in
+\texttt{Lemmas.lean} and \texttt{EdgeLinks.lean}, assuming the geometric
+hypotheses stated there. This is a partial formalization. The passage
+from games to polytopes, the geometric deletion lemmas, the realization
+of the lower bound and the completeness of the finite searches remain
+outside the formal proofs.
+
+\paragraph{Other checks.}
+For Section~\ref{sec9}, \texttt{odd\_sat.py} produces the Boolean instances
+and \texttt{rup.c} verifies the proofs by reverse unit propagation. Verification
+requires no SAT solver. The programs \texttt{visible.py} and
+\texttt{vispass.py} implement Section~\ref{sec10} with the larger bit masks
+generated by \texttt{extbuild.py}. The script \texttt{games.py} counts
+moment-curve facets and checks rational games with up to nine columns by
+active-basis enumeration. The script \texttt{family.py} tests the construction
+in Section~\ref{sec14} on finite examples.
+
+\paragraph{Use of AI tools.}
+OpenAI's ChatGPT and Codex were used in developing and checking the
+mathematical arguments, writing the enumeration and verification programs,
+and preparing the manuscript.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{IT} C. Ickstadt, T. Theobald, and B. von Stengel. \emph{Equilibrium numbers in non-square bimatrix games}. \href{https://arxiv.org/abs/2609.24878v3}{arXiv:2609.24878v3}, 23 November 2026.
+\bibitem{W} A. Wadhawan. \emph{The maximum number of Nash equilibria in a nondegenerate $4\times6$ game is 29}. \href{https://github.com/SoulSniper-V2/nash-equilibria-4x6/blob/d51df8f9bb49bc047a165fe61aa1012b129237cb/equilibria-4x6.tex}{Manuscript d51df8f}, 22 December 2026.
+\bibitem{Cao} S. Cao. \emph{At most 85 Nash equilibria in a nondegenerate $6\times6$ bimatrix game}. \href{https://doi.org/10.5281/zenodo.25466972}{Zenodo 25466972}, version 1.0.0, 2026.
+\bibitem{F} M. Firsching. \emph{Realizability and inscribability for simplicial polytopes via nonlinear optimization}. Math. Program. 166 (2017), 273--295. Numbering from \href{https://arxiv.org/abs/1508.02531}{arXiv:1508.02531}.
+\bibitem{Data} M. Firsching. \href{https://firsching.ch/polytopes}{Catalogue of polytope realizations}, neighborly four-polytopes with eleven vertices.
+\bibitem{M} C. Medgyes. \emph{The inscribed 4-polytope of maximal volume with ten vertices}. \href{https://arxiv.org/abs/2611.14674}{arXiv:2611.14674}. \href{https://github.com/csabamedgyeswork/inscribed-polytopes/tree/maxvol-d4-n10-v1/results/certificates/d4-n10/types}{Facet export, tag maxvol-d4-n10-v1}.
+\end{thebibliography}
+\end{document}
