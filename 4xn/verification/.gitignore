@@ -7,3 +7,13 @@ __pycache__/
 /data/screen17/*.txt
 /data/screen17/*.stat
 /data/cyclic_base.res
+/work/**/tmp/
+/work/induction/build/
+/work/witness/phase2/replay_tmp/
+/work/witness/zig-global/
+/work/witness/zig-local/
+*.exe
+*.pdb
+*.obj
+*.dll
+*.pyc

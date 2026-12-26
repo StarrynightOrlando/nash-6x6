@@ -59,15 +59,21 @@ int main(int argc,char **argv){
  assert(argc==3);
  FILE *f=fopen(argv[1],"r");int M;
  assert(f&&fscanf(f,"p cnf %d %d",&N,&M)==2);
- val=(int*)calloc(2*N+1,sizeof(int))+N;
- watch=(Clause**)calloc(2*N+1,sizeof(Clause*))+N;
- trail=malloc((N+1)*sizeof(int));int *a=malloc((N+1)*sizeof(int));
- int *mark=calloc(2*N+1,sizeof(int))+N;
+ assert(N>0&&N<100000000&&M>0);
+ /* Use a typed base, then shift by N elements, so [-N,N] is valid.
+    Adding N directly to calloc's void* is a byte offset on some compilers. */
+ size_t width=2*(size_t)N+1;
+ val=calloc(width,sizeof *val);
+ watch=calloc(width,sizeof *watch);
+ int *mark=calloc(width,sizeof *mark);
+ trail=malloc((N+1)*sizeof(int));int *a=malloc(width*sizeof *a);
+ assert(val&&watch&&mark&&trail&&a);
+ val+=N;watch+=N;mark+=N;
  for(int pass=0;pass<2;pass++){
   int tot=0,n=0,t;
   while(fscanf(f,"%d",&t)==1){
    assert(t>=-N&&t<=N);
-   if(t){if(!mark[t]){assert(n<N);a[n++]=t;mark[t]=1;}continue;}
+   if(t){if(!mark[t]){assert((size_t)n+1<width);a[n++]=t;mark[t]=1;}continue;}
    tot++;
    for(int i=0;i<n;i++)mark[a[i]]=0;
    if(pass){

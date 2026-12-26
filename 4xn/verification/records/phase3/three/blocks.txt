@@ -1,0 +1,5 @@
+g0     fillg 6 7 0 908 0 0
+g1     fillg 6 7 910 916 0 0
+g90    fillg 6 7 909 909 0 0 0 2
+g91    fillg 6 7 909 909 0 0 1 2
+arg6=0 means the default 54. The replayer may write the explicit value.

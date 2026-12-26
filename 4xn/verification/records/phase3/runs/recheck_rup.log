@@ -1,0 +1,39 @@
+13 52 0
+verified UNSAT via 70730 RUP additions for 104612 clauses
+13 52 1
+verified UNSAT via 50185 RUP additions for 104505 clauses
+13 52 3
+verified UNSAT via 323164 RUP additions for 107473 clauses
+15 74 0
+verified UNSAT via 282197 RUP additions for 243027 clauses
+m 7 goal 10 variables 250
+verified UNSAT via 305 RUP additions for 2188 clauses
+m 9 goal 20 variables 638
+verified UNSAT via 4042 RUP additions for 11311 clauses
+m 11 goal 34 variables 1330
+verified UNSAT via 38305 RUP additions for 39470 clauses
+certified patterns to check 1954 clauses 12131
+verified UNSAT via 23193 RUP additions for 12131 clauses
+edges 8 states 364 minimum 7
+edges 9 states 526 minimum 8
+edges 10 states 462 minimum 10
+edges 11 states 665 minimum 11
+edges 12 states 552 minimum 13
+edges 13 states 638 minimum 14
+edges 14 states 528 minimum 16
+edges 15 states 633 minimum 17
+edges 16 states 528 minimum 19
+PASS every length >= 8 by two-step translation at 14 16
+certified patterns to check 1954 clauses 12131
+verified UNSAT via 23193 RUP additions for 12131 clauses
+edges 8 states 360 minimum 7
+edges 9 states 456 minimum 8
+edges 10 states 413 minimum 10
+edges 11 states 532 minimum 11
+edges 12 states 469 minimum 13
+edges 13 states 510 minimum 14
+edges 14 states 450 minimum 16
+edges 15 states 507 minimum 17
+edges 16 states 450 minimum 19
+PASS every length >= 8 by two-step translation at 14 16
+PASS corrected verifier

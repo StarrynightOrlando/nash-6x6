@@ -1,0 +1,3 @@
+replay False total 15955 RUP 17921589 sha cb3e1ce2895990e81772b1123226fb9b48a59d6fc53839e8f57b2eff02f0644a
+replay True total 15955 RUP 17921589 sha cb3e1ce2895990e81772b1123226fb9b48a59d6fc53839e8f57b2eff02f0644a
+all per-candidate counts and formula-plus-trace hashes agree
