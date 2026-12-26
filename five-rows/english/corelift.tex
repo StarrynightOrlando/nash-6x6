@@ -1,0 +1,339 @@
+\section{Lifts of the seven-label family for all even sizes}
+\label{app:core}
+
+We return to the question that motivated the five-row study.
+Its counterexamples might suggest possible counterexamples in six
+rows. We give a uniform obstruction for the two configurations
+used in Theorem~\ref{thm:seven}. This time the hypothesis specifies
+more data than the selected sets alone. We also give versions using
+less information at individual sizes.
+
+\subsection{Compressing a collection of compatible simplices}
+
+Use the seven fixed labels in \eqref{eq:core} followed by the
+ordered labels $a_s=7+s$ from \eqref{eq:arc}. By
+Lemma~\ref{lem:flag} the sign of every increasing six-row
+determinant of the first table depends only on the subset of
+the seven fixed labels occurring in it. That sign is $\chi_6$ on
+the corresponding ordered subset. We use this fact for groups
+of maximal simplices in a common triangulation.
+
+\begin{lemma}[Compression]\label{lem:compression}
+Consider a group of increasing six-sets with the same number of
+terminal pairs of variable labels. For each such pair the earlier
+label is fixed throughout the group. Its later label can vary in the
+open interval before the next fixed earlier label, or up to the end
+for the last pair. Remove the terminal pairs. The remaining record
+has length $k$. Optionally, its last position can be replaced by a
+common placeholder if this is an arc label in an interval after
+all the ordinary retained labels and before all removed pairs.
+Records without a label in that interval use no placeholder.
+The varying intervals are disjoint and avoid the ordinary retained
+labels and the fixed entries of the removed pairs.
+
+In a collection of compatible simplices within this group, the
+compressed records are distinct. Moreover, take any increasing
+$(k+1)$-set $W$ in the union of two records. Give its member $w_i$
+the sign
+\begin{equation}\label{eq:compressed}
+   (-1)^i\chi_6\bigl((W\setm\{w_i\})\cap\{0,\ldots,6\}\bigr).
+\end{equation}
+The placeholder is treated as an arc label. If one sign class is
+contained in the first record and the other in the second, the
+original simplices are incompatible.
+\end{lemma}
+
+\begin{proof}
+First consider the test on $W$. Restore the removed terminal
+pairs to obtain seven positions. A fixed earlier entry of such a
+pair belongs to both simplices. The signs at the retained
+positions are still the signs in \eqref{eq:compressed}. All signs
+are determined by the ordered positions and the fixed labels, so
+each variable position can be filled from the simplex required
+by its sign. This includes the placeholder if present. The intervals
+keep these choices in order. The resulting seven labels witness a
+conflict by Lemma~\ref{lem:conflict}.
+
+Now suppose two different simplices gave the same record. Choose
+one varying position at which their actual labels differ. Retain
+both values of this position in the expansion, and one value at
+each other position. There are seven positions. The two values
+are consecutive, and deletion of either leaves the same fixed
+labels in the minor, so their coefficients have opposite signs.
+Choose the overall sign to match these two values to their
+respective simplices. Fill all other varying positions from the
+side prescribed by their signs. This again gives a conflict.
+\end{proof}
+
+\subsection{A uniform upper bound for these lifts}
+
+\begin{theorem}\label{thm:corelift}
+Let $n=2+2t$, $t\ge2$. Suppose that in a one-label projection of
+a six-row game, the first configuration has the six-row determinant
+signs of \eqref{eq:core}--\eqref{eq:arc}, up to global reversal,
+and the complements of the second-side facets form precisely the
+positive-circuit family of those tables, with the same relabeling.
+Then
+\[
+                    N_6<N_\star(6,n)=\frac{(n+6)(n^2+2)}6 .
+\]
+The assertion allows changes of coordinates preserving the specified
+data, as well as the loss of some of the projected pairs on lifting.
+\end{theorem}
+
+\begin{proof}
+The projected family has size $|\Sel|=n^2+2n-8$. All old labels
+are vertices on the first side, by the facet count in
+Appendix~\ref{app:local}. By Lemma~\ref{lem:lift}, after cancellation
+we need only compatible exterior six-sets containing a member of
+$\Pos\setm\Sel$. Group six-sets with zero or one arc label together,
+replacing one such label by a placeholder if present. Group the
+others by the subscript $c$ of the penultimate arc label.
+Remove their last two entries $a_c,a_v$, where $v>c$.
+Within a group the resulting four-element records are distinct
+by Lemma~\ref{lem:compression}.
+
+\paragraph{The first four sizes.}
+For $2\le t\le5$ enumerate $\Pos$ and $\Sel$ by the two determinant
+tests. Add any further label to any $F\in\Pos\setm\Sel$. Form the
+groups just specified, compress their members, and remove
+duplicates. A clique of conflicts under \eqref{eq:compressed}
+can supply at most one simplex. The following are counts of cliques
+in covers of the indicated groups, with the initial group first.
+\begin{center}
+\begingroup\tablefont
+\begin{tabular}{@{}rrlrr@{}}
+\toprule
+$n$&$|\Sel|$&Clique counts& Even bound on $N_6$&$N_\star$\\
+\midrule
+6 &40 & $5,7,10,8$                          &70 &76\\
+8 &72 & $5,7,12,13,17,17$                   &142&154\\
+10&112& $5,7,12,14,21,24,30,31$             &256&272\\
+12&160& $5,7,12,14,21,24,34,40,48,49$        &414&438\\
+\bottomrule
+\end{tabular}
+\endgroup
+\end{center}
+For example the sum for $n=8$ is 71, giving $72+71=143$
+before parity. The verifiers check the members of every clique,
+without needing the cover to be optimal.
+
+\paragraph{Longer sequences.}
+For $t\ge6$ relax the condition on exterior six-sets to containing
+any member of $\Pos$. In the initial group it suffices to try
+either parity for a single arc label. Six conflict cliques suffice.
+For fixed $c$ and a given four-element prefix, try each of
+$v=c+1,c+2,c+3$ for the last label of the six-set. These choices
+cover the possible swap within a block and both parities after
+that block. Including indices beyond the actual sequence can
+only enlarge the candidate set. For each $c\le15$ we have the
+following clique bounds,
+\begin{equation}\label{eq:shortc}
+ \begin{split}
+ (B(0),\ldots,B(7))&=(8,12,16,21,27,34,43,52),\\
+ (B(8),\ldots,B(15))&=(63,74,87,100,115,130,147,164).
+ \end{split}
+\end{equation}
+
+For $c\ge16$ group the first twelve arc labels with the original
+seven labels. Thus the first part is $0,\ldots,18$ and the
+remaining positions available to a four-element prefix have
+labels $19+j$, $0\le j<s$, where $s=c-12\ge4$.
+This cut is made between whole blocks. Determinant signs still
+use the original seven fixed labels. We bound the prefixes
+according to their number of positions after the cut.
+
+\paragraph{Zero or one.}
+A single varying position after the cut can be represented by the
+placeholder 19. In testing the opposite positive circuits there
+are two or three positions after the cut, including the last two
+positions $a_c,a_v$. Erase the empty blocks. For every word of
+occupied blocks, each contributing a left position, a right
+position or both, use the rank-four cofactor test. All possible
+orders and parities are included. This supplies 2,989 compressed
+candidates, covered by 133 conflict cliques.
+
+\paragraph{Two or three.}
+Write the late positions in the prefix as $(j,k)$ or $(i,j,k)$.
+Fix $j$, remove the pair $j,k$ as well, and represent $i$ by
+the placeholder 19 when present. We have $0\le j\le s-2$.
+A compressed record is a pair of labels. Order the possible
+labels as
+\begin{equation}\label{eq:intervalorder}
+               0,5,4,6,19,18,17,\ldots,8,7,3,2,1 .
+\end{equation}
+The two-position determinant sign obtained from \eqref{eq:compressed},
+with the permutation sign for the displayed order, is negative for
+each of the $\binom{20}2$ pairs, by the first two columns of $K^0$
+and the prefix rule. For three positions in this order the two
+endpoints therefore have equal circuit signs and the middle has
+opposite sign. Regard each record as an interval between the two
+positions. Two distinct intervals with overlapping interiors
+put an endpoint of one strictly inside the other, giving a
+three-position conflict. Repetition is excluded by
+Lemma~\ref{lem:compression}. Thus at most nineteen intervals are
+available, or eighteen if $j=0$ and the placeholder is absent.
+
+There are two more reductions. In the occupied-block test there
+are now four or five variable positions. Retain the parity of $j$.
+If $j=s-2$, then $j,k,s$ are consecutive, so in the shortened
+word the distance from the first of these to the last is two.
+The rank-four test with those restrictions gives the following
+table. A missing elementary interval joins consecutive labels
+of \eqref{eq:intervalorder}.
+\[
+\begin{array}{c|c|r|l|r}
+ j=s-2 & j\bmod 2 &\text{Candidates}&
+   \text{Required missing intervals}&\text{Bound}\\ \hline
+ \text{No}&0&190&\text{none}&19\\
+ \text{No}&1&145& (3,2)&18\\
+ \text{Yes}&0&145& (3,2)&18\\
+ \text{Yes}&1&71&(3,2),\ (4,6)&17
+\end{array}
+\]
+A missing elementary interval is either unused or covered by
+a longer interval. Either way at least one place in an optimal
+packing of elementary intervals is lost. Covering both indicated
+intervals together uses at least three elementary intervals.
+When $j=0$ the lost place at the placeholder is counted separately,
+and neither of the two additional losses applies. Hence the limit
+for each $j$ is
+$19-(j\bmod2)-\mathbf1_{\{j=0\}}-\mathbf1_{\{j=s-2\}}$.
+
+\paragraph{Four.}
+For a late prefix $u<v<w<z$ record the pair $(u,w)$.
+Two prefixes with this same pair conflict. If their second entries
+differ, take the five positions $u,v_{\rm small},v_{\rm large},w$
+and the last entry of the prefix containing $v_{\rm large}$.
+If only their last entries differ, use $u,v,w,z_{\rm small},z_{\rm large}$.
+In both cases the alternating signs on five arc labels give
+\eqref{eq:compressed}. Thus there are at most $\binom{s-2}{2}$
+possible pairs, the nonconsecutive pairs in $0,\ldots,s-2$.
+
+For each odd $i$ with $0\le i\le s-5$, four consecutive entries
+$i,i+1,i+2,i+3$ are impossible. For five arc labels the positive
+circuit test says that the original parities alternate when sorted
+in the swapped order. The four displayed entries in that order
+begin with parities even, even, odd, odd. The terminal entries
+cannot interleave with them since $s\ge i+5$. Deleting any one
+of the six positions still leaves consecutive like parities.
+Consequently the pairs $(i,i+2)$ and $(i+1,i+3)$ cannot both
+occur. Indeed the first would require $i,i+1,i+2,z$ with
+$z>i+3$. With the second present, the positions
+$i,i+1,i+2,i+3,z$ give an alternating conflict. Different odd
+starts use disjoint pairs. This reduces the bound to
+$\binom{s-2}2-\lfloor(s-4)/2\rfloor$.
+
+\paragraph{Summing the groups.}
+The three contributions for $c\ge16$ give
+\[
+\begin{aligned}
+ B(c)&=133+
+ \sum_{j=0}^{s-2}\left(19-(j\bmod2)-\mathbf1_{\{j=0\}}
+                                  -\mathbf1_{\{j=s-2\}}\right)\\
+ &\hspace{12mm}+\binom{s-2}2-\left\lfloor\frac{s-4}2\right\rfloor
+       =\frac{c^2+7c}{2}+4 .
+\end{aligned}
+\]
+The allowance between the swap number and the five-row projection is
+\[
+  T(t)=N_\star(6,n)-|\Sel|=\frac{n^3-10n+60}{6}
+              =\frac43 t^3+4t^2+\frac23t+8 .
+\]
+At $t=6,7,8,9$ the differences
+$T(t)-(6+\sum_{c=0}^{2t-2}B(c))$ are $1,8,17,23$.
+For $t\ge9$, increasing $t$ by one increases $T$ by
+$4t^2+12t+6$, while $B(2t-1)+B(2t)=4t^2+12t+5$.
+The difference is positive for every $t\ge6$. The finite
+clique checks used in the proof are described just below.
+\end{proof}
+
+The lists in \file{core_cliques.json} include the groups at
+$t=2,3,4,5$, the initial group, the sixteen groups in
+\eqref{eq:shortc} and the group with at most one late prefix
+position. For each group reconstruct its candidates as above.
+For every pair assigned to one clique, enumerate the $(k+1)$-sets
+in its union and check a witness in \eqref{eq:compressed}.
+There are 46 lists with 23,043 candidates and 340,673 pairs to
+check. The independent check in \file{core_audit.py} also forms
+the actual 29-label configuration at $t=11$. Five whole blocks
+remain after the cut there, enough to represent every word with
+at most five occupied blocks. The unbounded part of the proof is
+the compression and interval count, independent of a numerical
+extrapolation.
+\subsection{What follows from fewer prescribed data}
+
+We record two variations that use only the selected sets on the
+second side. They illustrate how the cancellation lemma works when
+one does not initially know the full projected count.
+
+\begin{proposition}\label{prop:anchors}
+Suppose, after a simultaneous relabeling, a projection contains
+all the selected sets of Theorem~\ref{thm:seven} for the indicated
+$n$. At $n=6,8$ this alone implies $N_6\le66,154$, respectively.
+At $n=10,12$, if in addition the first-side six-row determinant
+signs are those of that theorem, then $N_6\le264,436$,
+respectively. Here the two numbers in each case correspond to
+the two sizes in their stated order.
+\end{proposition}
+
+\begin{proof}[Proof by finite certificates]
+Use $S$ for the given selections. Apply the support and sign
+propagations of Section~\ref{sec:conflict}. For the two larger
+sizes use the full first-side signs. In all four cases each
+potential positive circuit outside $S$ already has two exterior
+first-side determinants of opposite sign in \eqref{eq:Ktest}.
+Thus $\Sel=S$ follows from the data, independently of an
+unrestricted five-row bound. The finite lists have the following
+sizes, with $H,U$ the required and possible positive circuits.
+\[
+\begin{array}{r|r|r|r|r}
+ n& |S| & |H|& |U|&\text{Candidate six-sets}\\ \hline
+ 6&40&58&79&144\\
+ 8&72&118&233&638\\
+ 10&112&201&597&2\,063\\
+ 12&160&309&1\,330&5\,393
+\end{array}
+\]
+At $n=6$ the 174 signed states have a maximum stable set of size
+27 by the exact recursion in Section~\ref{sec:liftcerts}.
+It suffices to exclude size 28. This gives $N_6\le40+27$, hence
+$N_6\le66$. For $n=10,12$ use every six-set obtained by adjoining
+one label to a member of $U\setm S$. Apply the preceding compression
+with the specified first-side signs. The clique counts in order,
+starting with the initial group, are
+\[
+\begin{array}{c|l|r}
+ n&\text{Clique counts}&\text{Bound before parity}\\ \hline
+ 10&6,7,12,14,22,26,33,33&265\\
+ 12&6,7,12,14,22,26,39,45,54,52&437 .
+\end{array}
+\]
+
+At $n=8$ there are 855 signed states. Enumerate the families
+between $H$ and $U$ satisfying the zero-or-two condition, by
+branching on an undecided five-set and propagating as in
+Section~\ref{sec:liftcerts}. There are 1,194 such families. For
+each, the active states have at least one endpoint in the family
+outside $S$. In addition to the signed simplex conflicts, two
+states that are never active in the same family can be placed
+together in a clique. The supplied list of 2,358 cliques requires
+389,255 pair checks, 1,559 using this last test.
+
+For a nonnegative integer weight $w_C$ on every clique put
+$W=\sum_C w_C$ and $m(x)=\sum_{C\ni x}w_C$. For a given family
+it suffices to have
+\[
+                         84m(x)>W
+                  \quad\text{for every active state }x .
+\]
+Indeed a stable set of active states has total $m$-weight at most
+$W$, since it meets each clique at most once. Such a set cannot
+have 84 members. The verifier checks 27 integer weight assignments.
+For each of the 1,194 families at least one assignment satisfies
+all the strict inequalities. The minimum certified positive
+margin is 2,822. Hence $N_6\le72+83=155$ and evenness gives 154.
+The two programs \file{strong_anchor.py} and \file{strong_partial.py}
+check the asserted lists and bounds. No floating-point optimality
+claim is used.
+\end{proof}

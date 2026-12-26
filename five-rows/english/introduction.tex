@@ -1,0 +1,215 @@
+\begin{abstract}
+We prove that the largest numbers of Nash equilibria of nondegenerate
+$5\times6$ and $6\times6$ bimatrix games are 39 and 75, respectively.
+Both upper bounds are computer-assisted. The six-strategy result meets
+the lower bound of von Stengel. The two problems are linked by projecting
+a completely labeled pair onto a vertex figure on one side and deleting
+a vertex on the other. For five rows and even $n\ge6$, a cyclic
+five-dimensional polar permits at most $n^2+1$ equilibria, with equality.
+We construct rational games with $n^2+2n-9$ equilibria for every such
+$n$. For the upper bounds we count faces exposed by deletion and record
+the signs of the facets that fail to contribute. For eight, ten
+and twelve columns we obtain upper bounds of 77, 117 and 167,
+respectively. Finally we test whether
+the extremal five-row patterns can occur as projections of six-row
+games. A triangulation constraint and a cancellation at its boundary
+give the sharp square bound and restrictions at equality.
+\end{abstract}
+
+\section{Results and the route to the square case}\label{sec:results}
+
+Let $M(d,n)$ be the maximum number of distinct Nash equilibria in a
+nondegenerate $d\times n$ bimatrix game. Both pure and mixed equilibria
+are counted. Nondegeneracy means that against a mixed strategy supported
+on $k$ pure strategies, the other player has at most $k$ pure best
+responses. We use
+\[
+                         E(d,n)=M(d,n)+1 .
+\]
+The extra unit is the artificial pair in the labeled-polytope
+description. A fixed game will have $N$ pairs and $N-1$ equilibria.
+
+\begin{theorem}\label{thm:main}
+The exact maxima in six columns are
+\[
+                  M(5,6)=39,\qquad M(6,6)=75 .
+\]
+For every even $n\ge6$ there is a nondegenerate rational $5\times n$
+game with $n^2+2n-9$ equilibria. If the five-dimensional polar is
+cyclic, the maximum is $n^2+1$, with the other polar unrestricted.
+\end{theorem}
+
+The value 75 was attained by von Stengel~\cite{vS}, who thereby
+exceeded the 63 equilibria of the six-strategy coordination game.
+Counting all vertices of one best-response polytope by the upper
+bound theorem~\cite{UBT} gives 111 as an upper bound. A previous
+manuscript~\cite{Cao85} reduced this
+to 85 by deleting vertices and counting restored triangles. The
+argument in the present paper starts with the same geometric operation.
+It eventually uses it on \emph{both} sides of a game.
+
+\subsection{Why five rows enter}
+
+Write $d_i$ for the number of pairs using label $i$ on the first
+polar. Passing to the vertex figure at $i$ and deleting $i$ on the
+opposite polar preserves these $d_i$ pairs. The resulting game may
+have additional pairs. After summing over labels we obtain
+\begin{equation}\label{eq:main-reduction}
+                d E(d,n)\le(d+n)E(d-1,n).
+\end{equation}
+For six rows the known swap construction with even $n$ has
+$(n+6)(n^2+2)/6$ pairs~\cite{ITvS26}. Its five-dimensional vertex
+figures are cyclic. Their average contribution in the original game is
+$n^2+2$. The one-sided cyclic bound in Theorem~\ref{thm:cyclic5}
+shows that this is the exact contribution at each label.
+
+This suggested that $E(5,n)$ might equal $n^2+2$ in general. Such a
+bound would immediately settle six rows with an even number of columns
+by \eqref{eq:main-reduction}. The first obstruction is the small
+integer game in Section~\ref{sec:counter}. It has 39 equilibria in six
+columns. The construction of Theorem~\ref{thm:seven} shows that the
+excess over the cyclic optimum is at least $2n-10$ for every even
+$n\ge6$. In particular, the proposed five-row identity fails at every
+one of these sizes. The conjecture for two even dimensions in
+\cite[Conjecture~2]{ITvS26} has different hypotheses.
+
+\begin{table}[htbp]
+\centering\tablefont
+\caption{Equilibrium counts, with the artificial pair removed.
+The last two numerical columns refer to the unrestricted model.}
+\label{tab:overview}
+\begin{tabular}{@{}lrrrl@{}}
+\toprule
+Game & Cyclic value & Attained & Upper bound & Upper-bound argument\\
+\midrule
+$5\times6$  &37 &39 &39 &Facet coverage and signs\\
+$5\times8$  &65 &71 &77 &Signed omissions and links\\
+$5\times10$ &101&111&117&Odd triangles and links\\
+$5\times12$ &145&159&167&Deletion and signed counts\\
+$6\times6$  &75 &75 &75 &Obstructions to lifting\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For odd $m=n+5\ge13$ we prove an unrestricted five-row upper bound
+by counting omissions with signs. In the notation of
+Theorem~\ref{thm:fiveupper} this gives
+\begin{equation}\label{eq:general-range}
+ n^2+2n-9\ \le\ M(5,n)\
+ \le\ (n+1)(n+2)-1-2\left\lceil\frac{3(n+5)}{8}\right\rceil .
+\end{equation}
+The eight-column improvement in Theorem~\ref{thm:eight} uses a small
+enumeration of signed incidence matrices. For ten columns, retaining
+the parity of the triangle degrees and transporting colors in
+vertex links lowers the upper bound from 119 to 117
+(Theorem~\ref{thm:ten}). The twelve-column bound in
+Table~\ref{tab:overview} also has a separate finite verification
+in Theorem~\ref{thm:twelve}. The exact maxima at these three
+sizes remain undetermined here.
+
+\subsection{What survives the failure of the five-row identity}
+
+The unrestricted $5\times6$ bound leaves a second obstruction.
+Substituting $E(5,6)=40$ into \eqref{eq:main-reduction} yields
+$M(6,6)\le79$. The missing information is compatibility with a lift.
+If a six-strategy game had more than 75 equilibria, parity would
+give at least 78 pairs. Some label would occur at least 39 times
+on the first side. Its projection has even cardinality, so it must
+have exactly 40 pairs. This isolates one finite problem.
+
+We cover the possible forty-element families of selected facets.
+The facets away from the distinguished vertex project to simplices
+of a common triangulation. On the other side, a new facet is created
+along a ridge with two old incident facets. If both old complements
+were selected, at least one selection is lost. A boundary simplex of
+the triangulation can be charged for such a loss only once.
+After this cancellation, our certificates bound the remaining
+contribution by 35. Thus a game with a forty-pair projection has
+at most 74 pairs, whereas an extremal square game has 76. We obtain
+a restriction with no analogue in the averaging inequality.
+
+\begin{corollary}\label{cor:profile-intro}
+In every nondegenerate $6\times6$ game with 75 equilibria, each of the
+twelve labels occurs on either side in exactly 38 of the 76 pairs,
+19 in each index class. Each of the 24 one-label projections
+preserves exactly 38 pairs. Both polars have complete graphs.
+\end{corollary}
+
+The proof, with a further sign restriction, is
+Theorem~\ref{thm:rigidity}. Table~\ref{tab:steps} distinguishes the
+logical roles of the different bounds. The new proof of 75 is
+independent of the earlier numerical bound 85.
+
+\begin{table}[htbp]
+\centering\tablefont
+\caption{Successive bounds on the six-strategy problem.}\label{tab:steps}
+\begin{tabular}{@{}r p{.36\linewidth} p{.48\linewidth}@{}}
+\toprule
+Bound & Information retained & Step that gives the bound\\
+\midrule
+111 & One polar & The upper bound theorem for faces\\
+85 & Restored faces and links &
+  Weighted counts and a divisibility test\\
+79 & The exact five-row maximum & Averaging over the twelve labels\\
+75 & A whole projected family &
+  Boundary cancellation and conflicts\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Methods and verification}
+
+We give the geometric arguments explicitly, including the parts of
+the deletion method used in~\cite{Cao85}. The four-row case illustrates
+how little information about the other polar can suffice. In dimension
+five, a signed record retains information that is invisible to a count
+of missing edges. In the final lift we also need the relative positions
+of simplices. The appendices treat several uses of the same ideas
+beyond the two exact maxima. They include changes of realization that
+preserve both labeled facet families, upper bounds for noncyclic
+polars, and a comparison with regular complementary complexes.
+
+The two exact upper bounds are finite mathematical arguments with
+computational parts. The enumeration starts from simplices, admits
+nonrealizable intermediate tables, and applies necessary conditions.
+We never infer a game from a surviving combinatorial table. All lower
+bounds have actual payoff matrices. Section~\ref{sec:verification}
+gives the verification commands, separates complete coverage from
+checkpoint verification, and describes the additional independent
+checks. Throughout the paper an assertion about a particular game
+or a specified class is distinguished from an unrestricted maximum.
+
+\subsection{Guide to the proofs}
+
+For the shortest route to the counterexample, the matrices in
+Proposition~\ref{prop:integer} can be checked directly. For the
+infinite sequence, Proposition~\ref{prop:gale} explains how the
+two sign tables give payoffs, and Theorem~\ref{thm:seven} counts
+the selections by reading pairs of new labels. Formula
+\eqref{eq:nested} gives the entries without matrix inversion.
+
+For the exact square maximum, the essential geometric steps are
+Lemmas~\ref{lem:color}, \ref{lem:dimension}, \ref{lem:patch}
+and~\ref{lem:restore}, the small-figure bound in
+Lemma~\ref{lem:ten}, and Sections~\ref{sec:geometry}--\ref{sec:lift}.
+The exact count on paths and cycles in Lemma~\ref{lem:path} explains
+the cancellation, although the finite proof only needs its inequality
+version. The five-row bounds for eight and more columns play no
+role in this proof.
+
+Three further results concern the scope of the methods.
+Theorem~\ref{thm:local} allows a change in the first polar while
+leaving the second unrestricted. Theorem~\ref{pr:spectrum} shows
+that even keeping both labeled facet tables fixed does not
+determine the counts after contracting two labels. In six rows,
+Theorems~\ref{sx:cyclic} and~\ref{sx:flip} give upper bounds for
+families of lifts and simultaneous local changes. These results
+help separate the information in a face table from the additional
+information supplied by a realization.
+
+Finally, Appendix~\ref{app:signed} gives another use of the
+omissions. They determine signed incidence sums of every lower
+order. With four known vertex stars on thirteen labels, these
+sums determine all the remaining signed facets. An associated
+rank inequality is sharp throughout the family of
+Theorem~\ref{thm:seven}.

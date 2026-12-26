@@ -1,24 +1,17 @@
 cff-version: 1.2.0
-message: "Please cite the preprint using the version you consulted."
-title: "At most 85 Nash equilibria in a nondegenerate 6 × 6 bimatrix game"
+message: "Please cite the manuscript you used. The earlier 85-bound preprint has a separate citation in source/CITATION-v1.cff."
+title: "Nash equilibria in five-row bimatrix games and the 6 × 6 maximum"
 authors:
   - family-names: "Cao"
     given-names: "Shicheng"
-version: "1.0.0"
-doi: "10.5281/zenodo.25466972"
-identifiers:
-  - type: doi
-    value: "10.5281/zenodo.25466971"
-    description: "Zenodo DOI for all versions of the preprint."
 repository-code: "https://github.com/StarrynightOrlando/nash-6x6"
 preferred-citation:
   type: unpublished
-  title: "At most 85 Nash equilibria in a nondegenerate 6 × 6 bimatrix game"
+  title: "Nash equilibria in five-row bimatrix games and the 6 × 6 maximum"
   authors:
     - family-names: "Cao"
       given-names: "Shicheng"
   year: 2026
   month: 12
-  notes: "Preprint v1. Awaiting independent review."
-  doi: "10.5281/zenodo.25466972"
-  url: "https://doi.org/10.5281/zenodo.25466972"
+  notes: "Preprint with computer-assisted proofs. Awaiting independent review."
+  url: "https://github.com/StarrynightOrlando/nash-6x6/blob/main/five-rows/Cao-Nash-Five-Rows-and-Six-by-Six.pdf"

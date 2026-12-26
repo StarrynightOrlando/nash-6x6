@@ -1,0 +1,434 @@
+\section{A seven-label obstruction from two vertex links}
+\label{ten:twist}
+
+A pair of vertices sometimes determines most of the geometry of its
+common link.  We use two such pairs.  Starting from either pair we
+can describe the facets that meet both.  Keeping the multiplicities
+of their intersections with seven specified labels gives a small
+finite comparison.  The other eight labels may be permuted freely
+in the two descriptions.
+
+Write $L_x=\lk_K(x)$ for the link in the simplicial boundary of $K$.
+Call a triangle \emph{odd} when it belongs to an odd number of
+facets.  Juxtaposition of labels or label sets denotes union in this
+section.
+
+\begin{proposition}\label{ten:twistprop}
+Let $K$ be a simplicial five-polytope on fifteen vertices with
+complete graph.  Choose seven distinct vertices
+\[
+       s,t,c,\quad A=\{a,a'\},\quad B=\{b,b'\},
+       \qquad C=stcAB .
+\]
+The following conditions are incompatible.
+\begin{enumerate}
+\item Each of $A,B$ forms a triangle with every other vertex, and
+\[
+    L_a\cap L_{a'}=\lk_K(A),\qquad
+    L_b\cap L_{b'}=\lk_K(B).
+\]
+\item The sets $sAB,tAB,stcA,stcB$ are facets.
+The four-sets $Acb'$ and $Bca'$ are faces.
+\item Every odd triangle meeting $A\cup B$ lies in $C$.
+The triangles $a'cb$ and $b'ca$ are odd.
+\end{enumerate}
+The proof uses a finite enumeration of colored disks and candidate
+tetrahedra.
+\end{proposition}
+
+In an application to a signed record, Lemma~\ref{ten:chain} gives
+the first condition if, within each pair, one nonempty effective
+support is contained in the other.  Either direction of containment
+suffices, independently for the two pairs.  The primes distinguish
+the roles in the second and third conditions.  A four-set of
+effective positions certifies a face even when the remaining
+position of the facet is unknown.  Lemma~\ref{ten:odd} determines
+the odd triangles from the record.  The proposition itself uses
+only the stated conditions on the first polytope.
+
+\subsection{Three disks on a common boundary}
+
+Consider $A$ first.  Its link $S=\lk_K(A)$ is a triangulated
+two-sphere using all thirteen vertices outside $A$.  Let $U_a$ be
+the closed antistar of $a'$ in $L_a$, consisting of all faces avoiding
+$a'$, and define $U_{a'}$ with the two roles exchanged.  These are
+three-balls with common boundary $S$.  Indeed, deleting the open
+star of a vertex in the boundary of a simplicial polytope leaves a
+ball, as seen by projection from the vertex to its vertex figure.
+All vertices of either ball lie on $S$.  The first condition of
+Proposition~\ref{ten:twistprop} gives
+\begin{equation}\label{ten:twistintersection}
+                     U_a\cap U_{a'}=S .
+\end{equation}
+In particular these two balls share no tetrahedron or interior edge.
+
+The prescribed faces give the triangles $sbb',tbb',stc$ and the
+edge $cb'$ in $S$.  Thus $s,t,b,b'$ span a complete graph.  Its
+embedding in the sphere cuts the sphere into four triangular
+regions, of which $sbb'$ and $tbb'$ are single triangles.  Since
+$c$ is adjacent to $s,t,b'$, it lies in the region bounded by
+$stb'$.  Joining $c$ to those three vertices divides this region
+in three, and $stc$ is already a triangle.  In particular $cb$ is
+absent from $S$.  The still unspecified parts of $S$ are three
+triangulated disks with the following ordered boundaries.
+\begin{equation}\label{ten:twistdisks}
+     D_0\ (s,t,b),\qquad D_s\ (s,b',c),\qquad D_t\ (t,b',c).
+\end{equation}
+A disk may consist of a single triangle.  The eight vertices outside
+$C$ are partitioned among the interiors of the disks.  Every
+interior edge of a disk has an endpoint outside $C$, since all
+three edges between its boundary vertices are already on the
+boundary.
+
+\subsection{Color transport past a single odd edge}
+
+For $x\in A$, the degree of an interior edge $ij$ of $U_x$ is
+the number of facets of $K$ through $xij$.  Indeed, an incident
+tetrahedron of $L_x$ using the other member of $A$ would put $ij$
+in $S$.  By the odd-triangle hypothesis an odd interior edge must
+have both endpoints among $s,t,b,b',c$.  The only pair there
+absent from $S$ is $cb$.  The face $Bca'$ puts the triangle
+$P=cbb'$ in $U_{a'}$.  Hence $cb$ is an interior edge of
+$U_{a'}$, odd by the hypothesis on $a'cb$, and is absent from
+$U_a$ by \eqref{ten:twistintersection}.
+
+Recall the propagation rule for four colors in a triangulated
+three-ball.  Start with distinct colors on a tetrahedron and keep
+the three common colors on crossing a shared triangle.  The
+transport around an interior edge preserves the colors at the
+edge and exchanges the two remaining colors exactly when the
+degree is odd.  If all interior edges have even degree, the
+transport is independent of the path.  The dual cells of the
+interior faces model the open ball, and their two-cells give
+precisely these edge relations.  Tetrahedra through any vertex
+are connected across triangles containing that vertex.  This
+gives a proper four-coloring on $U_a$.  We may normalize it as
+\begin{equation}\label{ten:twistfirst}
+   U_a\qquad s=0,\quad t=1,\quad b=2,\quad b'=3,\quad c=2.
+\end{equation}
+Here the first four points form a clique and $c$ is adjacent to
+$s,t,b'$.
+
+In $U_{a'}$ allow all tetrahedra but forbid transport across
+$P$.  To justify this operation consider the closed subcomplex
+\[
+                  X=\st_{L_{a'}}(a)\cup P
+\]
+where the star is closed and $P$ includes its subfaces.  Its two
+parts intersect in the path $c,b',b$, since $cb$ is absent from
+$S$.  Thus $P$ collapses across its free edge $cb$, leaving the
+closed star.  The complement of $X$ in $L_{a'}$ is connected and
+simply connected.  In detail, its dual cells gain the dual edge
+of $P$ and the dual two-cell of $cb$ under this collapse.  The
+former is a free face of the latter.  The enlarged dual complex
+models the open interior of $U_{a'}$, so the original dual complex
+has the same homotopy type.  Its graph is exactly the tetrahedron
+adjacency graph with the crossing at $P$ removed.  All its dual
+two-cells correspond to even edges.  We therefore obtain
+consistent colors on the tetrahedra with this crossing forbidden.
+
+For a vertex outside $P$ the incident tetrahedra are still
+connected through triangles containing that vertex.  The same
+holds for $b$.  In its disk link the adjacency across $cb'$ has
+been removed, and $c$ is an interior vertex of that disk because
+$cb$ is an interior edge of the ball.  The remaining triangles
+around $c$ provide a detour.  Interchanging $b,c$ proves the
+assertion for $c$ as well.
+
+At $b'$ the cut removes the adjacency across $cb$ in the disk
+link of $b'$.  Both ends of this chord are on the boundary of
+the disk.  The boundary cycle contains the path $s,b,t$ and
+contains $c$ on the opposite path from $s$ to $t$.  Thus the
+chord separates the disk into two parts, one containing $s$ and
+the other $t$, each containing $b,c$.  Triangle adjacency is
+connected on each part.  Consequently $b'$ has a single color
+on each of the two parts.  The clique $s,t,b,c$ allows the
+normalization
+\begin{equation}\label{ten:twistsecond}
+   U_{a'}\qquad s=0,\quad t=1,\quad b=2,\quad c=3 .
+\end{equation}
+On the $s$ side, $b'$ is adjacent to $s,b,c$ and must have color
+1.  On the $t$ side it has color 0.  In particular the sectors
+of $b'$ in $D_s$ and $D_t$ use these respective colors.  This
+follows by following the boundary arcs from $s$ and $t$ to $c$
+in the link of $b'$.
+
+\subsection{The colors on the three disks}
+
+Let $ij$ be an interior edge of one of the disks in
+\eqref{ten:twistdisks}.  As it has an endpoint outside $C$,
+the degrees of $ij$ in both $L_a$ and $L_{a'}$ are even.  In
+passing to either ball exactly two tetrahedra at $ij$ are removed,
+one for each triangle of $S$ through $ij$.  Hence the link of
+$ij$ in each ball is a path of even length, with one edge for
+each incident tetrahedron.  Its transport uses no crossing at
+$P$, since $ij$ is not an edge of $P$.  The path alternates
+between the two colors away from $ij$, so its endpoints have
+the same color.  These endpoints are the two vertices opposite
+$ij$ in the adjacent triangles of $S$.
+
+It follows by triangle adjacency that each disk uses exactly
+three colors on either side.  On a triangulated disk with three
+colors the assignment on one boundary edge determines all other
+colors by propagation.  We may therefore use a single abstract
+three-coloring on each disk.  Its three boundary vertices, in
+the order of \eqref{ten:twistdisks}, have abstract colors
+$0,1,2$.  Equations~\eqref{ten:twistfirst} and
+\eqref{ten:twistsecond} give the two maps from the abstract
+colors to actual colors.
+\begin{equation}\label{ten:twistpalettes}
+\begin{array}{ccc}
+\toprule
+\text{disk and boundary}&U_a&U_{a'}\\
+\midrule
+D_0\ (s,t,b)   &(0,1,2)&(0,1,2)\\
+D_s\ (s,b',c)  &(0,3,2)&(0,1,3)\\
+D_t\ (t,b',c)  &(1,3,2)&(1,0,3)\\
+\bottomrule
+\end{array}
+\end{equation}
+In particular these maps determine the two colors of every
+vertex outside $C$, one in each ball.
+
+\subsection{The multiset that both pairs must give}
+
+For a proposed pair of balls, the complete collection of facets
+meeting $A$ is
+\begin{equation}\label{ten:twistfamilies}
+ \{AT:T\text{ a triangle of }S\}
+ \ \cup\
+ \bigcup_{x\in A}\{xF:F\text{ a tetrahedron of }U_x\}.
+\end{equation}
+The first collection takes the facets containing both labels of
+$A$.  Each part of the second takes those containing just its
+specified label.  Retain the facets $G$ in this display with
+$G\cap B\ne\varnothing$, and record $G\cap C$ with multiplicity.
+Different facets can have the same intersection.  Call the resulting
+multiset $\mathcal M$.
+
+For an actual $K$, this is intrinsic to the two pairs.  Indeed it
+lists the intersections with $C$ of all facets meeting both $A$
+and $B$.  Repeating the calculation with $B$ first must give the
+same multiset in the original labels.  The hypotheses of
+Proposition~\ref{ten:twistprop} are symmetric under the exchange
+\[
+                  \sigma=(a\,b)(a'\,b').
+\]
+They are also symmetric under $\pi=(s\,t)$.  We may restrict the
+enumeration to disks where $D_s$ has at least as many interior
+vertices as $D_t$.  Let $\mathcal H$ denote the set of multisets
+obtained with this convention.  The convention may require
+different choices of $s,t$ in the two calculations.  Applying a
+common exchange of $s,t$ to both if needed, the necessary
+condition becomes
+\begin{equation}\label{ten:twisttest}
+   \mathcal H\cap\sigma\mathcal H\ne\varnothing
+   \qquad\text{or}\qquad
+   \mathcal H\cap\pi\sigma\mathcal H\ne\varnothing .
+\end{equation}
+This comparison imposes no agreement on the numbering of the
+eight vertices outside $C$.
+
+\subsection{Enumerating disks and tetrahedra}
+
+We give the full construction of $\mathcal H$.  All searches
+below use finite sets and integer counts.  The primary program
+is \file{proofs/geom/advance2/twisted.py}.  The option
+\file{--abstract} runs the geometric enumeration alone.
+
+\paragraph{Colored disks.}
+The input of the disk recursion is a cyclic list of boundary
+colors on distinguished vertices $v_0,\ldots,v_{l-1}$, and an
+integer $k$ counting interior vertices.  A two-vertex side of a
+split stands for an empty disk and requires $k=0$.  For $l\ge3$
+reject equal colors at consecutive vertices, including the last
+and first.  Consider the unique triangle incident to $v_0v_1$
+from inside the disk.  Its third vertex has the one remaining
+color.  The following two cases exhaust its positions.
+
+\begin{enumerate}
+\item For an interior third vertex $w$, require $k>0$.
+Remove the triangle, expose $w$ between $v_0$ and $v_1$, and
+recurse with $k-1$ interior vertices.  Exclude any result using
+the original edge $v_0v_1$, which already has its incident
+triangle.  Give $w$ the next unused interior label of the
+original problem.
+\item For a boundary third vertex $v_j$, try every index
+$2\le j<l$ of the required color.  The two sides have boundary
+lists
+\[
+       (v_0,v_j,\ldots,v_{l-1}),\qquad
+       (v_1,\ldots,v_j).
+\]
+Split $k$ in every possible way between the two sides and use
+disjoint interior labels.  Glue the two results to the
+distinguished triangle.
+\end{enumerate}
+
+The first step removes one triangle in both cases.  Cutting an
+actual disk in this way always gives the stated smaller disks.
+Numbering the new vertices in order of discovery loses only
+permutations of the interior labels.  For the initial boundary
+$(0,1,2)$ the counts are
+\[
+\begin{array}{c|rrrrrrrrr}
+ k&0&1&2&3&4&5&6&7&8\\ \hline
+ \text{disks}&1&0&0&1&0&3&7&15&63 .
+\end{array}
+\]
+Take all triples of disks whose interior counts sum to eight,
+with the order restriction used in \eqref{ten:twisttest}.
+Attach the three fixed triangles $sbb',tbb',stc$ and apply
+\eqref{ten:twistpalettes}.  The resulting spheres have 13
+vertices, 33 edges and 22 triangles, with two incidences at
+each edge.
+
+\paragraph{Possible tetrahedra.}
+On each side use all four-subsets of the thirteen vertices that
+admit four distinct colors.  On the $a'$ side, permit $b'$ to
+take either 0 or 1 separately in each tetrahedron.  This
+relaxation includes the two consistent sectors proved above.
+For a tetrahedron containing $b'$ on this side, the other three
+colors must be distinct and include both 2 and 3.  Forbid using
+the same tetrahedron on both sides.  Also forbid two tetrahedra
+on opposite sides from sharing any edge outside $S$, by
+\eqref{ten:twistintersection}.
+
+\paragraph{Filling the two sides.}
+A triangle of $S$ needs one tetrahedron on each side.  Each
+other triangle that occurs on a given side needs two on that
+side.  These necessary incidence conditions suffice for the
+following search.  Keep a list of triangles requiring one more
+tetrahedron, distinguishing the two sides even on $S$.  Initially
+the list contains both copies of every triangle of $S$.
+
+Select any listed triangle and branch over all still available
+tetrahedra of its side containing it.  A triangle with no
+available choice gives immediate failure.  The program favors
+a triangle with few choices.  For a chosen tetrahedron update
+each of its four triangles on its own side.  A listed triangle
+is now complete.  Remove it from the list and forbid all further
+tetrahedra of this side containing it.  An unlisted triangle
+is new, since tetrahedra at a completed triangle are already
+forbidden.  Put this new triangle on the list.  Remove from
+availability the conflicting choices on the other side.  When the
+list is empty, emit the multiset from \eqref{ten:twistfamilies}.
+
+For coverage, follow any genuine pair of balls.  At each branch
+the listed triangle has exactly one remaining incident
+tetrahedron in the corresponding ball and it passes all the
+tests.  When the list is empty no further tetrahedron of either
+ball is needed.  Otherwise some unprocessed tetrahedron would
+be adjacent across a triangle to a processed one, by connectivity
+of the tetrahedron graph of the ball.  Such a triangle would
+still be listed.  This argument also explains why the search can
+stop there without exploring additional closed components.
+An emitted filling may fail other manifold or convexity tests.
+Keeping all such fillings suffices to establish the necessary
+condition \eqref{ten:twisttest} for any actual polytope.
+
+\paragraph{Exact comparison.}
+Use labels $0,1,2,3,4,13,14$ for $s,t,b,b',c,a,a'$ respectively.
+A subset $I$ is represented by the integer $\sum_{j\in I}2^j$.
+A multiset is a sorted tuple of these integers, including repeated
+entries.  The table gives the enumeration by numbers of interior
+vertices in $D_0,D_s,D_t$.  The last column counts different
+multisets in each row, and the total counts their union.
+\begin{center}
+\tablefont
+\begin{tabular}{crrrr}
+\toprule
+Interior counts & Spheres & Search nodes & Completed leaves & Multisets\\
+\midrule
+$(0,5,3)$ & 3 & 7\,674 & 457 & 24\\
+$(0,8,0)$ & 63 & 2\,394 & 63 & 17\\
+$(3,5,0)$ & 3 & 5\,339 & 268 & 130\\
+$(5,3,0)$ & 3 & 5\,730 & 233 & 104\\
+$(8,0,0)$ & 63 & 2\,394 & 63 & 17\\
+\midrule
+All & 135 & 23\,531 & 1\,084 & 291\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each permutation acts on every entry of a tuple, which is
+then sorted again.  Comparing the complete tuples gives
+\[
+  \mathcal H\cap\sigma\mathcal H=\varnothing,\qquad
+  \mathcal H\cap\pi\sigma\mathcal H=\varnothing .
+\]
+This contradicts \eqref{ten:twisttest} and proves
+Proposition~\ref{ten:twistprop}.\hfill$\square$
+
+\subsection{A second enumeration}
+
+A separate check in \file{audit/adversarial/twist_check.py}
+constructs the disks through vertex links in three-colored
+two-spheres.  It also fills each of the two balls separately
+before checking compatibility.  We give its coverage argument
+since it tests both recursions used in the proof.
+
+For a disk with at least one interior vertex, cap the triangular
+boundary by a single triangle.  That triangle was absent from
+the disk, since otherwise the boundary edges would already
+be occupied and no further triangle could be reached across
+an edge.  The result is a properly three-colored two-sphere
+with $v=k+3$ vertices and a distinguished triangle.  The disk
+with no interior vertex is handled directly.
+
+Name the three colors $X,Y,Z$, and distinguish the vertices of
+the cap in their respective classes.  There are $2(v-2)$
+triangles, each using one vertex of each color.  Each pair of
+classes therefore has $v-2$ edges between them.  Every vertex
+has an alternating link cycle, so it has the same number of
+neighbors in each of the other two classes, at least two of
+each.  Each color class has size between 2 and
+$\lfloor(v-2)/2\rfloor$.
+
+For every ordered triple of allowable class sizes, enumerate
+the degrees $d_x$ from $x\in X$ to $Y$, with
+\[
+  2\le d_x\le\min\{|Y|,|Z|\},\qquad \sum_{x\in X}d_x=v-2 .
+\]
+Choose all sets of $d_x$ neighbors in $Y$ and $d_x$ in $Z$ for
+each $x$.  Require the two distinguished adjacencies from the
+cap vertex of $X$, and at least two neighbors in $X$ at every
+vertex of $Y$ and $Z$.  Within each color the cap vertex stays
+first.  The remaining vertices of $X$ may be ordered by degree,
+and those of $Y$ and $Z$ separately by their neighbor sets in
+$X$.  These choices can be made successively by relabeling.
+
+The possible links of $x$ are all alternating cycles visiting
+its two neighbor sets once each.  Fix a starting vertex and
+one orientation of each cycle.  At the distinguished vertex of
+$X$ require the edge of the other two distinguished vertices.
+Each link edge gives a triangle by adjoining $x$.  Keep only
+collections in which each used $YZ$ edge occurs twice and
+the vertex links in $Y,Z$ are connected.  The $XY$ and $XZ$
+edge incidences are already two by the link construction.
+Check also connectivity of the graph on $X\cup Y$.
+This last condition holds on a true sphere, since a path
+through any vertex of $Z$ can be rerouted in its alternating
+link.  Remove duplicates by explicitly permuting interior
+vertices within each color, and remove the cap.  This gives
+again the nine disk counts above.
+
+With both orders of $D_s,D_t$ retained, the second enumeration
+uses 207 spheres.  On each side it records the current number
+of incident tetrahedra for every triangle, with target one on
+the boundary and two for used interior triangles.  It branches
+on triangles short of their target and closes them upon reaching
+it.  The same connectivity argument proves coverage on each
+side.  Form all pairs of the two lists and discard those with
+a shared tetrahedron or a shared edge outside the boundary.
+There are $2\,105$ compatible pairs of fillings.
+
+For a direct comparison, the two orders of the first enumeration
+have $|\mathcal H\cap\pi\mathcal H|=24$.  Their union therefore
+has $2\cdot291-24=558$ multisets.  The second enumeration gives
+precisely this union.  The program
+\file{audit/independent/match_twisted.py} converts the label
+sets in the second enumeration to the same integers, sorts
+the entries with multiplicity, and compares the two full sets
+of tuples.  It also verifies that this common set is disjoint
+from its image under $\sigma$.
+

@@ -1,0 +1,280 @@
+\section{Optimality for one fixed polar and nearby types}
+\label{app:local}
+
+\subsection{The first side of the seven-label construction}
+
+We can prove sharpness of Theorem~\ref{thm:seven} over a class in
+which the second side is completely unrestricted. We use a
+\emph{bistellar move} that preserves the vertex set. On six labels
+$W$ let $A=\{j\in W:W\setm\{j\}\text{ is a facet}\}$ and
+$B=W\setm A$. If $2\le |A|\le4$ and $A$ is a nonface, the link
+of $B$ is the boundary of the simplex on $A$. Indeed it contains
+this boundary, which already has two incident facets at each
+ridge. Connectivity in the link gives equality, with the
+zero-dimensional case following from its two points. The move
+exchanges the facets omitting a member of $A$ with the facets
+omitting a member of $B$. It replaces one ball by the other
+on the same boundary. Intermediate spheres in a sequence of
+moves need not be polytopal.
+
+\begin{theorem}\label{thm:local}
+Suppose $n\ge6$ is even. If the first polar has the combinatorial
+type of $K$ in \eqref{eq:core}--\eqref{eq:arc}, or a type obtained
+from it by one vertex-preserving bistellar move, then
+\[
+                          N\le n^2+2n-8 .
+\]
+Any relabeling and any second polar are allowed. The unmodified
+type attains the bound.
+\end{theorem}
+
+\begin{proof}
+For $n=6$ this already follows from Theorem~\ref{thm:39}.
+We give an independent small check at the end. Assume $n\ge8$
+and put $z=n+4$, $p=z-1$. By Lemma~\ref{lem:flag} the following
+is a first-side facet test for a five-set $F$. Let $H$ be its
+increasing list of labels in $0,\ldots,6$. Compute
+\begin{equation}\label{eq:localK}
+              \chi_6(H,j)\chi_6(H)\qquad (j\in\{0,\ldots,6\}\setm H).
+\end{equation}
+These must have a common sign $e$. For every $i\in\{7,\ldots,z\}$
+not in $F$, the number of chosen labels in the interval $[7,i)$
+must have parity giving $(-1)^{|F\cap[7,i)|}=e$. These two
+conditions suffice.
+
+To see that all labels and all edges occur, count just the first
+facets by the free-gap calculation of Appendix~\ref{app:eleven}.
+For $k=0,1,2,3,4$ occupied blocks the numbers by free-gap count,
+starting at zero, are respectively
+\[
+  (6,6),\quad(2,14,8),\quad(0,6,12,2),\quad
+  (0,0,6,4,0),\quad(0,0,0,2,0,0).
+\]
+There is no all-variable facet, by the first column of $K^0$.
+The test \eqref{eq:localK} gives these entries by enumerating the
+five-sets using every one of the $k$ blocks and inserting one empty
+block in each gap in turn. The sum of $x^k/(1-x)^r$ with the
+displayed multiplicities for $r$ free gaps is
+$(12-6x+2x^2)/(1-x)^3$. Its coefficient at $t=(n-2)/2$ is
+$(n+1)(n+2)$. This is the maximum in Lemma~\ref{lem:volume}, so
+the graph is complete. In particular a move cannot have $|A|=2$.
+
+\paragraph{Six-sets containing at least three facets.}
+Write a string of single labels for a set, using $p,z$ as above.
+The following seventeen named sets, together with the two lists
+below them, are exactly the six-sets containing at least three
+facets. Each contains three.
+\[
+\begin{array}{c@{\quad}l|c@{\quad}l|c@{\quad}l}
+ A&012357&B&012567&C&025678\\
+ D&01278z&E&0137pz&F&013456\\
+ G&01345z&H&01346z&I&01456z\\
+ J&0345pz&K&0456pz&L&123456\\
+ M&12346z&N&234567&O&234578\\
+ P&2346pz&Q&245678&&
+\end{array}
+\]
+For $x=0,1$ the lists $T_{x,j}$ with $0\le j\le n-3$ are
+\[
+\begin{array}{c|l}
+ j&T_{x,j}\\ \hline
+ 0&035789\ (x=0),\quad 123789\ (x=1)\\
+ 1&\{x,3,7,8,9,10\}\\
+ 2\le j\le n-5&\{x,j+5,j+6,j+7,j+8,j+9\}\\
+ n-4&\{x,2,z-3,z-2,p,z\}\\
+ n-3&\{x,2,6,z-2,p,z\}\ (x=0),\quad
+                    \{x,2,3,z-2,p,z\}\ (x=1).
+\end{array}
+\]
+
+Here is a finite verification of the list for arbitrary length.
+For each six-set try deleting each of its members and apply
+\eqref{eq:localK} and the parity test. These tests depend only
+on the fixed labels, the order of the variable labels and which
+gaps of variable labels are empty, including both end gaps.
+Deleting one of the six labels, when variable, makes the merged gap
+nonempty. A six-set containing a facet uses at most five variable
+labels. Keep one point in each nonempty gap, leaving at most
+$5+6=11$ variable labels. There were at least six variable labels,
+so there is a nonempty gap in which to add any needed points.
+One can realize the same gap pattern with $6,8,10$ or $12$
+variable labels. Membership in the displayed lists also depends
+only on adjacency and the two ends, allowing the middle run to
+slide. Thus testing $n=8,10,12,14$ is exhaustive. The resulting
+numbers of six-sets with three facets are $29,33,37,41$ and
+none contain more. In particular all candidate moves exchange three
+facets for three.
+
+\paragraph{Disjoint groups.}
+Use either of the following two lists of eleven named sets,
+writing a word for the list of its letters,
+\[
+                \mathrm{ACDEFHJKOPQ},\qquad
+                \mathrm{ACDEHJKLOPQ}.
+\]
+For each $x$ independently append the $T_{x,j}$ with either all
+even or all odd $j$. This is a packing of $11+(n-2)=n+9$
+groups whose facet sets are pairwise disjoint. Here are the
+disjointness checks. In one list of fixed parity, two distinct
+middle runs share at most four labels including $x$. Comparing
+the two end cases with the middle runs gives the same bound on
+sets that could share a facet, or shows by \eqref{eq:localK}
+that the shared five-set is absent. Each facet in the $x$ list
+contains $x$ and avoids the other label of $\{0,1\}$. All fixed
+groups use only $0,\ldots,8,p,z$. Apart from $j=0,n-3$ each
+variable group uses at least two labels outside this set.
+The remaining comparisons are finite checks in the two end
+orders $n=8,10$. They are obtained simply by forming the three
+facets of each named set and checking for repetitions. The script
+\file{compact7_flip.py} gives the full lists and checks.
+
+Each three-facet group costs an omission. This gives $n+9$
+omissions for the unmodified table. If the move occurs in one of
+the two variable lists, choose the parity containing that position.
+If it occurs in a named group in either word, choose such a word.
+In either case the moved group supplies three new facets and the
+other groups persist. The new facets were absent in the old table.
+The number of omissions is again at least $n+9$, so
+\[
+               N\le(n+1)(n+2)-(n+9)=n^2+2n-7 .
+\]
+Evenness decreases this bound by one.
+
+\paragraph{The five remaining positions.}
+For the moves $B,G,I,M,N$ the following are disjoint packings
+after the move. Append both lists of even $j$ to every row.
+A group of four facets now costs two omissions. The last column
+includes the appended lists.
+\[
+\begin{array}{c|l|l|r}
+ \text{Move}&\text{Word}&\text{Extra six-sets}&\text{Demand}\\ \hline
+ I&\mathrm{ACDEGOPQ}&01256z,\ 13456z&n+9\\
+ M&\mathrm{ACDEFJKOQ}&01246z,\ 1234pz&n+9\\
+ N&\mathrm{ACDEFHJKP}&234678,\ 345678&n+9\\
+ B&\mathrm{DEFHJKOPQ}&123567&n+8\\
+ B&\mathrm{BDEFHJKOPQ}&&n+8\\
+ G&\mathrm{ACDEILMOQ}&&n+8\\
+ G&\mathrm{ACDEIOPQ}&13456z&n+8\\
+ G&\mathrm{ACDEGKLOPQ}&&n+8
+\end{array}
+\]
+To check a row, toggle all six five-subsets of the move, then
+form the five-subsets present in each listed group. No facet is
+repeated in a row. The $I$ move gives four facets in $G$, and
+the $G$ move gives four in $I$. The same end comparisons as above
+suffice since the extra six-sets also use just $0,\ldots,8,p,z$.
+This proves the claim for $I,M,N$.
+
+If the asserted bound failed, parity would allow at most $n+8$
+omissions. For $B$ or $G$ every packing for that move would then
+have to attain its entire demand. A facet outside any one of its
+packings must be selected. For $B$ the following seven forced
+facets form an odd cycle, including the edge from the last to the
+first,
+\[
+          01567,\ 01357,\ 12357,\ 12356,\ 1236z,\ 0126z,\ 01267 .
+\]
+This contradicts Lemma~\ref{lem:color}. For $G$ five forced facets
+are $1345z,1346z,23456,234pz,456pz$. The cut by $\{3,4,z\}$
+in \eqref{eq:cut} requires both signs in each of
+\[
+                         15,\quad 16,\quad 256,\quad 2p,\quad 56p .
+\]
+Thus 5 and 6 have the same sign, 2 has the opposite sign, and $p$
+agrees with 5. The last test fails. This completes the proof.
+\end{proof}
+
+For a small check at $n=6$, there are 56 first-side facets in
+\eqref{eq:core}--\eqref{eq:arc}. A multiset of 62 six-sets in
+\file{compact7_packing.py} covers each facet except possibly
+$01256$ at least three times. Of the 55 counted facets, 53 are
+covered three times and the others four and five times.
+One of two disjoint stable sets of equal size avoids $01256$,
+so its size is at most $\lfloor62/3\rfloor=20$. For the one-move
+test the 25 possible positions each have three facets.
+Enumerating induced bipartite selections of size 42 by branching
+on cliques and odd cycles leaves only 21 selections, all at
+$01345a$ with $a=10$. Every one fails a triple cut. These small
+computations, independent of the complete eleven-label search,
+are also supplied in \file{compact7_flip6.py}.
+\subsection{An eight-move neighborhood at eight columns}
+\label{app:radius}
+
+\begin{proposition}[Computer-assisted, with a restricted first polar]
+\label{prop:radius}
+For a nondegenerate $5\times8$ game, suppose the first polar can
+be reached, up to relabeling, by at most eight vertex-preserving
+bistellar moves from the thirteen-vertex first polar in
+Theorem~\ref{thm:seven}. Then there are at most 71 equilibria.
+This bound is attained in the specified class.
+\end{proposition}
+
+\begin{proof}
+An excess would give at least 74 pairs. Fix a subfamily with 37 of
+each color. In reversing one move, at most two of the fixed facets
+can be lost, since the change is confined to a six-set. Hence after
+reversing $r$ moves at least $74-2r$ of the original selected facets
+remain, still satisfying all six-set capacities. In a forward
+traversal at depth $j$, a table which cannot accommodate $74-2(8-j)$
+facets under these capacities can safely be discarded.
+
+Start at the table given by \eqref{eq:localK} and list all moves
+as in the beginning of this appendix. Two visits to the same labeled
+table can be merged at its least depth, since that leaves at least
+as many further moves. The packed enumeration stores a table by its
+sequence of six-sets. A move toggles the six associated five-subsets.
+On a collision, reconstruct the difference by symmetric difference
+of all the toggles in both paths. Merge only on exact equality.
+The search allows the intermediate simplicial spheres to be
+nonrealizable.
+
+Besides \eqref{eq:cliquetest}, one can sum the least possible
+omissions separately over components of the graph of positive-demand
+six-sets, joining two when they share a facet. In each component
+at least half the demand rounded up must be omitted. At every
+depth test possible final selections of size 74, using the
+clique and odd-cycle branching of Section~\ref{sec:cuts}.
+When necessary continue deletions even after the graph becomes
+bipartite. For a bipartite selection record the two class sizes
+of each component. Choose one size per component and require a
+sum of 37. Next test the triple cuts \eqref{eq:cut} separately,
+now with ten remaining labels for every triple. The complete
+traversal with the permitted prefix pruning gives the counts below.
+\[
+\begin{array}{r|r|r|r}
+ j&\text{Tables processed}&\text{Balanced selections}
+                              &\text{All triple cuts possible}\\ \hline
+ 0&1&0&0\\
+ 1&29&9&0\\
+ 2&436&348&0\\
+ 3&4\,686&162&0\\
+ 4&40\,844&889&0\\
+ 5&306\,213&1\,757&0\\
+ 6&2\,038\,665&3\,151&0\\
+ 7&11\,128\,022&5\,333&1\\
+ 8&14\,344\,039&7\,067&1\\ \hline
+ \text{Total}&27\,862\,935&18\,716&2
+\end{array}
+\]
+These are visits in a pruned search. They do not count all
+combinatorial types in the neighborhood.
+
+Both final records have a common obstruction on just six chosen
+sets. Write $b=11,c=12$ in the following strings. Normalize
+$[1234]_G$ to be positive, using increasing order. From the
+cofactor rule the selected sets force
+\[
+\begin{array}{c|l}
+ 12346 &[2346]_G,\ [1246]_G>0\\
+ 23456 &[2345]_G<0\\
+ 1246c &[246c]_G>0\\
+ 246bc &[24bc]_G<0\\
+ 234bc &[234c]_G<0 .
+\end{array}
+\]
+Consequently $v\mapsto\det(g_2,g_3,g_4,v)$ is negative at
+$g_1,g_5,g_c$ and zero at $g_3,g_4$. This rules out the positive
+dependence required by the sixth set $1345c$. The verifier
+reconstructs both paths and checks these incidences. Thus 74
+pairs are excluded. The unmodified game has 72 pairs.
+\end{proof}

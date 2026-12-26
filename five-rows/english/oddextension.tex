@@ -1,0 +1,144 @@
+\section{A refinement that retains the missing-edge count}
+\label{fb:refinement}
+
+The estimate for odd $m$ in Theorem~\ref{thm:fiveupper} can keep
+some dependence on the graph of the first polar. The additional
+argument only concerns the groups $B_e$ in Section~\ref{fb:figures}.
+It does not change the proof of the unrestricted bound.
+
+\begin{proposition}\label{fb:qterm}
+Suppose $m=n+5\ge13$ is odd and all $m$ labels are vertices of $K$.
+With $q$ missing edges and $D=(m-3)(m-4)-N$, one has
+\[
+                             16D\ge12m+2q .
+\]
+\end{proposition}
+
+\begin{proof}
+For $q\ge2m/5$ the assertion follows from $16D\ge32q$.
+At $m=13,q=5$ one has $u>0$, since a bipartite facet graph would
+give a five-coloring in the presence of a clique on at least eight
+vertices. Thus $D\ge12$ by parity, which suffices. In all remaining
+cases
+\[
+                m-4-q>2,\qquad m-2-q>6,\qquad m-8>q-1 .
+\]
+These are precisely the numerical inequalities used in the proofs
+of Lemmas~\ref{fb:common} and~\ref{fb:groups}, so the structural
+conclusions there continue to hold. We prove $b\le q$. The estimate
+$12m\le16u+24q+6b$ in the proof of Theorem~\ref{thm:fiveupper}
+then gives the result.
+
+Keep the arrows of Lemma~\ref{fb:groups}. An arrow from $e$ to
+$f$ is due to an endpoint $h$ of $f$ belonging to $B_e$.
+Distinguish arrows to empty groups, arrows with a reverse arrow,
+and arrows to nonempty groups without a reverse arrow. For this
+proof call the last kind \emph{one-way arrows}. Each such
+arrow ends at a group of size one, and a given singleton group
+receives at most one. A vertex $h\in B_e$ gives $\delta_h$ arrows,
+where $\delta_h$ is its missing degree.
+
+We use one further consequence of the common link formula. Suppose
+$v\in B_f$ and $S_v=\partial e*C$ for a cycle $C$. If $k$ is a
+missing edge incident to $v$, then
+\begin{equation}\label{fb:fourpoles}
+                              B_k\subseteq e\cup f .
+\end{equation}
+Indeed, any $t\in B_k$ is adjacent to $v$ and
+$S_t=\lk_K(vt)$. If $t$ were outside the four poles in
+$\lk_K(v)=\partial f*\partial e*C$, this link would have just
+six vertices, contrary to $|V(S_t)|>6$. We will also use the case
+of mutual incidence directly. If $h\in B_e\cap f$ and
+$v\in B_f\cap e$, then $S_h=\lk_K(hv)=S_v$.
+
+\paragraph{Two one-way arrows from one vertex.}
+Suppose $h\in B_e$ gives such arrows to $f,g$ with
+$B_f=\{v\}$ and $B_g=\{w\}$. Both $v,w$ are adjacent to $h$,
+so $v\notin g$ and $w\notin f$. If $vw$ were an edge, its link
+would be a suspension with poles $f$ and also with poles $g$.
+These two distinct pole pairs share $h$, which would then have
+two different unique nonneighbors in the same graph. Thus $k=vw$
+is a missing edge. Both $S_v,S_w$ are suspensions with poles $e$.
+By \eqref{fb:fourpoles},
+\[
+                 B_k\subseteq(e\cup f)\cap(e\cup g)=e\cup\{h\}.
+\]
+The label $h$ already belongs to $B_e$. If $t\in B_k$ belonged to
+$e$, then $t$ would be outside $f,g$ because $h$ is adjacent to
+both endpoints of $e$. Formula \eqref{fb:arrows} would make $S_t$
+a suspension with both pole pairs $f,g$. It follows that $B_k$
+is empty.
+
+\paragraph{An arrow in each direction between two groups.}
+Let $B_e=\{h,j\}$. Suppose the arrow due to $h$ to $f=hu$ has
+a reverse arrow and $j$ gives a one-way arrow to $g$.
+Choose $v\in B_f\cap e$. Then $S_h=S_v$, and $S_j$ is a suspension
+with poles $f$. By \eqref{fb:fourpoles}, the sole member of $B_g$
+lies in $f$, since the arrow to $g$ has no reverse arrow.
+It must be $u$, as $h$ is already in $B_e$. In particular
+$S_u$ has poles $e$.
+
+We have $v\notin g$ since $j$ is adjacent to both endpoints of
+$e$. Apply \eqref{fb:arrows} with $u\in B_g\cap f$. It gives
+$S_h=S_v$ with poles $g$. Thus $j$ gives no arrow with a reverse
+arrow, since its target would have to be $g$. Also $h$ gives no
+one-way arrow. Indeed, if it gave one to $k$, the member
+of $B_k$ would have to be the endpoint of $g$ different from $j$
+by \eqref{fb:fourpoles}. As $u\notin k$ for $k\ne f$, formula
+\eqref{fb:arrows} would give $S_u$ a second pole pair $k\ne e$.
+Both $h$ and $j$ have positive even missing degree since both
+spheres are suspensions. Each gives just one arrow to a nonempty
+group, so together they give at least two to empty groups.
+
+\paragraph{Counting incidences with empty groups.}
+For each group $B_e$ of size two we assign two incidences, each
+consisting of a missing edge $k$ with $B_k$ empty and one endpoint
+of $k$. If one member gives two one-way arrows, take both
+incidences of the edge $vw$ found in the first paragraph. If the
+group gives at least two arrows to empty groups, we can
+take the incidences at their respective originating vertices.
+
+The remaining case has at most one arrow to an empty group, and
+at most one one-way arrow from each member. No arrow
+from the group can have a reverse arrow. Otherwise let $h$ give
+one with a reverse arrow. Then $\delta_j$ is positive and even.
+If $j$ gives a one-way arrow the preceding paragraph
+applies. If it does not, it must give an arrow with a reverse
+arrow and use the only available arrow to an empty group.
+Then $\delta_h$ is also positive and even, so $h$ gives a
+one-way arrow. Interchanging $h,j$ gives the same
+contradiction.
+
+The sum of the two missing degrees is at least three, so we are
+left with $\delta_h=1$, $\delta_j=2$ after relabeling. Both give
+a one-way arrow and $j$ also gives one to an empty group.
+Let $f=hu$ be the missing edge incident to $h$ and let $B_f=\{v\}$.
+In $S_j$ the only possible nonneighbor of $h$ is $u$, and there
+has to be one by the three-coloring. Thus $S_j$ has poles $f$.
+By \eqref{fb:fourpoles}, the one-way arrow from $j$
+has target $g$ with $B_g=\{u\}$. Both $S_v,S_u$ have poles $e$.
+If $v\notin g$, applying \eqref{fb:arrows} at $u\in B_g\cap f$
+would give $S_v$ the poles $g$. Hence $g=jv$.
+
+Now $\delta_v$ is positive and even. Take a missing edge $k=vw$
+different from $g$. We claim $B_k$ is empty. By
+\eqref{fb:fourpoles} any $t\in B_k$ lies in $e$, since both
+endpoints of $f$ are already assigned to other groups. Thus $S_t$
+is a suspension with poles $f$ by \eqref{fb:arrows}. The vertex
+$h$ is a pole of this sphere and $h\notin k$ since $h$ is adjacent
+to $v$. Consequently
+\[
+        S_h=\lk_K(th)=\partial k*\lk_{S_t}(h)
+\]
+is a suspension as well, contradicting $\delta_h=1$. This proves
+the claim. Choose the incidence of $k$ at $v$ and the one given
+by the arrow from $j$ to an empty group.
+
+There is no repeated incidence. Direct assignments to empty
+groups use vertices belonging to the originating two-member groups.
+All other assignments use members of singleton groups receiving
+a one-way arrow from that two-member group. Such a recipient
+has at most one incoming one-way arrow. Thus
+$2d_2\le2d_0$ in the notation of Lemma~\ref{fb:groups}. This gives
+$b=2d_2+d_1\le d_2+d_1+d_0=q$, as required.
+\end{proof}

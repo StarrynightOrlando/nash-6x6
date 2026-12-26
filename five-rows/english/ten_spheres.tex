@@ -1,0 +1,914 @@
+\section{Color transport and two suspended triangles}
+\label{ten:spheres}
+
+We work in this section and the next with a simplicial five-polytope
+$K$ on fifteen vertices in general affine position.  We retain the
+notation $q$ for the number of missing edges, and use $L_x=\lk_K(x)$,
+a triangulated three-sphere.  Selections come from complementary
+facets as in Proposition~\ref{prop:gale}.  Our object here is to
+exclude certain patterns of omitted facets at $D=12$.  The statements
+below give the hypotheses on each pattern explicitly.
+
+Omitted facets can obstruct a global assignment of five
+colors.  One can still transport colors along paths of selected
+facets.  The possible changes around closed paths form a permutation
+group.  Its orbits can constrain the vertices even when some colors
+are ambiguous.  We use this idea from the theory of projectivities
+of simplicial complexes~\cite{Joswig,IJ}, giving the details for
+the particular complements and paths needed here.
+
+\subsection{Paths in the complement of omitted faces}
+\label{ten:transport}
+
+Let $X$ be the union of the closed omitted facets in $\partial K$.
+Assign five different colors to the vertices of a selected facet.
+Across a common ridge, keep the colors at the four shared vertices
+and give the unused color to the new vertex.  For a vertex or edge,
+its \emph{selected star} below means the graph of selected facets
+containing it, adjacent across ridges containing it.  When we use
+a global point or edge invariant we will check connectedness of
+the corresponding selected star.
+
+We recall three topological facts about this construction.
+A cell decomposition dual to a triangulated sphere has a cell
+of dimension $d-k$ for each $k$-simplex of a sphere of dimension
+$d$, with incidences reversed.  One may take the dual cell of
+a simplex to consist of the chains of its cofaces in the
+barycentric subdivision.  The facts about fundamental groups of
+cell complexes and unions used here are the two-skeleton principle
+and the van Kampen theorem, as in~\cite[Chapter~1]{Hatcher}.
+
+\begin{lemma}\label{ten:dual}
+The complement of a closed subcomplex of a triangulated polytopal
+sphere deformation retracts to the dual cells of the simplices
+outside that subcomplex.  If the subcomplex undergoes simplicial
+collapses, the inclusion of its old complement in its new one
+induces an isomorphism on fundamental groups and preserves the
+number of components.
+
+For the subcomplex $X$, when its complement is connected, color
+transport gives a permutation action of the fundamental group of
+$\partial K\setm X$ on five colors.  All its permutations are even.
+If the selected star of a vertex is nonempty and connected, its
+color orbit is independent of the chosen selected facet and path.
+\end{lemma}
+
+\begin{proof}
+On each chain of the barycentric subdivision, set the barycentric
+weights of deleted faces to zero and normalize the rest.  The
+denominator is positive on the complement.  Straight interpolation
+to the resulting point is a deformation retraction and agrees on
+all shared faces.  For an elementary collapse remove a maximal
+simplex and a free face of codimension one.  In the dual description
+of the complement this adds a pair of cells, the cell of the
+maximal simplex being a free face of the cell of its former free
+face.  Thus the new dual complex collapses back to the old one.
+The retractions fix the old dual complex, proving the assertion
+for the inclusion.
+
+For $X$ the dual graph is exactly the adjacency graph of selected
+facets.  Each dual two-cell still present goes around a triangle
+all of whose incident facets are selected.  The cycle has even
+length by Lemma~\ref{lem:color}.  The three colors at the triangle
+stay fixed and the other two alternate, so the transport around
+this cell is the identity.  These cells give all relations needed
+on paths.  Relative to coherent boundary orientations, crossing
+a ridge changes the parity of the color order once.  Every
+closed path has even length by bipartiteness, so gives an even
+permutation.  Finally, paths within the selected star of a vertex
+preserve its color.  Comparing paths from a fixed initial facet
+therefore gives exactly the stated orbit invariant.
+\end{proof}
+
+We will use elementary collapses of cones several times.  If every
+maximal simplex containing $v$ also contains $w\ne v$, pair each
+face containing $v$ but not $w$ with its union with $\{w\}$.
+Processing the smaller faces in decreasing dimension gives
+elementary collapses deleting $v$.  Also, if a base collapses
+to a point, a cone on it collapses to its base while keeping the
+base fixed.  Lift each collapse to the faces containing the apex
+and collapse the final cone edge.  Suspensions preserve collapses
+by doing each step first in the two cones and then on the base.
+
+\subsection{A repeated six-facet pattern}
+
+Use three disjoint pairs $P_1,P_2,P_3$ and two further vertices
+$s,t$.  A pattern in this subsection consists of the six omitted
+facets
+\begin{equation}\label{ten:sixset}
+ sP_iP_j,\quad tP_iP_j\qquad(1\le i<j\le3)
+\end{equation}
+with opposite cofactor signs within each of the two pairs on each
+facet.  Juxtaposition denotes union of labels.  The sign condition
+is directly readable since the six rows have type $3:2$.
+Write $Y$ for the union of the three closed tetrahedra $P_iP_j$.
+Then the union of the six closed facets is the suspension
+$\partial(st)*Y$, where $\partial(st)$ consists of the two
+isolated vertices $s,t$ and $*$ denotes simplicial join.
+No edge $st$ is required by this description.
+
+Select one point from each pair.  The complex $Y$ collapses to the
+three-edge polygon $C$ on the selected points, keeping them fixed.
+Indeed in $P_iP_j=aa'bb'$ with $a,b$ the chosen points, collapse
+the tetrahedron with $a'bb'$, then $aa'b'$ with $a'b'$, and
+$aa'b,abb'$ with $a'b,ab'$ respectively.  This leaves the
+two pair edges and $ab$.  Apply the procedure in all three
+tetrahedra and delete the three pendant edges.  Thus the suspension
+collapses to $\partial(st)*C$.
+
+\begin{lemma}\label{ten:localturn}
+Suppose the only omitted facets through $s$ are the three in
+\eqref{ten:sixset} through $s$.  The action of closed paths in
+its selected star is generated by a double transposition fixing
+the color of $s$.  In particular, a meridian around the three-edge
+cycle in $L_s$ acts by that double transposition.
+
+More explicitly, fix $P_i=xy$ and $P_j=\{v,w\}$.  In $L_s$
+let $F=P_iP_j$ and let $N_z$ be the tetrahedron across
+$F\setm\{z\}$ from $F$.  There are two paths of selected facets
+from $sN_v$ to $sN_w$, one preserving $s,x$ and the other
+preserving $s,y$.  Their transports differ by a double
+transposition fixing the color of $s$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{ten:dual}, $L_s\setm Y$ has the fundamental
+group of the complement of $C$ in a three-sphere.  This is
+$\Z$.  In a Schlegel diagram of the convex vertex figure, with
+an outer facet distinct from the three omitted tetrahedra, $C$ is
+a straight triangular polygon in three-space.  It bounds a flat
+disk and can be carried to a round circle.  In $S^3$ the
+complement of such a circle retracts to a circle, with generator
+a small loop going once around the removed circle.  Such a loop
+is called a meridian.  The same transport argument as in
+Lemma~\ref{ten:dual} applies inside the link and fixes the color
+of $s$.
+
+All four $N_z$ are selected in the link.  For $a\in P_i$ and
+$b\in P_j$, consider the ring of tetrahedra at
+$F\setm\{a,b\}$.  Its only omitted tetrahedron is $F$.
+Travel from $N_a$ to $N_b$ around the rest of the ring.
+Compare this with formal transport through $F$ by using the
+four positions of $F$ as a reference.  The detour gives the
+transposition $(a,b)$ if the ring length is odd, and the identity
+if it is even.  Indeed the two colors off the common edge
+alternate around the ring.
+
+By Lemma~\ref{ten:odd} the ring is odd exactly when the
+coefficients at $a,b$ on $sF$ have opposite signs.  Take the
+four detours in the cyclic order of omitted positions
+$v,y,w,x,v$.  Among the four possible cross-pair comparisons
+exactly two are opposite, and those two involve disjoint pairs
+of positions.  The product is a double transposition.  The
+first two detours preserve $s,x$ and the other two, reversed,
+preserve $s,y$.  The image of the local fundamental group is
+cyclic and consists of even permutations fixing one color.
+Containing a double transposition, it can only have order two.
+This proves both assertions.
+\end{proof}
+
+\paragraph{Selected stars.}
+Suppose $X$ consists either of one pattern \eqref{ten:sixset}
+or of two such patterns with just one common label.  At a
+vertex, the omitted subcomplex in its link contributed by a
+pattern is $Y$ at an apex and a cone on the partner at a paired
+point.  At the common vertex the contributions are disjoint.
+Each link subcomplex thus collapses to a graph or to finitely
+many points, whose complement in a three-sphere is connected.
+Every selected vertex star is consequently connected and
+nonempty.
+
+An actual edge other than a paired edge belongs to at most two
+omitted facets.  The complement of at most two closed triangles
+in its link two-sphere is connected and nonempty.  This follows
+also by collapsing their union to one or two points.
+For $P_i=xy$ the link $S_{xy}=\lk_K(xy)$ contains the four
+omitted triangles
+\[
+ sP_j,\quad tP_j,\quad sP_k,\quad tP_k
+     \qquad (\{i,j,k\}=\{1,2,3\}).
+\]
+They form two quadrilateral disks meeting just at $s,t$.
+The closures of the two remaining regions are disks, each
+containing $s,t$ on its boundary.  To see this, remove the
+interior of the first quadrilateral and its diagonal.  The
+second quadrilateral runs between the two boundary points $s,t$
+in the remaining disk and separates the two regions.  Equivalently,
+the four two-edge paths from $s$ to $t$ through the four distinct
+endpoints have disjoint interiors and divide the sphere in cyclic
+order.  Two of the regions are the given quadrilaterals.  In
+particular every actual edge lies in a selected facet.  The
+selected star of $xy$ itself has two components, an exception
+we will keep in the distance comparisons.
+
+\subsection{The two-sphere complement in four dimensions}
+\label{ten:ambient}
+
+For a single pattern the collapse to $\partial(st)*C$ gives
+a complement with fundamental group $\Z$.  Here is a direct
+justification that does not assume $st$ is an edge.  In a
+Schlegel diagram of $K$ choose the center generally so that the
+five projected vertices of the suspended polygon are affinely
+independent in $\R^4$.  The center can avoid the finitely many
+proper affine spans that would cause dependence.  We take an
+selected outer facet and identify the exterior of the diagram
+with that facet minus an interior point.  Removing this one
+point does not change the fundamental group, by general position
+for paths and homotopies of paths.  We use here the elementary
+central projection description of Schlegel diagrams, as
+in~\cite{Ziegler}.
+
+In affine coordinates put the three points of $C$ in the first
+coordinate plane with zero inside their triangle, and put $s,t$
+at the positive unit vectors of the last two axes.  A homeomorphism
+of that last plane preserving radii and reparametrizing angles
+can take the two positive rays to opposite rays.  Its product
+with the identity on the first plane makes the suspension the
+boundary of a three-dimensional bipyramid.  Radial normalization
+in that three-space makes it a standard two-sphere.  Its complement
+in $S^4$ retracts to a circle.  For example, in
+$S^4\subset\R^3\times\R^2$ remove the equatorial sphere on which
+the second component vanishes and contract to the unit circle
+of the second component.
+
+The case of two suspended polygons requires control of their
+relative position.  We prove the generation statement needed for
+the color action.
+
+\begin{lemma}\label{ten:meridians}
+Suppose the graph of $K$ is complete and $X$ consists of two
+patterns \eqref{ten:sixset} whose label sets meet at a single
+point $e$.  Suppose $e$ is an apex in at least one pattern.
+Then the color action on $\partial K\setm X$ is generated by
+two double transpositions.
+\end{lemma}
+
+\begin{proof}
+Collapse the two patterns to suspended three-edge cycles
+$\Sigma_1,\Sigma_2$, keeping $e$ in both.  If $e$ is a paired
+vertex, choose it for that pair.  The collapses are compatible
+since only $e$ is shared.  We first prove that the complement
+of $\Sigma_1\cup\Sigma_2$ is connected and that one meridian of
+each sphere, with suitable paths to a base point, generates its
+fundamental group.
+
+\paragraph{An affine model at the common point.}
+Let $P$ be the solid four-dimensional vertex figure at $e$.
+The closed antistar projects to a triangulation of $P$ by
+taking the far endpoints on rays from $e$.  Every other label
+is a vertex of $P$ because the graph is complete, and every
+five of these projected labels are affinely independent by general
+position in $K$.  The star of $e$ with its apex removed is an
+infinite collar on $\partial P$.  Starting from any interior point
+of $P$, extend the boundary radially to identify this collar with
+the exterior of $P$ in $\R^4$.  This gives a model of
+$S^4\setm\{e\}$.
+
+Each $\Sigma_i\setm\{e\}$ consists of a disk $D_i$ in $P$ and
+the infinite radial extension of its boundary polygon.
+If $e$ is an apex of the suspension, $D_i$ is the cone from
+the other apex to the three-edge polygon.  Take that other apex
+as $p_i$.  If $e$ is a vertex of the three-edge polygon, $D_i$
+consists of two triangles sharing a diagonal.  Take $p_i$ in the
+relative interior of that diagonal.  Each disk uses four distinct
+vertices, spans an affine three-space $H_i$, and can be described
+by the segments from $p_i$ to its boundary polygon.  The two
+vertex sets are disjoint.
+
+Choose the points so that the line $\ell=p_1p_2$ is transverse
+to both $H_i$.  No vertex of one disk lies in the affine span of
+the other, and on a variable diagonal at most one point needs to
+be avoided.  We may make $p=(p_1+p_2)/2$ the center for the
+outer radial extensions.  If $p$ is on the boundary of $P$,
+first enlarge $P$ by taking its convex hull with a sufficiently
+small closed ball about $p$.  Every edge of the two boundary
+polygons remains an exposed edge.  Indeed no such edge contains
+$p$, since an exposed face containing $p$ would contain both
+$p_i$.  Each of the finitely many exposing functionals is still
+strict on a small enough ball.  Write $P'$ for this enlargement,
+or take $P'=P$ if $p$ was interior.  The original rays to the
+polygon edges still leave $P'$ at exactly those edges.  Keeping
+$P'$ fixed, map every outer ray from the old center to the ray
+from $p$ through the same boundary point of $P'$, preserving
+its radial multiple from the center.  This is an ambient
+homeomorphism.
+
+\paragraph{Separating the two surfaces.}
+Use $p$ as origin and the line $\ell$ as the height axis,
+with coordinates $(q,h)\in\R^3\times\R$.  Projection to $q$
+is injective on each $H_i$ and both $p_i$ project to zero.
+Each disk and its outer extension form a graph of a continuous
+height function over a closed cone surface $C_i'$ in $\R^3$.
+Every nonzero ray on this cone meets the projected boundary
+polygon exactly once.  For a disk of three triangles the
+directions form a spherical triangle.  For a disk of two
+triangles they form two semicircles with common endpoints.
+In both cases the directions make a simple closed curve.
+
+Here are explicit extensions of the graph heights to all of
+$\R^3$.  On the projected disk write the height of $H_i$ as
+$h_i^0+L_i(q)$ with $L_i$ linear.  For a disk of three triangles,
+the three projected base vertices give a basis.  Define $r_i(q)$
+to be the sum of the three coefficients in this basis.  For a
+disk of two triangles the diagonal projects to $u,-\lambda u$
+with $\lambda>0$.  Use $u$ and the other two projected vertices
+as a basis, with coefficients $a,b,c$, and set
+$r_i(q)=\max\{a,-a/\lambda\}+b+c$.  On the respective cone
+surfaces the polygon has $r_i=1$, and $r_i$ is the radial
+multiple relative to the polygon.  Thus in either case
+\[
+ H_i^*(q)=L_i(q)+h_i^0\max\{1,r_i(q)\}
+\]
+is a continuous extension of the required height.
+
+Order the indices so that $h_1^0<h_2^0$.  The surfaces are
+disjoint, and each ray of $C_1'\cap C_2'$ starts at zero.
+Hence $H_1^*<H_2^*$ on their common domain.  For
+$d_i(q)=\operatorname{dist}(q,C_i')$ define
+\[
+ D=\max\{H_2^*-H_1^*,0\}+d_1+d_2,\qquad
+ A=\frac{d_2 H_1^*+d_1(H_2^*-D)}{d_1+d_2}
+\]
+off the intersection, and take $A=H_1^*$ on the intersection,
+with the same formula for $D$ everywhere.  We have $D>0$.
+The weighted average defining $A$ extends continuously because
+its two entries agree where both distances vanish.  The
+homeomorphism $(q,h)\mapsto(q,(h-A(q))/D(q))$ now sends the two
+surfaces to $C_1'\times\{0\}$ and $C_2'\times\{1\}$.
+
+Take the two open half-spaces of heights below $2/3$ and above
+$1/3$, intersected with the complement.  Their intersection
+is a contractible slab.  Each half-space has to avoid only its
+own cone surface.  Its circle of directions on $S^2$ can be
+carried to the equator, by straightening two semicircles or the
+boundary of a spherical triangle, and then extending radially.
+The complement there is thus homeomorphic to the complement
+of a plane in four-space and has fundamental group $\Z$
+generated by a meridian.  The van Kampen theorem proves the
+generation claim.
+
+\paragraph{Returning to the selected facets.}
+A meridian can be taken near a nonshared apex $s$ of either
+suspension.  Moving its small normal circle along the punctured
+sphere changes a based meridian only by conjugacy and possibly
+inversion.  The surfaces are locally flat away from $e$ by the
+description above.  Near $s$ the link of the collapsed sphere
+is the three-edge polygon used in Lemma~\ref{ten:localturn}.
+The inclusion from the old link complement to the new one
+induces an isomorphism by the same collapses as in
+Lemma~\ref{ten:dual}.  A loop representing this local generator
+can be taken in the selected star and pushed close to $s$.
+In the collapsed complement it is exactly a meridian, since
+the germ is the cone over that polygon.  Its action is a double
+transposition by Lemma~\ref{ten:localturn}.  Thus each of the two
+generators found above acts by a double transposition, also after
+any change of path to the base point.  Lemma~\ref{ten:dual}
+transfers generation back to the original complement.
+\end{proof}
+
+\subsection{Two consequences of a partition into color orbits}
+
+We record two counting and separation tools.  The first is an
+Euler identity for complementary induced subcomplexes.
+For a vertex subset $D$ let
+\[
+ I(D)=\sum_{F\in\partial K,\ F\subseteq D}(-1)^{|F|},
+\]
+including the empty face.  If $D,D'$ partition the vertices
+of a simplicial four-sphere then
+\begin{equation}\label{ten:euler}
+ I(D)+I(D')=0 .
+\end{equation}
+Indeed insert $\sum_{G\subseteq F\cap D}(-1)^{|G|}$ as the
+indicator of $F\subseteq D'$ in the sum for $I(D')$.  Reversing
+the order of summation, the inner sum at $G$ is
+$\sum_{F\supseteq G}(-1)^{|F|}=-1$ by the Euler formula for
+the spherical link of $G$.  This also holds at the empty face
+and at facets.
+
+The second tool is local to the three-sphere at an apex of
+\eqref{ten:sixset}.  Its use of a separating hyperplane relates
+the color data to affine dependences in the vertex figure.
+
+\begin{lemma}\label{ten:crossing}
+Let $s$ be an apex with just the three omitted facets of
+\eqref{ten:sixset} through it.  Suppose the vertices of $L_s$
+are partitioned into $U,V$ so that every tetrahedron has two
+of each class, and write $P_i=\{u_i,v_i\}$ with $u_i\in U$,
+$v_i\in V$.  The odd-degree edges in $L_s$ are precisely the
+two triangular polygons on $u_1,u_2,u_3$ and $v_1,v_2,v_3$.
+
+In the solid four-dimensional vertex figure, the convex hull
+of any three vertices of $U$ joined pairwise by edges meets
+the convex hull of $v_1,v_2,v_3$.  The symmetric assertion
+holds for $V$.  In particular neither class contains a complete
+graph on four vertices.
+\end{lemma}
+
+\begin{proof}
+A mixed edge has an alternating link and hence even degree.
+In each omitted tetrahedron $P_iP_j$ exactly two of the four
+edges crossing from one pair to the other have odd degree, by
+the cofactor test in Lemma~\ref{ten:localturn}.  They must
+therefore be $u_i u_j,v_i v_j$.  Every other edge is mixed
+or meets no omitted tetrahedron and has even degree.
+
+If the convex hulls in the assertion were disjoint, strictly
+separate them by an affine hyperplane.  The portion of $L_s$ on
+the open side containing the three $U$ edges is an open
+three-ball.  This follows by radial projection about an interior
+point of the section of the vertex figure by the hyperplane.
+This ball avoids the three odd $V$ edges.
+
+Assign two local colors to the two $U$ vertices of a tetrahedron
+and propagate them across triangles, always retaining at least
+one $U$ vertex.  Around any edge containing a $U$ vertex there
+can be no interchange.  Around a pure $V$ edge the colors
+interchange exactly at odd degree, since the vertices of its
+link all lie in $U$ and the two colors alternate.  Thus paths
+inside the open ball have trivial closed transport.  More
+explicitly, a contracting disk for a loop may be taken in general
+position, avoiding vertices and meeting edges transversely in
+finitely many points.  Each such crossing tests just the
+corresponding ring of tetrahedra.  The absence of odd $V$ edges
+in the ball suffices.
+
+Transport along the three $U$ edges, with small connecting paths
+in the stars of their endpoints, would now give a proper
+two-coloring of a three-edge polygon.  This proves the intersection
+assertion, including polygons using vertices outside the six
+paired labels.
+
+Project along the affine plane of $v_1,v_2,v_3$, sending it
+to zero in dimension two.  The images of any two $U$ vertices
+are linearly independent by general position in the vertex
+figure.  Four pairwise adjacent $U$ vertices would give four
+vectors with every triple positively dependent.  In the basis
+of the first two, the third and fourth both lie in the strict
+negative quadrant.  Then the first, third and fourth cannot
+have a positive dependence, by the second coordinate.
+\end{proof}
+
+\subsection{Excluding the two patterns together}
+
+\begin{proposition}\label{ten:twosusp}
+Suppose $q=0$ and the twelve omitted facets consist of two
+collections \eqref{ten:sixset} on eight labels each, with the
+indicated signs.  Suppose their only common label $e$ is an apex
+in at least one of the collections.  Such a pair of collections
+is impossible.
+\end{proposition}
+
+\begin{proof}
+There are $132$ facets by Lemma~\ref{lem:volume}, of which
+$120$ are selected.  By Lemma~\ref{ten:meridians} the transport
+group is generated by two double transpositions.  All vertex
+orbits are well defined by the selected-star argument after
+Lemma~\ref{ten:localturn}.  A singleton color orbit would have
+only one vertex since the graph is complete and each edge is
+covered by a selected facet.  All $120$ selected facets would
+contain it.  A three-sphere on fourteen vertices has at most
+$\binom{14}{2}-14=77$ tetrahedra by Lemma~\ref{lem:volume},
+so this is impossible.
+
+\paragraph{Two orbits of sizes two and three.}
+In the intransitive case let $A,B$ be the vertex classes of the
+two orbits, with the two-color orbit corresponding to $A$.
+Every selected facet contains two points of $A$ and three of
+$B$.  Both apices of each collection belong to $B$.  Indeed
+the local four detours give a double transposition fixing
+the apex color.  Such a permutation swaps the two colors
+of the smaller orbit since it must move four colors in total.
+This applies also at a shared apex.  The four detours there
+use triangles with two further labels from its own collection,
+which no facet from the other collection can contain.
+
+In either collection take any two pairs of labels.  Any three
+of the four paired labels together with an apex form a ridge
+lying in a selected facet.  The four labels must therefore
+include at most two points of $A$ and at most two of $B$.
+Solving this for the three pair unions shows that every pair
+has one of each class.  All facets now have two points of $A$
+and three of $B$, and $a=|A|\le6$ since the two collections
+cover all vertices.  Put $b=|B|$.  The induced subcomplex on
+$A$ has no triangles, and the one on $B$ has no four-element
+faces.  Both have complete graphs.  By \eqref{ten:euler} the
+number $c$ of triangles entirely in $B$ satisfies
+\[
+ c=\binom{a-1}{2}+\binom{b-1}{2}\ge38 .
+\]
+Every facet contains exactly one such triangle.  A triangle
+of odd degree belongs to an omitted facet, so at most twelve
+of the $c$ triangles have odd degree.  The degree is the
+length of a link cycle, at least three and at least four
+when even.  Thus
+\[
+ 132=\sum_{T\subset B,\ T\text{ a triangle}}\deg(T)
+             \ge4c-12\ge140 ,
+\]
+a contradiction.
+
+\paragraph{The transitive action.}
+The product of the two generating involutions must have order
+five.  Indeed its cyclic subgroup has index at most two in
+the generated group, whose order is divisible by five by
+transitivity.  A permutation on five symbols of order divisible
+by five is a five-cycle.  Hence the group is the dihedral group
+of a regular pentagon, with the colors ordered by that cycle.
+Use the two distances 1 and 2 in steps on this pentagon.
+They are invariant under all transports.  For an edge whose
+selected star is connected, its length is the same in all
+selected facets containing it.  This gives a definite length
+on every edge except possibly the paired edges $P_i$.
+
+Fix either collection, using an apex $s\ne e$.  All edges at
+$s$ have definite lengths.  In $L_s$ let $U$ consist of the
+points at distance one from $s$, and $V$ those at distance two.
+Each selected tetrahedron in the link has two vertices of
+each class.  The same holds for every $P_iP_j$ since each of
+its triangles belongs to a selected tetrahedron.  Thus each
+$P_i$ has the form $\{u_i,v_i\}$ with $u_i\in U,v_i\in V$.
+In any selected facet containing $s$, the two near colors have
+distance two from each other, and the two far colors have
+distance one.  Using the selected neighbors of $sP_iP_j$ gives
+\begin{equation}\label{ten:like}
+ d(u_i,u_j)=2,\qquad d(v_i,v_j)=1\qquad(i\ne j).
+\end{equation}
+
+\paragraph{Lengths across the three pairs.}
+The distance on $P_i$ is constant in each of the two remaining
+disks of its link.  The two values are different.  To see this,
+use the paths in Lemma~\ref{ten:localturn} from one side of the
+bridge $P_j$ to the other, retaining $s,u_i$ along the first path
+and $s,v_i$ along the second.  Starting from the same colors,
+the final charts differ by the reflection of the pentagon
+fixing $s$.  In the chart retaining $s,u_i$ the color of $v_i$
+has therefore moved to the reflection of its initial color.
+Reflecting just the far color while retaining the near one
+interchanges distances one and two.
+
+For $i\ne j$ put $\sigma_{ij}=d(u_i,v_j)$.  On the two sides
+of the bridge $P_j$ there are selected facets containing
+$sP_i u_j$ and $sP_i v_j$, respectively.  In the first,
+$\sigma_{ji}$ is the other distance from the local length of
+$P_i$, since $u_i,u_j$ are the two near colors.  In the second,
+$\sigma_{ij}$ is likewise the other distance, using the two far
+colors.  Thus
+\begin{equation}\label{ten:opposites}
+ \sigma_{ij}\ne\sigma_{ji}.
+\end{equation}
+
+To compare different bridges we need their order in the ring
+at $P_i$ in $L_s$.  By Lemma~\ref{ten:crossing} the hulls of
+$u_1,u_2,u_3$ and $v_1,v_2,v_3$ meet.  This specifies the
+unique partition of these six points according to the signs
+of their affine dependence.  In the four-dimensional vertex
+figure take the two-dimensional face figure at the edge $P_i$.
+Concretely, quotient by the line of the edge, sending it to
+zero, then normalize the other points on a positive transverse
+section.  The four remaining paired points are vertices of
+the resulting polygon, in the order of the link ring, since
+each forms a triangle with $P_i$.  The dependence projects
+to an intersection of the open segments $u_j u_k$ and
+$v_j v_k$ for $\{i,j,k\}=\{1,2,3\}$.  The two segments are the
+diagonals on those four points.  As $P_j,P_k$ are two edges
+of the polygon, $u_j,v_k$ must lie on the same remaining path
+after removing the two bridge edges.  Consequently they are
+on the same side in $S_{P_i}=\lk_K(P_i)$.  The comparison with
+the length of $P_i$ on that side now gives
+\begin{equation}\label{ten:tournament}
+ \sigma_{ji}=\sigma_{ik}\qquad(\{i,j,k\}=\{1,2,3\}).
+\end{equation}
+Together \eqref{ten:opposites} and \eqref{ten:tournament} say
+that the three cyclic entries have one value and the three
+reverse entries the other.
+
+At $t$ each pair again has one near and one far point, using
+its selected neighboring facets.  If two of the $u_i$ were far
+from $t$, their mutual distance would be one, contrary to
+\eqref{ten:like}.  If only $u_i$ were far, the three points
+$v_i,u_j,u_k$ would be near and we would have
+$\sigma_{ji}=\sigma_{ki}=2$.  This contradicts the cyclic rule.
+The two apices thus have identical distances to all six paired
+points.
+
+\paragraph{A common-neighbor obstruction.}
+In each collection of eight vertices, no two vertices can have
+four other vertices all at distance one from both, even allowing
+the paired edges and the edge $st$ arbitrary lengths.  Both
+apices together allow at most the three near points.  An apex
+and $u_i$ allow at most the other apex, and an apex and $v_i$
+allow at most two near points.  Two $u_i$ allow the two apices
+and at most one $v_k$ since the respective excluded far points
+are distinct by the cyclic rule.  Two $v_i$ allow the remaining
+far point and at most one near point.  A mixed pair $u_i,v_j$
+can use only other far points.  Exchanging the roles of the two
+lengths and the two triples proves the same assertion for
+distance two.
+
+\paragraph{The link of the two apices.}
+Choose as the first collection one in which the shared point
+is an apex, with $t=e$ and $s\ne e$.  Fix $P_i=xy$ in this
+collection.  The selected stars of $x,y$ have path-independent
+transport separately.  For instance, in $L_x$ the omitted
+subcomplex is a cone with apex $y$, and a three-sphere minus
+a collapsible cone is simply connected by Lemma~\ref{ten:dual}.
+The selected stars of $tx,ty$ are connected since these are
+unpaired edges.
+
+Use the two selected facets at the ends of the paths in
+Lemma~\ref{ten:localturn}.  They lie in opposite remaining disks
+of $S_{xy}$.  Within each disk transport to a triangle containing
+$t$, so that a color for $t$ can be recorded relative to the
+starting facet in that disk.  Transport between the two starting
+facets by the path preserving $s,x$.  Under this comparison the
+two recorded colors for $t$ agree.  Indeed, the paths to $t$ and
+the path between the starting facets all preserve $x$.  The two
+resulting facets through $tx$ can be joined in the selected star
+of $tx$, and closed transport in the selected star of $x$ is
+trivial.  The same reasoning applies to the path preserving
+$s,y$.  The two comparisons differ by a double transposition.
+They agree both on the color of $s$ and on the recorded color
+of $t$.  A double transposition has a single fixed color, so
+these colors must coincide.  In particular neither $stx$ nor
+$sty$ can be a triangle.  Such a triangle would have only
+selected incident facets and would require two different colors
+in the corresponding vertex star.
+
+This holds for every paired edge of the first collection.
+The two-sphere $\lk_K(st)$ can therefore use only the seven
+vertices of the other collection outside $e$.  All its triangles
+come from selected facets.  Fixing the ordered colors at $s,t$
+leaves only the identity in the pentagon group.  Hence the
+remaining three colors give a proper coloring on this whole
+two-sphere.  Each class has at least two vertices since an
+edge avoiding one color has two different completions of that
+color.  On at most seven vertices some class has size two,
+giving a suspension over an even cycle, and the only possibility
+is the six-vertex octahedron.
+
+Among any three colors of the pentagon there is one at equal
+distance from the other two.  In this octahedron its two
+vertices would have four common neighbors at that distance,
+all from the second collection.  This contradicts the
+common-neighbor obstruction, which even allowed its paired
+edges arbitrary lengths.  The transitive case is impossible
+as well.
+\end{proof}
+
+\section{Ten columns with one, three or four missing edges}
+\label{ten:positive}
+
+We continue with $m=15$ and $D=12$.  Thus the number of omitted
+facets is $12-2q$.  By Lemma~\ref{ten:odd} the set of odd triangles
+can be read from the signed record alone.  In a row of type $4:1$
+the four effective labels contribute their four triples, independent
+of the unnamed minority label.  In a row of type $3:2$ remove a
+majority and a minority label in every possible way and take the
+remaining triples.  All contributions are added modulo two.
+Write $a_x$ for the number of edges restored by deleting $x$.
+We use $t_{xij}$ for the number of facets through the indicated
+triple, zero for a nonface.
+
+\subsection{One missing edge}
+
+\begin{proposition}\label{ten:onehole}
+Suppose $q=1$ and six labels form
+$C=A\cup B\cup\{p,r\}$, with disjoint pairs $A,B$.
+Assume the following conditions.
+\begin{enumerate}
+\item The odd triangles meeting $C$ are precisely the twenty
+triples within $C$.
+\item Both $pAB,rAB$ are facets and $prA,prB$ are ridges.
+\item Some vertex $h$ outside $C$ lies in no odd triangle.
+\end{enumerate}
+These conditions are incompatible.
+\end{proposition}
+
+\begin{proof}
+Call a pair $xy$ in $C$ complete in $C$ if every four-set in
+$C$ containing it is a face of $K$.  Every pair of $C$ is an
+edge since all triples of $C$ are triangles.  Write $U_x,U_y$
+for the two closed antistars in $L_x,L_y$, each avoiding the
+other vertex, with common boundary $S_{xy}=\lk_K(xy)$.
+
+For a pair complete in $C$, every interior edge of $U_x$ has
+even degree.  Indeed such an edge is outside $S_{xy}$ and hence
+cannot have both endpoints in $C$.  Its degree is the full
+degree of the corresponding triangle through $x$.  Also
+$t_{xij}\equiv t_{yij}\pmod2$ for all remaining pairs by the
+first assumption.  Thus if $a_x=0$, Lemma~\ref{ten:chain}
+makes the link of $y$ in $K_{-x}$ four-colorable, and the
+next deletion, of $y$, must restore an edge.  No such pair can
+contain an endpoint of the unique missing edge $f$.  Otherwise
+take that endpoint first.  It cannot restore $f$, and after
+its deletion there is no missing edge left to restore.
+
+By the second assumption both $A$ and $B$ are complete in $C$,
+so $f$ avoids $A\cup B$.  Vertex $h$ must restore $f$ by
+Lemma~\ref{ten:rules}.  Since $f$ has at most four restorers
+by Lemma~\ref{lem:restore}, some member of $A\cup B$ does not
+restore it.  Interchanging the names of the pairs if necessary,
+write $A=\{x_0,x_1\}$ with $a_{x_0}=0$.
+
+The link $W$ of $x_1$ in $K_{-x_0}$ is four-colorable and its
+deletion step restores just $f$.  Thus $W$ is a suspension with
+the endpoints of $f$ as poles, by Lemma~\ref{ten:rules} or the
+same visible-patch argument on $K_{-x_0}$.  For clarity, every
+visible simplex at this step must contain $f$, since otherwise
+it gives a five-clique in the four-colored link.  All facets
+on $f$ are visible, so the patch is the join of $f$ with its
+link, and $W$ is its boundary.
+
+The whole sphere $S_A=\lk_K(A)$ is embedded in $W$.  In fact,
+the old part of $W$ is $U_{x_1}$ and the new part is $U_{x_0}$
+by Lemma~\ref{ten:chain}.  The first deletion gives only
+visible simplices through $x_1$.  Removing $x_1$ from them gives
+exactly the horizon tetrahedra avoiding $x_1$, since the other
+facet on such a ridge cannot insert the same label a second
+time.  Both antistars retain the entire common boundary.  This
+argument allows extra interior points on the $U_{x_1}$ side
+and needs no assumption that either pole is adjacent to all
+vertices in the original polytope.
+
+The four vertices $B\cup\{p,r\}$ form a clique in $S_A$.
+It must contain exactly one pole.  The poles are nonadjacent
+and the base of the suspension has a proper three-coloring,
+by restricting the link coloring to the neighbors of a pole.
+By the exclusion of $A\cup B$ above, we may take that pole to
+be $p$.  The other pole is outside $C$.  Now $rB$ is a triangle
+in $S_A$ and contains neither pole.  Hence $prB$ is a tetrahedron
+of $W$, in one of the two antistars.  Thus $xprB$ is an original
+facet for some $x\in A$.
+
+The pair $xp$ is now complete in $C$.  The four-sets avoiding
+$r$ lie in $pAB$, those with $r$ and a point of $B$ lie in
+$xprB$, and the last one is $prA$.  This contradicts the fact
+that $p$ is a missing-edge endpoint.
+\end{proof}
+
+\subsection{Three missing edges}
+
+The finite test in this branch has two alternatives.  Let $z$
+count the empty effective columns in the signed record.  Let
+$\rho$ be the sum of class sizes minus one per class for
+identical nonempty columns, comparing both the support and the
+minority positions.  Empty columns lie in no odd triangle.
+By Lemma~\ref{ten:budget}, $2z+\rho\le5q$ is necessary when
+$q\le3$.  In particular $z=7$ and $\rho\ge2$ are impossible
+for $q=3$.  The remaining alternative is the following pattern.
+
+\begin{proposition}\label{ten:threeholes}
+Suppose $q=3$ and the entire set of six omitted facets is a
+single collection \eqref{ten:sixset} with the indicated signs.
+This is impossible.
+\end{proposition}
+
+\begin{proof}
+By Section~\ref{ten:ambient} and Lemma~\ref{ten:dual}, the
+transport group is cyclic.  It contains a double transposition
+by Lemma~\ref{ten:localturn}.  Since all permutations are even,
+the group consists of this involution and the identity.
+All selected vertex stars are connected, and each actual edge
+is in a selected facet as proved after Lemma~\ref{ten:localturn}.
+Write $H,U,V$ for the vertex classes of the three orbits,
+with $H$ corresponding to the fixed color.  The two apices
+$s,t$ belong to $H$ by the local loops.  The set $H$ is
+independent in the graph of $K$.
+
+Each of the six paired vertices is adjacent to an apex, so
+belongs to $U$ or $V$.  In any union of two pairs, each triple
+together with $s$ lies in a selected facet.  Thus the four
+vertices must split evenly between $U,V$, and each pair has one
+of each class.  All facets, including the six omitted ones,
+have one $H$, two $U$ and two $V$ vertices.
+
+As $q=3$, $|H|\le3$.  A third vertex $h$ in $H$ would lie in no
+omitted facet and would have to restore an edge.  However, the
+three missing edges would be exactly the three pairs within
+$H$.  The only one avoiding $h$ would be $st$.  Both its
+endpoints are nonneighbors of $h$, whereas every visible
+simplex at the deletion of $h$ uses only original neighbors by
+Lemma~\ref{lem:patch}.  Thus $H=\{s,t\}$.
+
+The entire boundary of $K$ is the suspension of $L_s$ with
+apices $s,t$.  Removing $s$ from any facet through it gives a
+ridge which can be completed on the other side only by $t$,
+and conversely.  All thirteen other vertices and all their
+mutual edges in $K$ therefore belong to $L_s$.  There are
+at most two missing edges among these vertices.  The larger
+of $U,V$ has at least seven vertices, so removing one endpoint
+of each missing edge leaves a clique of at least five in that
+class.  This contradicts Lemma~\ref{ten:crossing}.
+\end{proof}
+
+\subsection{Four missing edges}
+
+\begin{proposition}\label{ten:fourholes}
+Suppose $q=4$.  On the six labels
+$C=A\cup B\cup\{p,r\}$ with disjoint pairs $A,B$, assume that
+the four omitted facets are
+\[
+ pAB,\qquad rAB,\qquad prA\alpha,\qquad prB\beta ,
+\]
+and that the odd triangles are exactly the twenty triples in
+$C$.  Then no choices of $\alpha,\beta$ are possible.
+\end{proposition}
+
+\begin{proof}
+If $\alpha\in B$ or $\beta\in A$, all four omitted facets
+contain one common vertex $v$.  Their union is a cone and
+its complement is simply connected by Lemma~\ref{ten:dual}.
+At every other vertex the omitted subcomplex in the link
+is again a cone or empty, so the selected star is connected.
+Every actual edge avoiding $v$ belongs to a selected facet,
+since the triangles of a two-sphere cannot all contain $v$.
+Thus transport gives a proper five-coloring on the other
+fourteen vertices.  Discarding one endpoint of each missing
+edge still leaves a clique of size at least ten, a contradiction.
+
+Now suppose $\alpha,\beta$ are exterior to $C$, allowing
+$\alpha=\beta$.  The union of omitted facets collapses onto
+\[
+ X_0=\partial(pr)*(AB)\ \cup\ (pr)*(A\cup B),
+\]
+where $AB$ denotes a solid tetrahedron, $A,B$ are solid
+edges, and $pr$ denotes the solid edge on $p,r$.  Each exterior
+vertex is dominated by $p$, since all maximal faces containing
+it also contain $p$, so the deletion by elementary collapses
+works also when the two exterior labels coincide.  In $X_0$
+each member of $A$ is dominated by the other, and the same
+holds for $B$.  Deleting one from each pair leaves a tetrahedron
+boundary.  A general Schlegel diagram makes this a flat
+tetrahedron boundary in $\R^4$.  As in Section~\ref{ten:ambient}
+the complement has fundamental group $\Z$.
+
+At each vertex there are at most three omitted tetrahedra in
+the link.  The dual graph of the four-dimensional vertex figure
+is four-connected by Balinski's theorem~\cite{Ziegler}, so all
+selected vertex stars are connected.  Each actual edge occurs
+in at most three omitted facets and its two-sphere link has at
+least four triangles.  It is therefore covered by a selected
+facet.
+
+Write $A=\{a_0,a_1\}, B=\{b_0,b_1\}$.  In $L_p$ the tetrahedron
+$AB$ has four cross-pair edges, each in just this one omitted
+tetrahedron and each of odd degree by the hypothesis on the
+twenty triangles.  Use the four detours of
+Lemma~\ref{ten:localturn}, this time with all four comparisons
+odd.  On the positions of $AB$ they act successively as
+\[
+ (a_0,b_0),\quad (a_1,b_0),\quad
+ (a_1,b_1),\quad (a_0,b_1).
+\]
+The product is a three-cycle and fixes the color of $p$.
+The analogous loop fixes the color of $r$.
+A cyclic group of even permutations on five symbols containing
+a three-cycle has order three.  Since $pr$ is a covered edge,
+$p,r$ belong to the two distinct fixed colors.
+
+Let $H$ be the union of the two fixed color classes and $R$ the
+class for the three-cycle.  Each fixed color class is independent.
+Six vertices in two independent classes would require at least
+six missing edges, so $|H|\le5$ and $|R|\ge10$.  Every vertex
+of $A,B$ and both exterior labels are adjacent to $p$ and
+$r$, and hence lie in $R$.  All selected facets and the two
+facets using the exterior labels contain two points of $H$
+and three of $R$.  The other two have four points of $R$,
+and $AB$ is the only four-element face in $R$.  There are no
+triangles in $H$.
+
+Write $e_R,e_H$ for the two induced edge counts, and $t_R$
+for the number of triangles in $R$.  Formula \eqref{ten:euler}
+now gives
+\[
+ t_R=e_R+e_H-12
+     \ \ge\ \binom{10}{2}+\binom52-4-12=39 .
+\]
+Only the four triangles on $AB$ can be odd among these.
+Their total degree together with the other triangles in $R$
+is at least $4\cdot39-4=152$.  On the other hand there are
+$132-2q=124$ facets.  Each contributes one incidence except
+for $pAB,rAB$, which contribute four each.  The total is
+$124+6=130$, a contradiction.
+\end{proof}
+
+\paragraph{Scope of the finite checks.}
+The hypotheses of Propositions~\ref{ten:onehole},
+\ref{ten:threeholes} and~\ref{ten:fourholes}, together with
+the repeated-column test, can be checked by
+\file{positive_q.py} in \file{proofs/geom/advance2/}.
+For one missing edge, all thirteen records use two $4:1$
+rows and have the six-label configuration in
+Proposition~\ref{ten:onehole}.  For three missing edges all
+thirteen records have only $3:2$ rows.  Ten have $z=7$ with
+$\rho=2$ or 3, and three have the single suspension.
+For four missing edges the sole record has two $4:1$ rows
+with effective parts $prA,prB$.  Its two actual minority
+labels are covered by the cases in Proposition~\ref{ten:fourholes}.
+The geometric proofs use only the stated hypotheses.
+For $q=0$, the two-collection test in
+Proposition~\ref{ten:twosusp} requires the common label to be
+an apex in at least one collection, as verified for its assigned
+records.  None of these local tests by itself establishes
+coverage of the input search.

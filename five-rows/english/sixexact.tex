@@ -1,0 +1,443 @@
+\section{Lifting a projected family}\label{sec:lift}
+
+Projection gave an inequality valid in every dimension. To reverse
+the operation we must make many local choices simultaneously.
+This introduces a triangulation on one side and a common visibility
+test on the other. We first develop these facts in arbitrary
+dimension. We then specialize to the forty-element families of
+Lemma~\ref{lem:fortysweep}.
+
+\subsection{Exterior simplices and cancellation at the boundary}
+
+Consider a $(d+1)\times n$ game with $d,n\ge2$ and two simplicial
+polars $K^+,L^+$ on the labels $\Omega\cup\{p\}$. Arrange general
+position before taking the projection. Let $K$ be the vertex figure
+at $p$ of $K^+$ and $L$ the hull of the labeled points of $L^+$
+other than $p$. Suppose that $K$ has all $d+n$ labels in $\Omega$
+as vertices. In particular these are all neighbors of $p$ on the
+first side. The notation
+\[
+                  \Pos=\{F:F^c\in\Fac(L)\},\qquad
+                  \Sel=\Fac(K)\cap\Pos
+\]
+uses complements in $\Omega$. Write $N_{d+1}$ for the number of
+pairs of the original game. An \emph{exterior} facet of $K^+$
+is one avoiding $p$.
+
+\begin{lemma}[Boundary cancellation]\label{lem:lift}
+The exterior facets project to the maximal simplices of a common
+triangulation of $K$ on $\Omega$. Each selected exterior simplex $Y$
+contains exactly two members of $\Pos$, called its endpoints.
+For every $S\subseteq\Sel$, let $b_S$ count the selected exterior
+simplices with at least one endpoint outside $S$. Then
+\begin{equation}\label{eq:cancel}
+             N_{d+1}\le |S|+|\Sel\setm S|+b_S .
+\end{equation}
+In particular this conclusion does not require that all the
+selections in $S$ persist in the original game.
+\end{lemma}
+
+\begin{proof}
+Project from $p$ onto a transverse section of its tangent cone.
+A ray in the section has a unique last point of $K^+$ and this
+point belongs to a facet avoiding $p$. Each exterior facet projects
+to a simplex, since its plane avoids $p$. Projection on that facet
+is injective and sends its faces to the corresponding faces of the
+image. If images meet, their preimages agree by the last-point
+property. Thus they intersect in their common face and cover the
+section. There are no further vertices, by the hypothesis on the
+neighbors of $p$. The projected points are in general affine
+position since $p$ and any $d+1$ other vertices were affinely
+independent.
+
+For a selected exterior $Y$ the opposite facet of $L^+$ is
+$\{p\}\cup(\Omega\setm Y)$. Its support, restricted to the
+remaining labels, exposes the $n-1$ labels $\Omega\setm Y$ as
+a ridge of $L$. The two incident facets of $L$ have complements
+precisely the two members of $\Pos$ contained in $Y$.
+If both are in $S$, at least one of the old opposite facets
+disappears on reinserting $p$. Otherwise the ridge would have three
+incident facets in $L^+$. Thus we lose at least one projected pair.
+Each such lost member of $S$ is a boundary facet of the triangulation
+of $K$, so it lies in just one maximal simplex. The cancellations
+therefore use distinct losses. All original pairs through $p$
+are accounted for among the projected pairs by strict support.
+Counting the uncanceled exterior pairs gives \eqref{eq:cancel}.
+If $p$ is absent on the opposite side there are no selected exterior
+facets and the same inequality holds.
+\end{proof}
+
+This is the point at which knowing the five-row maximum will
+matter. Specifying some projected pairs always permits the term
+$|\Sel\setm S|$ in \eqref{eq:cancel}. We can set it to zero for
+forty specified pairs in five rows and six columns only after
+Theorem~\ref{thm:39}.
+
+\subsection{An exact formula on paths and cycles}\label{sec:paths}
+
+The cancellation has a more precise version. In the triangulation
+just constructed, retain as graph vertices all $(d-1)$-dimensional
+simplices whose $d$ labels belong to $\Pos$. Join two such vertices
+when their union is a maximal simplex. By Lemma~\ref{lem:capacity}
+a maximal simplex containing one of these vertices contains
+exactly two. Thus the boundary vertices of this graph are exactly
+$\Sel$ and have degree one. Its interior vertices have degree two.
+The graph consists of paths and cycles.
+
+\begin{lemma}\label{lem:path}
+Call a graph vertex positive when its complementary facet of $L$
+is visible from the point $p$ on the opposite side.
+Let $I_+$ count positive interior vertices and let $e_{++}$ count
+edges with two positive ends. Then
+\begin{equation}\label{eq:path}
+          N_{d+1}=|\Sel|+2(I_+-e_{++}).
+\end{equation}
+A path with $r$ interior vertices contributes at most
+$2+2\lceil r/2\rceil$ pairs. A cycle of $r$ vertices contributes
+at most $2\lfloor r/2\rfloor$.
+\end{lemma}
+
+\begin{proof}
+A boundary vertex yields an original pair through $p$ precisely
+when its opposite facet is nonvisible. A graph edge yields an
+exterior pair precisely when its two opposite facets lie on
+different sides of the visibility cut. Indeed the ridge between
+them then gives the new facet through $p$. With $s_+$ positive
+boundary vertices the number of cut edges is
+$s_++2I_+-2e_{++}$, by degree summation. Add the $|\Sel|-s_+$
+surviving boundary pairs. This gives \eqref{eq:path}.
+
+For the estimates one may delete an endpoint from each edge
+joining two positive interior vertices. At least $I_+-e_{++}$
+of the original positive interior vertices remain, no two adjacent.
+On a path with $r$ interior vertices this number is at most
+$\lceil r/2\rceil$, and on a cycle at most $\lfloor r/2\rfloor$.
+Apply the same count component by component.
+\end{proof}
+
+One cannot prescribe the two colors of this graph independently.
+To see the additional constraint, choose a Gale basis of $L^+$
+with rows $h_p=(0,1)$ and $h_j=(g_j,w_j)$ on $\Omega$.
+The first $d-1$ columns are the old dependences extended by zero
+at $p$, and the last is any dependence with coefficient one at
+$p$. Normalize the positive relation on each $F\in\Pos$ by
+$\sum_{j\in F}\lambda_j=1$ and define its height
+\begin{equation}\label{eq:lift-height}
+                 \omega(F)=\sum_{j\in F}\lambda_j w_j .
+\end{equation}
+No such height is zero, by independence of $d$ rows of the lifted
+Gale table. The facet $F^c$ persists precisely when the dependence
+extends with a positive coefficient $-\omega(F)$ at $p$, or
+$\omega(F)<0$. Thus the positive vertices above have
+$\omega(F)>0$. For a simplex with two endpoints the normalized
+nonnegative dependences on its $d+1$ old rows form a line segment.
+Its endpoints are exactly the two positive circuits. Their union
+is the whole simplex, so a strictly positive dependence of height
+zero exists exactly when the endpoint heights have opposite signs.
+This gives a second derivation of the path count. In particular
+\eqref{eq:path} isolates an additional geometric constraint on any
+attempt to lift a large five-row example.
+
+\subsection{Incompatible signed simplices}\label{sec:conflict}
+
+We now use $d=5,n=6$. Fix one family $S$ of forty five-sets
+from the list of Section~\ref{sec:rep}. Assume a lift with
+$S\subseteq\Sel$ exists. Every label is used by $S$, so the
+hypothesis on $K$ in Lemma~\ref{lem:lift} is automatic.
+Theorem~\ref{thm:39} gives $S=\Sel$. Our task is to bound $b_S$.
+A bound of 37 would suffice to exclude 78 pairs. We use a stronger
+test because it also yields information about equality.
+
+\paragraph{First-side information.}
+Regard just the members of $S$ and their subsets as known faces
+of $K$. Apply support, affine-circuit and three-term sign propagation
+from Section~\ref{sec:signs} to the six-row determinants. No
+unlisted five-set is assumed to be a nonface. For convenience
+start the orientation at a nonisolated member of $S$ if possible.
+Only one global sign is prescribed. For one of the families the
+least mask, 109, is isolated while the other 39 facets form one
+component. Starting at the isolated facet determines only six
+minors. Starting at mask 310 determines 373. The second choice
+retains the freedom in the relative orientation of the two
+components.
+
+\paragraph{Second-side information.}
+On $G$ require all of $S$ to be positive circuits and impose the
+cofactor and cut conditions. For each other five-set test the two
+ways its alternating cofactors could agree. It can be excluded when
+both lead to a contradiction. It is required if the already forced
+cofactors agree in all positions. This gives two lists
+\[
+                           H\subseteq\Pos\subseteq U .
+\]
+On each six-set the number of members of $\Pos$ must be zero or two.
+In particular, three required members are impossible. Two required
+ones exclude all others, a sole possible member must be excluded,
+and a required one with just one other possible member requires both.
+A required member with no possible partner gives a contradiction.
+Propagate these rules, and branch when needed on including or
+excluding one member of $U\setm H$. Both branches must be checked.
+
+\paragraph{States.}
+A selected exterior simplex contributing to $b_S$ must contain at
+least two possible members of $\Pos$, fewer than two members of $S$
+and a possible member outside $S$. Retain every such six-set $Y$.
+Use one state $(Y,s)$ for each possible sign $s$ of the increasing
+determinant $[Y]_K$. If the sign is unknown keep both states.
+As the possibilities for $\Pos$ shrink one can remove states that
+can no longer contribute. Keeping additional states is safe.
+
+\begin{lemma}[Conflict test]\label{lem:conflict}
+Opposite states of the same simplex cannot be used together.
+For a seven-set $W$ consider the two Radon parts from
+\eqref{eq:Radon}. If one state forces the positive part into $Y$
+and another forces the negative part into $Z$, the two states
+cannot both occur in one triangulation of $K$.
+\end{lemma}
+
+\begin{proof}
+The two parts have intersecting convex hulls. If the two simplices
+occurred together, any common point would belong to their common
+face. Uniqueness of barycentric coordinates in each simplex would
+then give the same support on that face. The two convex combinations
+from the affine dependence have disjoint nonempty supports, a
+contradiction.
+\end{proof}
+
+It suffices to check that every member of $W\setm Y$ has negative
+coefficient in \eqref{eq:Radon}, using the known signs and the
+state's own sign if relevant. No other unknown sign needs to be
+resolved. Similarly $W\setm Z$ must have positive coefficients.
+Connect the two states whenever such a witness exists. By
+Lemma~\ref{lem:conflict}, the states of any actual set of exterior
+contributions form a stable set in this conflict graph. We have
+replaced a search for compatible triangulations and simultaneous
+heights by a necessary graph condition. It applies to all
+realizations of the specified family.
+\subsection{The lifting certificates}\label{sec:liftcerts}
+
+\begin{lemma}[Finite obstruction to a lift]\label{lem:lift35}
+If a one-label projection of a nondegenerate $6\times6$ game
+has forty pairs, the original game has at most 74 pairs,
+including the artificial pair.
+\end{lemma}
+
+\begin{proof}[Proof by finite certificates]
+For the complete projected family $S$, we verify $b_S\le35$.
+Take the $\CountReps$ representatives in
+Lemma~\ref{lem:fortysweep}. For each, construct the two partial
+sign descriptions and the signed simplex graph of
+Section~\ref{sec:conflict}. The certificate for a representative
+is a binary tree. A split names an undetermined five-set and has
+two children, first excluding it from $\Pos$ and then including it.
+At both children apply the zero-or-two condition to all six-sets
+again. Each retained state must still be counted whenever one of
+its possible endpoints is in $U\setm S$. We allow a state to remain
+even if some other necessary condition could exclude it.
+
+There are three kinds of terminal check in the certificates used
+here.
+\begin{enumerate}
+\item A branch may become inconsistent under the zero-or-two
+      rule. The verifier derives the inconsistency.
+\item A list of clique labels covers the active states with at
+      most 35 cliques. The verifier recomputes which states are
+      active and checks every pair with a common clique label
+      using Lemma~\ref{lem:conflict}. A stable set uses at most
+      one state in each clique.
+\item When no such cover is supplied, the verifier excludes a stable
+      set of size 36 by exact graph search. The recursion on the
+      first chosen vertex outside $t-1$ disjoint cliques, described
+      after \eqref{eq:cliquetest}, applies with $t$ the remaining
+      target. All possible first choices are included.
+\end{enumerate}
+The state list starts in increasing order of the six-set masks, with
+negative before positive when both signs remain. The two independent
+checkers construct the conflicts again from the forty input masks.
+The two hypotheses required in the files are the established bound
+$E(5,6)\le40$ and the use of the external bound 35. The former
+justifies the zero budget for additional projected pairs, leaving
+all possibilities for positive circuits outside $S$ in the exterior
+calculation.
+
+\begin{table}[htbp]
+\centering\tablefont
+\caption{Verification of all sixteen lifting packets. The last three
+entries count operations of the C verifier.}
+\label{tab:certs}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Quantity & Count\\
+\midrule
+Input families &$\CountReps$\\
+Initial first-side or second-side contradictions &$\CountK$\\
+Binary splits &$\CountSplit$\\
+Contradictions under the zero-or-two rule &$\CountEmpty$\\
+Clique-cover leaves &$\CountCover$\\
+Exact stable-set leaves &$\CountExact$\\
+\midrule
+Initial signed simplex states &$\CountStates$\\
+Pairs checked within cliques &$\CountPairs$\\
+Exact search nodes &$\CountNodes$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:certs} gives the verification totals. The maximum
+split depth is nine. As a check on the forest, the number of
+leaves is
+\[
+               46+8\,126+115=7\,806+481 .
+\]
+The packet inputs are disjoint and their union is the entire list
+of representatives. The two verifiers accept every tree. Thus the
+graph bound holds for every projected family in the covering list.
+Lemma~\ref{lem:lift} gives $N_6\le40+35=75$. Since $N_6$ is even
+this means $N_6\le74$.
+\end{proof}
+
+\subsection{The square maximum and equality}
+
+\begin{theorem}[Computer-assisted]\label{thm:75}
+The maximal number of Nash equilibria in a nondegenerate
+$6\times6$ bimatrix game is 75.
+\end{theorem}
+
+\begin{proof}
+Suppose there were more. The number $N_6$ of completely labeled
+pairs is even, hence at least 78. The sum of first-side frequencies
+over twelve labels is $6N_6$. One label $p$ occurs at least 39
+times. Project at $p$ as in Lemma~\ref{lem:dimension}. The number
+of pairs in the projection is at least 39, even, and at most 40 by
+Theorem~\ref{thm:39}. Thus it is 40, contradicting
+Lemma~\ref{lem:lift35}. Consequently $N_6\le76$. The game
+\eqref{eq:swap6} attains 76 pairs by \eqref{eq:sixswap}.
+Subtracting the artificial pair proves the theorem.
+\end{proof}
+
+The upper bound of 75 would follow even with $b_S\le37$ in
+Lemma~\ref{lem:lift35}, since $40+37<78$. The bound of 35 excludes
+forty-pair projections at equality as well. We record the
+consequences. All determinant statements concern realizations
+perturbed into general position while keeping the original labeled
+facets.
+
+\begin{theorem}[Restrictions at equality]\label{thm:rigidity}
+Suppose a nondegenerate $6\times6$ game has 75 equilibria.
+Then the following properties hold.
+\begin{enumerate}
+\item Each of the twelve labels occurs 38 times on each side among
+      the 76 completely labeled pairs, 19 in each index class.
+\item All 24 one-label projections have 38 pairs. They gain no
+      selections. Both simplicial polars have twelve vertices
+      and complete graphs.
+\item On either side an omitted facet has a $4:2$ or $3:3$ split
+      of the signs \eqref{eq:signed}. A $5:1$ split is impossible.
+\item For every two labels, the number of pairs using both on the
+      first side equals the number using both on the second side.
+      The equality holds separately in each index class.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+A label used at least 39 times on either side would give a
+forty-pair projection as in the preceding proof. This contradicts
+Lemma~\ref{lem:lift35} for $N_6=76$. Since
+$6\cdot76=12\cdot38$, all frequencies are 38. If any projection
+gained a selection, parity and Theorem~\ref{thm:39} would again
+give forty. By Lemma~\ref{lem:color}, each projected class has
+19 members and the original classes are preserved up to reversal.
+
+For clarity, the coloring can be viewed as a coloring of the pairs,
+independent of the choice of side up to a common interchange.
+Indeed, for a sorted $(d-1)$-set $T$, complementary maximal minors
+of the orthogonal column spaces of $G,L$ satisfy
+\[
+ \det G_T=\kappa\,\sgn(T,T^c)\det L_{T^c}
+\]
+with one fixed nonzero $\kappa$. This follows by taking the
+exterior products of orthonormal bases of the two spaces and
+then changing bases. The sign is the permutation sign of the two
+sorted blocks. Put $T=F\setm i_j$ in \eqref{eq:signed} and move
+$i_j$ to the end of the complementary block in the determinant
+of $L$. Up to a factor independent of $F$ this gives the product
+of the two oriented facet signs and $\sgn(F,F^c)$. Interchanging
+the blocks changes this latter sign by the constant $(-1)^{dn}$.
+
+All labels occur on both sides. If $ij$ were a missing edge on
+either side, the figure at $i$ there would have at most ten
+vertices, yet carry 38 selected facets. Lemma~\ref{lem:ten}
+excludes this. An omitted facet with one minority position $i$
+would have a positive dependence after taking the quotient by
+$g_i$. It would become an additional selection in that projection,
+also impossible.
+
+Finally let $c$ count first-side selections containing $i,j$.
+By taking complements the count on the other side is
+$76-38-38+c=c$. Within one class the same calculation uses
+$38-19-19=0$.
+\end{proof}
+\begin{corollary}[Two and three fixed labels]\label{cor:pairprofile}
+In the setting of Theorem~\ref{thm:rigidity} write $a_{ij}$ for
+the common pair frequency on the two sides. On either polar, let
+$h_{ij}$ count omitted facets of type $4:2$ with minority positions
+exactly $i,j$. Write $a_{ij}^+,a_{ij}^-$ for the two index counts
+within $a_{ij}$. Then
+\[
+ \begin{gathered}
+ \sum_{j\ne i} a_{ij}=190,\qquad
+ |a_{ij}^+-a_{ij}^-|\le h_{ij},\qquad
+             a_{ij}+h_{ij}\in\{0,2,\ldots,30\},\\
+                 38\le a_{ij}+a_{ik}+a_{jk}\le66
+                                     \qquad (i,j,k\text{ distinct}).
+ \end{gathered}
+\]
+The two polars may have different $h_{ij}$, but these numbers have
+the same parity for each pair.
+\end{corollary}
+
+\begin{proof}
+Each of the 38 occurrences of $i$ meets five further labels. Now
+take the link of $ij$, which exists by completeness, and quotient
+the Gale rows by $g_i,g_j$. By Theorem~\ref{thm:rigidity}
+and Lemma~\ref{lem:color} exactly $h_{ij}$ previously omitted
+facets become positive. The full positive family in this
+four-dimensional figure is balanced, so the two old counts can
+differ by at most $h_{ij}$. The positive family has the five-set
+capacity. For instance, among five rows in general position in
+$\R^3$, the normalized nonnegative dependences form a segment
+whenever there is a positive four-circuit. Only the two endpoints
+can have support of size four. Proposition~\ref{prop:four} with
+$n=6$ now gives the stated even bound.
+
+Let $b_K,b_L$ count occurrences of a fixed triple on the two sides.
+Both are at most 14, since the figure at a triangle is a
+three-polytope on at most nine vertices. A missing triangle has
+count zero. Inclusion-exclusion gives
+\[
+                  b_K+b_L=a_{ij}+a_{ik}+a_{jk}-38 ,
+\]
+as required.
+\end{proof}
+
+One may further bound $a_{ij}$ from below by using the known
+$5\times5$ result~\cite[Theorem~5]{ITvS}. There are $38-a_{ij}$
+pairs using $i$ on the first side and $j$ on the second. By
+Lemma~\ref{lem:dimension} this is at most $E(5,5)=32$, so
+$a_{ij}\ge6$. This supplementary restriction is independent of
+the proof of the square maximum. In the swap game \eqref{eq:swap6}
+with six columns, the 66 pairs of labels have the distribution
+\[
+\begin{array}{c|rrrrrr}
+ a_{ij}&12&16&17&18&20&25\\ \hline
+ \text{Number of label pairs}&12&18&6&12&12&6
+\end{array}
+\]
+as one verifies by counting incidences in the 76 cycle matchings
+passing the swap test. In particular, equality of the single-label
+counts does not force the same count for every pair of labels.
+
+This completes the proof of Theorem~\ref{thm:main}. In particular
+the five-row counterexamples do not contradict the six-row swap
+optimum at $n=6$. The obstruction depends on simultaneous
+compatibility of the projected pairs.

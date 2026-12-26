@@ -1,0 +1,409 @@
+\section{Ten columns and a test using the odd triangles}
+\label{ten:entry}
+
+The signed-incidence method gives more information in the
+fifteen-label case if we retain the parity of triangle degrees.
+Here we describe the additional reduction, the finite search, and
+the separation of the remaining cases. The geometric exclusions
+in Appendices~\ref{ten:twist}--\ref{ten:positive} are part of
+the proof.
+
+\begin{theorem}[Computer-assisted]\label{thm:ten}
+For nondegenerate five-row games with ten columns,
+\[
+                           111\le M(5,10)\le117 .
+\]
+\end{theorem}
+
+Use the notation of Section~\ref{fb:section}. Here $m=15$ and
+$D=132-N$. The lower bound follows from Theorem~\ref{thm:seven}.
+If the first polar has at most fourteen actual vertices it has
+at most 110 facets. With fifteen vertices,
+Theorem~\ref{thm:fiveupper} gives $D\ge12$.
+By evenness it remains to exclude $D=12$, when there are $q$
+missing edges and $u=12-2q$ omitted facets. We fix a realization
+in general position throughout these arguments.
+
+\subsection{The parity record}
+
+For three distinct labels $x,i,j$ let $t_{xij}$ count the facets
+containing these three, with value zero on a nonface. A triangle
+is called \emph{odd} if this count is odd. Let $\mathcal O$ be the
+set of odd triangles and $Z$ the set of labels lying on none of
+them. Write $L_x=\lk_K(x)$ and $S_{xy}=\lk_K(xy)$ for a vertex
+and edge link. They are a three-sphere and a two-sphere,
+respectively. A subscript on a link specifies a label, even when
+we use letters such as $p$ for particular vertices in local
+arguments.
+
+\begin{lemma}\label{ten:odd}
+The signed record of Section~\ref{fb:record} determines
+$\mathcal O$ without identifying the omitted minority label
+of any row of type $(4,1)$. Take the symmetric difference of the
+following contributions.
+\begin{enumerate}
+\item A row of type $(4,1)$ contributes all four triples of its
+      four effective labels.
+\item A row of type $(3,2)$ contributes the six triples obtained
+      by removing one majority and one minority position.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For a triangle $T$, quotient the rank-four Gale rows by the
+three rows on $T$. The rows at the vertices of the link circle
+become nonzero scalars. In each incident facet the signs at the
+two positions outside $T$ agree exactly when the two scalars
+have opposite signs. In going around the circle there are evenly
+many sign changes. Thus the length of the circle modulo two is
+the parity of the number of incident facets with \emph{different}
+signs at these positions. Selected facets contribute zero.
+The two possibilities for the other facets give the stated
+rule. A nonface occurs in no row.
+\end{proof}
+
+\begin{lemma}\label{ten:rules}
+For $x\in Z$, the graph of $L_x$ admits a proper four-coloring
+and $a_x\ge1$. Every label of effective weight at most two is
+in $Z$. Use the enlarged groups
+\[
+                  B_e=\{x\in Z:a_x=1,\ x\text{ restores }e\},
+                  \qquad b=\sum_e |B_e| .
+\]
+For $q\le4$ the conclusions of \eqref{fb:suspension} and
+Lemmas~\ref{fb:common} and~\ref{fb:groups} hold for these groups.
+In particular $b\le q$ and $|B_e|\le1$ for $q\le3$.
+\end{lemma}
+
+\begin{proof}
+Every edge link of $L_x$ has even length by Lemma~\ref{ten:odd}
+and the definition of $Z$. Propagation on the simply connected
+three-sphere gives the four-coloring as in
+Lemma~\ref{lem:fourcolour}. If no missing edge were restored,
+any visible simplex would supply five pairwise adjacent vertices
+in $L_x$ by Lemma~\ref{lem:patch}. Conversely at most two effective
+occurrences give a four-coloring by the two-deletion test of
+Lemma~\ref{lem:fourcolour}, and such a coloring makes every edge
+degree even. For $a_x=1$ the same clique argument forces all
+visible simplices to contain the restored edge, giving
+\eqref{fb:suspension}. The proofs of the two cited lemmas use
+the effective weight restriction only to obtain the four-coloring
+and this suspension. All their size hypotheses hold since
+$q\le4<3m/8$.
+\end{proof}
+
+If $q\ge5$ then $u\le2$. Every label has weight at most two.
+All triangles are even and propagation on the four-sphere
+$\partial K$ gives a five-coloring. Removing one endpoint of
+each missing edge leaves a clique of size at least $15-q\ge9$.
+Henceforth $0\le q\le4$.
+
+\subsection{Two antistars and a link equality}
+
+For an edge $xy$ let $U_x$ be the subcomplex of $L_x$ avoiding $y$,
+and $U_y$ the subcomplex of $L_y$ avoiding $x$. These closed
+antistars are three-balls with common boundary $S_{xy}$.
+They can be seen by radial projection from the indicated vertex
+of a four-dimensional vertex figure. The following is useful
+even when the two columns are different.
+
+\begin{lemma}\label{ten:chain}
+Suppose $a_x=0$ and every interior edge of $U_x$ has even degree
+in $U_x$. Then all visible simplices after deletion of $x$ contain
+$y$. Every neighbor of $x$ other than $y$ belongs to $S_{xy}$ and
+\begin{equation}\label{ten:linkcondition}
+       L_x\cap L_y=S_{xy},\qquad
+               \lk_{K_{-x}}(y)=U_x\cup U_y .
+\end{equation}
+The even-degree hypothesis holds in particular if the effective
+support of column $x$ is contained in that of column $y$.
+In the new polytope the triangle degrees satisfy, for all
+$i,j\notin\{x,y\}$ with $i\ne j$,
+\begin{equation}\label{ten:parity}
+             t'_{yij}\equiv t_{yij}+t_{xij}\pmod 2 .
+\end{equation}
+If $t_{yij}\equiv t_{xij}$ for all these pairs, the new link
+of $y$ is four-colorable. Deleting $x,y$ then restores at least
+one original missing edge, disjoint from $\{x,y\}$.
+\end{lemma}
+
+\begin{proof}
+Around an interior edge of $U_x$ the product of the color
+transports fixes all colors exactly when its degree is even.
+The interior dual blocks retract the open ball onto a simply
+connected cell complex, so these checks give a four-coloring
+of $U_x$, by the argument preceding Lemma~\ref{fb:twins}.
+For the sufficient condition on the two columns, every
+tetrahedron of $U_x$ passes the quotient positive-dependence
+test. Indeed an effective occurrence of $x$ would also contain
+$y$. The tetrahedral adjacency graph is then bipartite, giving
+even degrees around the interior edges.
+
+As $a_x=0$, all edges of every visible simplex are in $L_x$.
+A simplex avoiding $y$ would give a five-clique in $U_x$.
+The visible part is therefore $y*U_x$ by taking ridges opposite
+$y$, as in the proof of Lemma~\ref{fb:twins}. Each vertex of $U_x$
+lies on $S_{xy}$ because its edge to $y$ in the visible part
+lies in $L_x$. The old and new portions of the link of $y$ in
+$K_{-x}$ are exactly $U_y$ and $U_x$. Their tetrahedra are
+disjoint as lists, and the intersection is precisely $S_{xy}$.
+Indeed an additional common face would be internal to one
+ball, where its link is a sphere. The link in the other ball
+would supply another simplex of the same dimension to this
+already closed link in the three-sphere, contradicting ridge
+incidence and connectivity. A zero-dimensional link has exactly
+two points. This also proves the first equality of
+\eqref{ten:linkcondition}, since the intersection avoids $x,y$.
+
+The tetrahedra through $ij$ in $U_y$ and $U_x$ contribute
+$t_{yij}$ and $t_{xij}$, each decreased by two if $xyij$
+is a face, and unchanged otherwise. This proves
+\eqref{ten:parity}. If all new degrees are even, the new
+three-sphere is four-colorable. The visible simplex argument
+of Lemma~\ref{ten:rules} then forces a restoration on deleting
+$y$. Since all original faces avoiding $x$ persist, this restores
+an original missing edge.
+\end{proof}
+
+For a complete first-side graph, call an edge \emph{universal}
+when it forms a triangle with every other vertex. Under the
+hypotheses of Lemma~\ref{ten:chain} such an edge is universal
+and satisfies \eqref{ten:linkcondition}. Suppose $xa,xb$ are
+two such edges. Then $x$ is adjacent to every other vertex of
+$S_{ab}$. Indeed a triangle $abz$ with $z\ne x$ gives $bz$ in
+both $L_a$ and $L_x$ by universality of $xb$, hence $xabz$ is a
+face by \eqref{ten:linkcondition}. If no odd triangle contains
+$ab$, this is impossible. Every vertex of $S_{ab}$ then has even
+degree, so the sphere is three-colorable by propagation. Each
+color occurs at least twice and a universal vertex of its graph
+cannot exist.
+
+\subsection{Charging several deletions}
+
+\begin{lemma}\label{ten:budget}
+For a fixed missing edge $e$ in the fifteen-point polytope,
+there cannot be five mutually disjoint sets of deleted labels,
+each restoring $e$ and with union of size less than thirteen.
+Restoration by a set always means that deleting its members and
+taking the convex hull gives a face on the two original endpoints,
+both of which remain.
+
+For any subset $Z_0\subseteq Z$ and disjoint classes of identical
+columns outside $Z_0$, let $r$ be the sum of the class sizes minus
+one per class. Then
+\begin{equation}\label{ten:quota}
+     |Z_0|+r\le4q,\qquad 2|Z_0|+r\le4q+b .
+\end{equation}
+For $q\le3$ the latter right-hand side is at most $5q$.
+In a saturation argument one may also count simultaneous
+deletions restoring a specified edge when a member of the
+deletion set restores a \emph{different} edge by itself.
+\end{lemma}
+
+\begin{proof}
+In the four-dimensional quotient for $e$ in
+Lemma~\ref{lem:restore}, every minimal positive support has size
+five. Each of the thirteen other labels lies in such a support,
+and every set restoring $e$ meets every such support. If five
+disjoint restoring sets existed, each support would use exactly
+one label from each. No label outside their union could occur.
+
+For the second statement use Lemma~\ref{fb:budget}. Among any
+class of $h$ identical columns, let $s$ members have zero single
+restorations. The other $h-s$ already contribute that many single
+restorations. By Lemma~\ref{fb:twins} the $s$ zero-restoration
+members form a clique in the simultaneous-deletion graph, costing
+at least $\max(0,s-1)$ further units of its cover number.
+Disjoint classes therefore account for at least $r$ units,
+independently of those contributed by $Z_0$. Each label in $Z_0$
+restores an edge and all but at most $b$ restore at least two.
+This proves \eqref{ten:quota}.
+
+For the last observation, apply the first assertion to one missing
+edge at a time. A singleton restoring another edge is irrelevant
+to this count for $e$. What matters is that the sets charged
+\emph{to the same edge} be disjoint, avoid its endpoints and
+leave an unused label. Alternatively, in the proof of
+Lemma~\ref{fb:budget} the graph for an individual $e$ may include
+every restoring pair disjoint from $R_e$, even if a member
+belongs to $R_f$ for $f\ne e$. The same support argument gives
+$|R_e|+\tau(J_e)\le4$ for this enlarged local graph.
+\end{proof}
+\subsection{Exhaustive generation at defect twelve}
+\label{ten:generation}
+
+The signs and incidences of Section~\ref{fb:record} admit a small
+exhaustive search in this case. We specify it here because omitting
+a possible record at this stage would affect the ten-column bound.
+The search has no input from the facet-table search for six columns.
+
+Fix $q=0,\ldots,4$, set $u=12-2q$, and let $p=0,2,\ldots,u$
+be the number of $(4,1)$ rows. Arrange the latter first and put
+the positive majority signs first within each type.
+Lemma~\ref{fb:balances} fixes the group sizes. Encode each column
+by a pair of row masks $(A,B)$ for its effective occurrences and
+its minority occurrences among the $(3,2)$ rows. Thus $B\subseteq A$,
+with no position of $B$ in the first $p$ rows.
+In the first implementation a column has digit zero outside $A$,
+one on $A\setm B$ and two on $B$. This is a storage order, with
+the digit names on the $(3,2)$ rows interchanged relative to the
+letters in Section~\ref{fb:record}.
+
+\begin{lemma}\label{ten:gen}
+The signed records at $m=15$ and $D=12$ are covered, up to
+permutations of the labels and of the rows within each signed
+type, by the search with the following rules.
+\begin{enumerate}
+ \item Enumerate all column masks with the single-column balance
+       of Lemma~\ref{fb:balances}. Omit weight one. At weight
+       two both effective occurrences must have letter one in
+       the mathematical convention. At $q=0$ all weights are
+       at least three and no columns are identical.
+ \item Choose fifteen columns in nondecreasing order of weight
+       and, at equal weight, in lexicographic order of their
+       digit strings. Within a signed type the row strings are
+       lexicographically nondecreasing. Enforce the pair equations
+       of Lemma~\ref{fb:balances} for every pair of chosen columns.
+ \item Require exactly four effective majority entries on a
+       $(4,1)$ row and exactly three majority and two minority
+       entries on a $(3,2)$ row. At four shared effective entries
+       the signs of the two remaining positions must be opposite.
+       Two rows cannot share five effective labels. No three
+       rows share four.
+ \item Let $l$ count columns of weight at most two and $r_3$ the
+       total number of weight-three columns minus the number of
+       distinct supports among them. Impose the inequalities
+       \[
+       \begin{gathered}
+            l+r_3\le4q,\qquad
+            2l+r_3\le
+            \begin{cases}
+               5q,&q\le3,\\
+               5q+\lfloor2q/3\rfloor,&q=4 ,
+            \end{cases}\\
+            l\le1\quad\text{if }q=1 .
+       \end{gathered}
+       \]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The balances and the weight restrictions were proved in
+Section~\ref{fb:record}. The zero-edge-deficit restrictions also
+follow from Lemmas~\ref{fb:twins} and~\ref{ten:rules}.
+The two sorting conventions can be attained simultaneously.
+Among arrays with columns sorted by weight choose the
+lexicographically least full array, read by rows, over allowed
+permutations of labels of equal weight and rows of equal type
+and sign. An inversion of either required order could be swapped
+to decrease this array. In building it from left to right, a
+row-order comparison is required only for consecutive rows still
+tied on the preceding columns.
+
+Four effective entries common to two rows constitute a ridge.
+In a $(4,1)$ row its opposite position is the minority. In a
+$(3,2)$ row the opposite position is a majority precisely when
+both minority entries have occurred in the ridge. Thus the
+opposite-sign check needs no guessed minority location. The
+other intersection checks express distinctness of facets and
+ridge degree two. At weight three a common effective support
+forces identical letters by Lemma~\ref{fb:shortcolumns}.
+The low-weight columns belong to $Z$. Apply
+Lemma~\ref{ten:budget} with these low-weight labels as $Z_0$
+and the repeated weight-three classes outside $Z_0$.
+For $q=4$, $3b\le4q$ is already stronger than the allowance
+used. At $q=1$ every label of $Z$ belongs to the sole group
+$B_e$, which has size at most one. This proves all restrictions.
+\end{proof}
+
+For reproducibility, the only additional pruning needed in the
+column recursion is as follows. The remaining weight starts at
+$5u-p$ and decreases by the weight of each chosen column. With
+$s$ columns still to place, the next weight multiplied by $s$
+cannot exceed the remaining weight. The remaining numbers of
+majority and minority entries required in a row are nonnegative
+and their sum is at most $s$. Equality forces the next column to
+use this row. A zero requirement forbids the corresponding
+entry. A possible later column must satisfy the same ordering and
+pair equations against every previous one. If no later candidate
+can supply an outstanding entry, the prefix has no extension.
+For any one later column, all other remaining weights are at
+least the weight of the present column. These tests can be used
+before enumerating later choices. The left sides in the last
+rule of Lemma~\ref{ten:gen} cannot decrease when more columns
+are added. A leaf has fifteen columns and zero remaining weight.
+The row capacities are then all met exactly.
+
+As a check independent of the analytic estimate at this size,
+the same rules with $u=D-2q$ apply to $0\le D<12$. When
+$u\le2$ the five-coloring contradiction at the start of this
+appendix applies. The remaining even values $D=4,6,8,10$ with
+$u\ge4$ give $3+7+12+18=40$ parameter triples $(D,q,p)$.
+All forty searches have empty output. Thus the larger charging
+argument of Section~\ref{fb:section} is avoidable for this
+particular ten-column estimate.
+
+\begin{table}[tbp]
+\centering\tablefont
+\caption{Complete signed-record search at $m=15,D=12$.
+An entry gives the number of output records before isomorphism
+checks. Dashes denote parameters with $p>u$.}\label{tab:ten}
+\begin{tabular}{@{}rr|rrrrrrr|r@{}}
+\toprule
+$q$&$u$&$p=0$&2&4&6&8&10&12&Total\\
+\midrule
+0&12&967&66&0&48&0&0&0&1\,081\\
+1&10&0&13&0&0&0&0&---&13\\
+2&8&332&0&14&0&0&---&---&346\\
+3&6&13&0&0&0&---&---&---&13\\
+4&4&0&1&0&---&---&---&---&1\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The remaining geometric cases}
+
+Table~\ref{tab:ten} gives all $1\,454$ output records under these
+rules. For $q=0$ the records reduce to 53 representatives. For
+each input the certificate gives the representative, a label
+permutation, a row permutation and a common sign multiplier $\pm1$.
+The verifier compares every entry and the type and sign of every
+row. It also checks the following partition into obstruction
+hypotheses. The counts refer to an assignment to one test per
+record. The tests themselves may overlap.
+\[
+\begin{array}{l|r|r}
+  \text{Obstruction at }q=0&\text{Representatives}&\text{Inputs}\\ \hline
+  \text{A vertex in no odd triangle}&1&6\\
+  \text{Included support and equal parities}&14&111\\
+  \text{Two universal edges and an even link}&12&626\\
+  \text{The seven-label obstruction}&12&153\\
+  \text{Two suspensions}&14&185\\ \hline
+  \text{Total}&53&1\,081
+\end{array}
+\]
+The first case contradicts Lemma~\ref{ten:rules}. The second has
+two comparable, nonempty effective supports and equal triple
+parities in Lemma~\ref{ten:chain}. There is no missing edge to
+restore. In the third the two incident edges have comparable
+supports at each edge and satisfy the conditions immediately
+after that lemma. The other two cases require additional link
+and color information.
+
+\begin{proof}[Proof of Theorem~\ref{thm:ten}]
+For $q=0$ the last two lines of the case analysis are excluded by
+Propositions~\ref{ten:twistprop} and~\ref{ten:twosusp}. For $q=1$,
+all thirteen inputs have the six-label configuration in
+Proposition~\ref{ten:onehole}. For $q=2$, the 346 records are
+treated in Proposition~\ref{ten:q2}. For $q=3$ ten records have
+seven columns of weight zero and at least two repetitions of
+nonzero columns, violating $2|Z_0|+r\le15$ in
+Lemma~\ref{ten:budget}. The remaining three have the single
+suspension in Proposition~\ref{ten:threeholes}. The sole $q=4$
+record satisfies the hypotheses of Proposition~\ref{ten:fourholes},
+which includes all possibilities for the two unspecified minority
+positions. Each test is invariant under the allowed relabeling.
+This accounts for every record in Table~\ref{tab:ten}.
+Thus $D\ne12$, and evenness gives $D\ge14$, $N\le118$ and
+$M(5,10)\le117$. The lower bound is Theorem~\ref{thm:seven}.
+\end{proof}

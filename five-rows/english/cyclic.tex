@@ -1,0 +1,170 @@
+\section{What a cyclic five-dimensional polar permits}\label{sec:cyclic}
+
+The values $37,65,101,145$ arise naturally when one polar is cyclic.
+We first establish the sharp upper bound in this class. We then
+realize equality by payoffs. This also explains the original link
+with the known six-row construction.
+
+\begin{theorem}\label{thm:cyclic5}
+Let $n\ge6$ be even. For a nondegenerate $5\times n$ game with
+$K$ combinatorially equivalent to $C_5(n+5)$ one has $N\le n^2+2$.
+The bound is attained with rational payoffs. The restriction on $K$
+alone suffices for the upper bound.
+\end{theorem}
+
+\subsection{Two disjoint collections of groups}
+
+\begin{proof}[Proof of the upper bound]
+Number the vertices in moment-curve order $0,\ldots,n+4$.
+Write $l=0$, $r=n+4$ and $p_i=\{i,i+1\}$. In dimension five
+the internal runs of a facet have even length, and exactly one
+of the two end runs has odd length. Remove the endpoint of the
+odd run and pair the remaining four vertices consecutively within
+their runs. This gives the disjoint list
+\begin{align*}
+ D_z(i,j)&=\{z\}\cup p_i\cup p_j,
+   &&z\in\{l,r\},\quad 1\le i,\quad i+2\le j\le n+2,\\
+ T_i&=\{l,r,n+3\}\cup p_i, &&1\le i\le n+1,\\
+ U_j&=\{l,r,1\}\cup p_j, &&2\le j\le n+2 .
+\end{align*}
+The $D$ families use just one endpoint, the other two use both.
+There are $2\binom{n+1}{2}+2(n+1)=(n+1)(n+2)$ facets.
+
+For every admissible pair with $i=1$ or $j=n+2$ start a group with
+$D_l(i,j),D_r(i,j)$. The corner pair $(1,n+2)$ starts one group.
+Assign the other facets by
+\[
+           T_i\longmapsto(\min(i,n),n+2),\qquad
+           U_j\longmapsto(1,\max(j,3)).
+\]
+All facets of a group lie in $\{l,r\}\cup p_i\cup p_j$ for its
+index pair $(i,j)$. In particular the exceptional $T_{n+1}$ uses
+the last three interior labels, and $U_2$ uses the first three.
+Each group started with two facets, so Lemma~\ref{lem:capacity}
+forces at least as many omissions as additions, a total of $2n+2$.
+
+For each $z=l,r$ and $i=2,4,\ldots,n-2$ form a second kind of group
+\[
+               D_z(i,i+2),\quad D_z(i,i+3),\quad D_z(i+1,i+3).
+\]
+These use only $z,i,i+1,i+2,i+3,i+4$. The first index is at least
+two and the last at most $n+1$. None was used in the first collection.
+The possible first indices for different even starts are disjoint.
+Each of the $n-2$ groups costs one omission. Thus
+\[
+                 N\le(n+1)(n+2)-(2n+2)-(n-2)=n^2+2 .
+                 \qedhere
+\]
+\end{proof}
+
+\subsection{Rational matrices by interpolation}\label{sec:interpolate}
+
+Take a set $D$ of $a$ distinct integer nodes and other integer nodes
+$b$ at which $h(t)=\prod_{c\in D}(t-c)$ satisfies $h(b)>0$.
+Each polynomial of degree at most $a$ has a unique expression
+\[
+ q(t)=\lambda h(t)+\sum_{c\in D}x_c\,\sgn(h'(c))\frac{h(t)}{t-c}.
+\]
+Indeed $q(c)=|h'(c)|x_c$, and $\lambda$ is the coefficient of $t^a$.
+Consider the cone of polynomials nonnegative at all the nodes. On
+it $x_c\ge0$, and one other node suffices to give
+$\lambda\ge-\sum_c x_c$ because $|b-c|\ge1$. If $x=0$, a nonzero
+feasible polynomial has $\lambda>0$. Consequently the section
+$\lambda+2\sum_c x_c=1$ meets each nonzero ray exactly once.
+It is bounded by compactness on the unit sphere. A normalized
+positive constant polynomial is strictly feasible. In the coordinates
+$x_c$ the inequalities from the other nodes are
+\begin{equation}\label{eq:polysection}
+                \sum_{c\in D}\left(2-\frac{\sgn(h'(c))}{b-c}\right)
+                               x_c\le1 .
+\end{equation}
+There are at most $a$ tight inequalities at any point, by the degree
+bound. Exactly $a$ distinct roots specify a ray and a vertex when
+the sign on the remaining nodes is constant. Conversely every vertex
+has $a$ roots. These are the cyclic facet sets. The count of tight
+inequalities proves nondegeneracy as in Lemma~\ref{lem:polar}.
+
+\begin{proof}[Attainment in Theorem~\ref{thm:cyclic5}]
+Use row labels $I=\{0,\ldots,4\}$ and column labels
+$J=\{5,\ldots,n+4\}$. Let $\pi$ fix 0 and swap $1,2$ then $3,4$
+and so on through $n+3,n+4$. Put $z_i=\pi(i)$. The matrices are
+\begin{equation}\label{eq:swap5}
+        A_{ij}=2+\frac{(-1)^{z_j}}{z_j-z_i},\qquad
+        B_{ij}=2+\frac{(-1)^{i+1}}{j-i}
+                   \qquad(i\in I,\ j\in J).
+\end{equation}
+For $B^\top x$ use $D=I$ in \eqref{eq:polysection}, with the
+other nodes in $J$. For $Ay$ take $D=\pi(J)=J$ with coordinates
+indexed by $z_j$ and the other nodes indexed by $z_i$. Since $n$
+is even, $h$ is positive to the left of $J$. The derivative signs
+are $(-1)^{4-i}$ and $(-1)^{n+4-z_j}$, giving \eqref{eq:swap5}.
+
+The complementary test on a first facet $F$ requires consecutive
+entries of sorted $\pi(F)$ to differ by odd numbers. The sorted
+image of $p_i$ is $(i,i+1)$ for odd $i$ and $(i-1,i+2)$ for even
+$i$. Each starts odd and ends even. For disjoint $p_i,p_j$ with
+$i+2\le j$, the images interlace exactly for even $i$ and $j=i+2$.
+Write $\mathcal I$ for this condition. We obtain the following list
+of failures.
+\[
+\begin{array}{c|l|r}
+\text{Family} &\text{Condition for failure}&\text{Number}\\ \hline
+D_l(i,j)&\mathcal I&n/2\\
+D_r(i,j)&\mathcal I\text{ or } j=n+2&3n/2-1\\
+T_i&\text{none}&0\\
+U_j&\text{all}&n+1
+\end{array}
+\]
+Indeed, $z_r=n+3$ comes last for $j\le n+1$ in $D_r$. When
+$j=n+2$, the consecutive odd entries are $n+1,n+3$ if $i<n$
+and $n-1,n+1$ if $i=n$. The intersection of the two failure
+conditions is counted once. For $T_i$ the order is 0, one
+odd-even pair, then $n+3,n+4$. For $U_j$ the order starts with
+$0,2$ for $j>2$, while $U_2$ has consecutive entries $2,4$.
+There are exactly $3n$ omissions. The artificial pair is $I$,
+so the number of equilibria is $n^2+1$.
+\end{proof}
+
+This lower bound also follows by specialization of the construction
+in \cite[Theorem~7]{ITvS26}. The grouping argument makes explicit
+which condition on just the first side suffices for optimality.
+
+\subsection{Six rows and the equality of all cyclic projections}
+
+For comparison, the even-even swap construction of~\cite{vS,ITvS26}
+has $m=n+6$ labels. Use $I=\{0,\ldots,5\}$ and $J=I^c$ on
+$\{0,\ldots,m-1\}$. Let $z_i=i+1$ for even $i$ and $z_i=i-1$
+for odd $i$. The same polynomial section gives
+\begin{equation}\label{eq:swap6}
+         A_{ij}=2+\frac{(-1)^{z_j+1}}{z_j-z_i},\qquad
+         B_{ij}=2+\frac{(-1)^i}{j-i}.
+\end{equation}
+For clarity, write $m=2r$ and use the $E_i,D_i$ of the proof of
+Proposition~\ref{prop:four}. A first facet is a matching of three
+cycle edges. Starting with a distinguished chosen edge and counting
+the three nonempty gaps of unchosen edges gives
+$m\binom{m-4}{2}/3$ such matchings. The omissions on the opposite
+side must alternate in type. A complete block $E_i$ supplies
+$b_i,a_i$ in order. An isolated $D_i$ supplies $b_i,a_{i+1}$.
+A run of two or more consecutive $D$ edges begins with two $b$'s
+in the swapped order. These are all the failures.
+For each of the $r$ consecutive pairs $D_i,D_{i+1}$, there are
+$m-5$ choices of a third disjoint edge. Each of the $r$ triples of
+consecutive $D$ edges was counted twice. Hence
+\begin{equation}\label{eq:sixswap}
+ N_\star(6,n)=\frac{m}{3}\binom{m-4}{2}-r(m-6)
+             =\frac{(n+6)(n^2+2)}6 .
+\end{equation}
+Here $n\ge6$ is even. In particular $N_\star(6,6)=76$.
+
+Every vertex figure of $C_6(n+6)$ is combinatorially $C_5(n+5)$.
+Even-dimensional evenness permits a cyclic rotation putting the
+chosen vertex first. Removing that endpoint from every facet
+containing it gives precisely the five-dimensional evenness test.
+The average number of selected facets through a label in
+\eqref{eq:sixswap} is $n^2+2$. By projection and
+Theorem~\ref{thm:cyclic5}, no individual contribution can exceed
+this value. Thus each contribution attains it, and no projection
+gains a pair. In fact the argument gives the same upper bound
+\eqref{eq:sixswap} for any six-row game in which all first-side
+vertex figures have the indicated cyclic type.

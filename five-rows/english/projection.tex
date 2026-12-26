@@ -1,0 +1,1462 @@
+\section{Deleting and contracting labels}\label{pr:operations}
+
+A projection preserves the selected facets with the prescribed incidences.
+It can also bring in new facets.  We first record exactly where these
+additional terms enter the count.  We then describe a local condition under
+which four labels give a recurrence.  The last sections study how much of
+this information survives a change of realization.
+
+Write $m=d+n$ and let $\Omega$ be the set of labels.  We use the row tables
+$K,G$ of Proposition~\ref{prop:gale}, of ranks $d+1,d-1$ respectively.
+Write $\chi_K$ and $\chi_G$ for the \emph{signs} of the ordered full-size
+minors.  In the notation of this appendix,
+\[
+ \begin{aligned}
+ \Fac&=\{F\in\tbinom{\Omega}{d}:\chi_K(F,j)
+                    \text{ is constant for }j\notin F\},\\
+ \Pos&=\{F\in\tbinom{\Omega}{d}:(-1)^u\chi_G(F\setm i_u)
+                    \text{ is constant for }0\le u<d\},\\
+ \Sel&=\Fac\cap\Pos,\qquad N=|\Sel|.
+ \end{aligned}
+\]
+Here $F$ is ordered as $(i_0,\ldots,i_{d-1})$.  We abbreviate
+deletion of a single entry by $F\setm i_u$, preserving the order
+of the others.  The two tests are separately invariant
+under reordering $F$.  We assume general position in each table.  A game
+admits such tables after the perturbation in Lemma~\ref{lem:polar}.  The
+extra sign hypotheses below apply to the particular tables under
+consideration.
+
+For $D\subset\Omega$, deletion means removing the rows in $D$ from both
+tables.  For $C\subset\Omega$, contraction means taking the quotient
+in each table by the span of its rows in $C$ and then removing those rows.
+Denote the resulting counts by $N_D(D)$ and $N_C(C)$, or just $N_D$ and
+$N_C$ when the arguments are clear.  On disjoint label sets the two
+operations commute, with joint count $N_{DC}$.  The first operation
+decreases $n$ by $|D|$, the second decreases $d$ by $|C|$.
+We use them only when the resulting dimensions are positive.
+For quotient minors one may append the contracted rows in a fixed order
+to each minor.  The change of orientation of a quotient basis contributes
+only a common sign.
+
+If a resulting count is positive, any one of its selected sets supplies
+an artificial pair.  In particular the first table has a common positive
+affine chart.  A supporting functional vanishing on a selected set and positive
+elsewhere can be perturbed to be positive on all rows, since the
+selected rows are independent.
+Proposition~\ref{prop:gale} therefore bounds the count by $E$ in the
+indicated dimensions.  This bound also holds when the count is zero.
+
+\subsection{Pairs and the terms gained by projection}
+
+For a label $i$ let $\nu_i$ count the members of $\Sel$ containing $i$,
+and use $\nu_{ij}$ for the analogous joint count.
+For a pair $P=\{i,j\}$ define
+\[
+ X(P)=\nu_i+\nu_j-2\nu_{ij}.
+\]
+This counts the selected sets containing exactly one label of $P$.
+Let $r_K(P)$ count the members $F$ of $\Pos\setm\Fac$ disjoint from $P$
+whose signs $\chi_K(F,x)$ are constant for $x\notin F\cup P$.
+Let $r_G(P)$ count the members $F$ of $\Fac\setm\Pos$ containing $P$
+whose alternating $G$-cofactors have a common sign at the positions in
+$F\setm P$.
+
+\begin{lemma}\label{pr:drop}
+For $d,n\ge4$ and any pair $P$,
+\begin{equation}\label{pr:eqdrop}
+ N=N_D(P)+N_C(P)+X(P)-r_K(P)-r_G(P).
+\end{equation}
+More generally, for two pairs $D=\{c,s\}$ and $C=\{a,r\}$, with overlap
+allowed,
+\begin{equation}\label{pr:eqtwo}
+ N=N_D(D)+N_C(C)+\nu_c+\nu_s-\nu_{cs}-\nu_{ar}-r_K(D)-r_G(C).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The selected sets avoiding $D$ survive deletion.  The new ones are exactly
+the $r_K(D)$ sets, since the $G$ test is unchanged.
+In a set containing $C$, put the two contracted rows last.
+The support test in the quotient is the original support test up to
+a common sign.  The positive-dependence test retains precisely the
+cofactors outside $C$.  Thus the selected sets containing $C$ survive
+and $r_G(C)$ further sets pass.  Substituting
+$N_D(D)-r_K(D)=N-\nu_c-\nu_s+\nu_{cs}$ and
+$N_C(C)-r_G(C)=\nu_{ar}$ gives both identities.
+\end{proof}
+
+\subsection{Grouping by the first label met}
+
+A missing face on the second side restricts all the selected sets at
+once.  Its labels can be used successively, with the earlier ones removed
+before the next projection.
+
+\begin{proposition}\label{pr:missing}
+Let $d\ge3$, and let a set of $k$ labels, $1\le k\le n$, meet every
+member of $\Sel$.  Then
+\begin{equation}\label{pr:eqmissing}
+ N\le\sum_{j=0}^{k-1} E(d-1,n-j).
+\end{equation}
+In particular this holds if the $k$ labels do not form a face of the
+second simplicial polar.  A label absent on that side counts as a missing
+singleton.
+\end{proposition}
+
+\begin{proof}
+Order the labels as $h_1,\ldots,h_k$.  Group the selected sets by the
+first $h_{j+1}$ they contain.  Delete $h_1,\ldots,h_j$ and contract
+$h_{j+1}$.  Every set in the group passes both tests and distinct sets
+remain distinct.  The resulting dimensions are $d-1,n-j$, giving the
+stated sum.  If the labels do not form a face, no complementary facet
+can contain all of them.
+\end{proof}
+
+\begin{corollary}\label{pr:neighbor}
+Put $T_6(n)=(n+6)(n^2+2)/6$.  If a six-row game with even $n\ge6$
+has $N>T_6(n)$, its second simplicial polar has all $n+6$ labels and
+is $\lfloor(n+3)/5\rfloor$-neighborly.  In particular a missing triangle
+at $n=12$ implies $N\le432$.
+\end{corollary}
+
+\begin{proof}
+For $q\ge8$, we use the weaker general bound in
+Theorem~\ref{thm:fiveupper}, valid also for odd $q$,
+\[
+ E(5,q)\le(q+1)(q+2)-2\left\lceil\frac{q+6}{3}\right\rceil
+ \le U(q),\qquad U(q)=q^2+\tfrac73q-\tfrac43 .
+\]
+The polynomial on the right leaves a little slack for convenience.
+For $k=\lfloor(n+3)/5\rfloor\ge3$, the smallest column count used
+in \eqref{pr:eqmissing} is at least $4k-2\ge10$.  With $k$ held fixed
+write
+\[
+ F_k(x)=\frac{(x+6)(x^2+2)}6-\sum_{j=0}^{k-1}U(x-j).
+\]
+Direct expansion gives
+\[
+ F_k(5k-3)=\frac{(k-3)(3k^2+6k-11)}6,\qquad
+ F'_k(5k-3)=\frac{7(3k^2-2k-1)}6 .
+\]
+The first value is nonnegative and the second is positive.
+Since $F''_k(x)=x+2-2k>0$ for $x\ge5k-3$, the sum for $k$
+labels is at most $T_6(n)$.  A smaller hitting set can be enlarged to
+$k$ labels.  At $n=12$ the individual bounds give $168+144+120=432$,
+where the middle term uses the odd case $q=11$ of the same general
+bound and the other two use the sharper even bounds.
+
+At $n=6$ the face bound gives $56<76$ for a missing singleton.
+At $n=8$ a missing pair gives at most $80+72=152<154$ using the
+five-row bound for eight columns and the face bound for seven.
+At $n=10$ the two face bounds already give $132+110=242<272$.
+\end{proof}
+
+There is also an asymptotic version using just Lemma~\ref{lem:volume}.
+For $k\le n$, the right side of \eqref{pr:eqmissing} in six rows is at
+most
+\[
+ \frac{(n+1)(n+2)(n+3)-(n-k+1)(n-k+2)(n-k+3)}3 .
+\]
+The largest $k$ for which this expression is at most $T_6(n)$ has
+$k/n\longrightarrow 1-2^{-1/3}$.  Indeed, when $k/n\to\alpha$
+the leading coefficient after division by $n^3$ is
+$[1-(1-\alpha)^3]/3$, strictly increasing up to $\alpha=1$.
+It equals $1/6$ at the asserted limit.
+
+\section{An exact identity on four labels}\label{pr:block}
+
+The subtraction terms in \eqref{pr:eqdrop} can be hard to control.
+For a particular arrangement of four rows, the contributions can
+instead be compared one old label set at a time.  This gives an exact
+identity involving three smaller configurations.
+
+Fix four distinct labels $p_0,p_1,p_2,p_3$.  Call all remaining labels
+old.  For $J\subseteq\{0,1,2,3\}$ list $p_J$ in order of increasing
+subscript and put
+\[
+ \omega(J)=(-1)^{\sum_{j\in J}j+
+       [\{0,1\}\subseteq J]+[\{2,3\}\subseteq J]} .
+\]
+Here a bracket around a proposition has value zero or one.
+We say the quartet is \emph{aligned} if, for each fixed ordered
+list $H$ of old labels, the signs
+\begin{equation}\label{pr:align}
+ \chi_K(H,p_J),\qquad \omega(J)\chi_G(H,p_J)
+\end{equation}
+are each independent of the choice of $J$ of the required size.
+Each expression is tested only when it is a full-size minor of its
+own table.  It suffices to compare subsets of sizes one, two and three.
+
+\begin{theorem}\label{pr:quartet}
+Suppose $d,n\ge4$ and the quartet is aligned.  Contract
+$C=\{p_0,p_1\}$ and delete $D=\{p_2,p_3\}$, separately and jointly.
+For a nonnegative integer $Z$ specified in the proof,
+\begin{equation}\label{pr:eqquartet}
+ N=N_D+N_C+N_{DC}-2Z .
+\end{equation}
+In particular $N\le E(d,n-2)+E(d-2,n)+E(d-2,n-2)$.
+\end{theorem}
+
+\begin{proof}
+Denote the two signs in \eqref{pr:align}, completed to the required
+order from $H$, by $\kappa(H)$ and $\gamma(H)$.
+The list $H$ may be in any specified order.  We use only expressions
+requiring between zero and four additional rows.
+
+Fix the old part $X=(x_0,\ldots,x_{a-1})$ of a possible selected set,
+and let $k=d-a$ be the number of special labels to be taken.
+The old tests require a common sign $\sigma$ for $\kappa(X,i)$ over
+all old $i$ outside $X$, and a common sign $\tau$ for
+$(-1)^j\gamma(X\setm x_j)$ over the old positions $j$ in $X$.
+An empty test is vacuous.  If a required common sign fails, all applicable
+counts for this $X$ vanish.  The old tests agree across the four
+configurations.  In a quotient one appends the first pair, moving two
+rows past the other special rows, and $\omega(\{0,1\})=1$.
+The two remaining subscripts can be reduced by two without changing
+their parities or their internal swap.
+
+For $1\le k\le3$ put
+\[
+ e=\sigma\kappa(X),\qquad g=(-1)^a\tau\gamma(X).
+\]
+The latter sign is used also for $k=4$ if $a>0$.  For a choice $J$
+of $k$ special labels, the remaining two tests are as follows.
+\begin{enumerate}
+\item For every omitted special subscript $i$ one needs
+$(-1)^{|\{j\in J:j<i\}|}=e$.
+\item Order the chosen subscripts as $j_0,\ldots,j_{k-1}$ according
+to the list $1,0,3,2$.  One needs $(-1)^{s+j_s}=g$ at every position
+$s$.  If there are no old selected labels, it suffices that these
+values are constant.
+\end{enumerate}
+For the first test the external old row has been moved past $k$
+rows.  An external special row moves past those with larger subscript.
+For the second test, first order the special rows according to the
+swapped list.  The permutation factor in $\omega$ disappears.
+Removing the common factor $(-1)^{\sum_{j\in J}j}$ from the cofactor
+signs leaves $(-1)^{a+s+j_s}\gamma(X)$ on deleting a special row.
+This proves the tests.  They apply to a single remaining pair in the
+same way.  After contraction the number of special rows to be chosen
+is $k-2$.
+
+For $k=0$ the contributions to $N$ and $N_D$ agree, including the case
+where every old label is taken.  For $k=1$ both counts are one when
+$e\ne g$ and zero otherwise.  For $k=2$ the whole comparison is
+\[
+ \begin{array}{ccrrrrr}
+ e&g& N&N_D&N_C&N_{DC}&N_D+N_C+N_{DC}-N\\ \hline
+ +&+&0&0&1&1&2\\
+ +&-&3&1&1&1&0\\
+ -&+&1&0&0&1&0\\
+ -&-&0&1&0&1&2
+ \end{array}
+\]
+For $k=3$, $N$ and $N_C$ receive one each exactly when $e\ne g$.
+For $k=4$ all available special labels must be chosen.  If $a>0$,
+$N$ and $N_C$ require $g=-1$, and if $a=0$ both pass the common-sign
+test.  The other counts for $k=3,4$ vanish.  Thus $Z$ counts the old
+$(d-2)$-sets passing the old tests and satisfying $e=g$.
+\end{proof}
+
+\subsection{The increments in five and six rows}
+
+For even column counts put
+\[
+ \begin{gathered}
+ T_5(4)=18,\qquad T_5(n)=n^2+2n-8\quad(n\ge6),\\
+ T_6(n)=(n+6)(n^2+2)/6\quad(n\ge4).
+ \end{gathered}
+\]
+For $j\ge4$ even, use the following bounds $b_d(j)$ for $E(d-2,j)$,
+\[
+ b_5(4)=8,\qquad b_5(j)=2j+2\quad(j\ge6),\qquad
+ b_6(j)=j(j+4)/2 .
+\]
+These follow from the three-dimensional face count,
+the $3\times4$ bound in \cite[Proposition~3]{ITvS26} and
+Proposition~\ref{prop:four}.  The initial upper bounds
+$E(5,4)\le18$ and $E(6,4)\le30$ follow by transposition from
+\cite[Theorem~4]{ITvS26} and Proposition~\ref{prop:four}.
+For $d=5,6$ and $n\ge6$ even,
+\begin{equation}\label{pr:increments}
+ T_d(n)-T_d(n-2)=b_d(n)+b_d(n-2).
+\end{equation}
+At $d=5,n=6$ the right side is $14+8$.
+It follows from Theorem~\ref{pr:quartet} that
+\[
+ N-T_d(n)\le N_D-T_d(n-2)-2Z.
+\]
+For either row count, a configuration violating the proposed bound
+at the smallest even column count where it fails cannot contain
+an aligned quartet.
+
+\section{A recurrence for paired polynomial rows}\label{pr:flags}
+
+The paired construction of Theorem~\ref{thm:seven} admits a
+dimension recurrence with explicit correction terms.  The recurrence
+also explains why an improvement for five rows in that construction
+does not propagate directly to six rows.
+
+Fix $c\ge d$ old labels and two tables of old rows of lengths $d+1$
+and $d-1$, with $d\ge4$.  Choose bases $U_0,\ldots,U_d$ and
+$V_0,\ldots,V_{d-2}$ in the two row spaces.  In each table, assume
+that every set of old rows completed to a square matrix by an initial
+segment of the corresponding basis is nonsingular.  Require a linear
+functional positive on all old $K$ rows and on $U_0$.
+Choose increasing nonnegative numbers $s_0,\ldots,s_{2t-1}$, with
+strict inequalities, and let $\pi$ exchange $2i$ and $2i+1$.
+Append $t$ pairs of rows
+\[
+ k'_j=\sum_{h=0}^d(\eps s_j)^hU_h,\qquad
+ g'_j=(-1)^j\sum_{h=0}^{d-2}(\eps s_{\pi(j)})^hV_h
+ \qquad (0\le j<2t).
+\]
+For each fixed $t$ take $\eps>0$ sufficiently small.
+With $q$ new rows, the lowest power in a mixed determinant uses the
+first $q$ distinct powers.  The coefficient contains their Vandermonde
+determinant and a nonzero completed minor.  Thus all signs stabilize.
+
+Choose coordinates sending the basis rows to
+$U_h=(-1)^h e_{d+1-h}$ and $V_h=(-1)^h e_{d-1-h}$, with coordinate
+indices starting at one.  In these coordinates the sign from reversing
+the last $q$ columns cancels the product of the basis signs.
+Consequently $\kappa(X)$ and $\gamma(X)$ in the old tests of
+Theorem~\ref{pr:quartet} are simply the signs of the determinants
+of the old rows in $X$ restricted to the first $|X|$ columns of
+the respective tables.  The empty determinant is one.
+
+Let $N_d(t)$ denote the count, and $N_{d-2}(s)$ the analogous count
+using the first $d-1$ columns of the normalized old $K$ table and the
+first $d-3$ of the old $G$ table, with $s$ new pairs and the corresponding
+normalized bases in the smaller spaces.  For $s=0$ only the old rows
+are used.  If $c=d$, we use only $t\ge1$ in the higher dimension.
+The argument also applies directly to tables with the same mixed-minor
+sign rule, such as those of Lemma~\ref{lem:flag}.
+
+For each old $a$-set passing the two old tests of
+Theorem~\ref{pr:quartet}, use $e=\sigma\kappa(X)$ and
+$g=(-1)^a\tau\gamma(X)$ as there.  Denote the counts by $w_a^{eg}$
+for $1\le a\le d-1$.  When $a=0$ the old support test still applies.
+If it passes, count both choices of $g$ with the prescribed $e$.
+Put $w_a^{eg}=0$ for $a<0$.
+
+\begin{theorem}\label{pr:recurrence}
+For $t\ge2$,
+\begin{equation}\label{pr:eqrec}
+ \begin{aligned}
+ N_d(t)-N_d(t-1)
+   &=N_{d-2}(t-1)+N_{d-2}(t-2)\\
+   &\quad-2w_{d-2}^{++}-2w_{d-2t+2}^{--}.
+ \end{aligned}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Two consecutive complete pairs satisfy \eqref{pr:align}.
+Deleting the last pair gives $N_d(t-1)$.  Contracting the penultimate
+one gives $N_{d-2}(t-1)$.  In the quotient-minor test the appended
+pair crosses each other row twice, and its internal transposition
+cancels the product of its two external signs.  The old prefix minors
+are unchanged.  The joint operation gives $N_{d-2}(t-2)$.
+We compute the correction in terms of the initial old rows.
+
+For a fixed old part let $C_k^{eg}(t)$ be the number of choices of
+$k$ new rows satisfying the two remaining sign tests.  Before a pair
+is read, write $u=(-1)^{\text{number of new rows already chosen}}$.
+The initial value is $+1$.  By the two tests in the proof of
+Theorem~\ref{pr:quartet} we obtain
+\[
+ \begin{array}{lcc}
+ \text{choice in the pair}&\text{condition}&\text{next state}\\ \hline
+ \text{neither}&u=e&u\\
+ \text{left only}&u=-e=g&-u\\
+ \text{right only}&u=e=-g&-u\\
+ \text{both}&u=-g&u
+ \end{array}
+\]
+For $e=g=+1$ all pairs must be empty.  For $e=g=-1$ all must
+be full.  If $e=-g$ and $u=e$, the possibilities are an empty pair,
+a full pair, or a right choice followed in the next pair by a left
+choice.  A final right choice may stand alone.  When $e=-1,g=+1$,
+the first position must be a left choice if there is a pair to read.
+
+Let $A_r(t)$ count sequences of empty pairs, full pairs and successive
+right--left choices with exactly $r$ occurrences of the last two types
+combined.  They occupy $t$ pairs in total.  Choose $j$ occurrences
+of the two-pair type, and distribute the empty pairs in the $r+1$
+gaps.  This gives
+\[
+ A_r(t)=\sum_{j=0}^{\min(r,t-r)}
+              \binom rj\binom{t-j}r .
+\]
+Negative arguments give zero and $A_0(0)=1$.
+By the first choice, for $r,t\ge1$,
+\[
+ A_r(t)-A_r(t-1)=A_{r-1}(t-1)+A_{r-1}(t-2).
+\]
+The counts are
+\[
+ \begin{array}{ll}
+ C_k^{++}(t)=[k=0],
+    &C_k^{--}(t)=[k=2t],\\
+ C_{2r}^{+-}(t)=A_r(t),
+    &C_{2r}^{-+}(t)=A_{r-1}(t-2)\quad(r\ge1),\\
+ C_{2r+1}^{+-}(t)=C_{2r+1}^{-+}(t)=A_r(t-1),
+    &C_0^{-+}(t)=[t=0].
+ \end{array}
+\]
+When $k=0$ the sign $g$ is immaterial, and at $t=0$ the same holds
+for $e$.  If every old label is taken and $a=d=c$, the special external
+support signs all agree and the contribution is constant for $t\ge1$.
+The terms $k=0,1$ give no increment for $t\ge2$.
+For $k\ge2$, direct substitution gives
+\[
+ \begin{aligned}
+ C_{k-2}^{eg}(t-1)+C_{k-2}^{eg}(t-2)
+     &-C_k^{eg}(t)+C_k^{eg}(t-1)\\
+ &=2[k=2,\ e=g=+1]\\
+ &\quad+2[k=2t-2,\ e=g=-1].
+ \end{aligned}
+\]
+The same prefix tests apply in both dimensions.  Taking $k=d-a$
+and summing over the old sets proves \eqref{pr:eqrec}.
+\end{proof}
+
+\begin{corollary}\label{pr:flaginc}
+In six rows with even $c\ge6$, put $n_t=c+2t-6$.
+Then $N_6(t)-T_6(n_t)$ is nonincreasing for $t\ge1$, with
+$T_6(2)=8$.  In particular, if the first pair gives no excess over
+the six-row target, adding further pairs of this form cannot create
+an excess.
+\end{corollary}
+
+\begin{proof}
+The two lower terms in \eqref{pr:eqrec} are in four rows with $n_t$
+and $n_t-2$ columns.  Their upper bounds sum to the required
+increment by \eqref{pr:increments}.  For $c=6,t=2$ the same calculation
+uses $E(4,2)\le6$ from the polygon bound and $T_6(4)-T_6(2)=22$.
+\end{proof}
+
+For the seven old labels of Theorem~\ref{thm:seven} the two corrections
+in five rows vanish.  The three-row projection uses a Gale table
+of rank two.  Its old
+three-sets contribute eight, the old two-sets contribute four for
+$s\ge1$, and the old singletons contribute $2(2s-1)$ for $s\ge1$.
+Thus
+\begin{equation}\label{pr:sevenlow}
+ N_3(0)=8,\qquad N_3(s)=4s+10\quad(s\ge1).
+\end{equation}
+Starting at $N_5(1)=18$, the first increment is $14+8=22$.
+For $t\ge3$ the increment is $8t+8=4n_t$ with $n_t=2+2t$.
+This recovers $N_5(t)=n_t^2+2n_t-8$ for $t\ge2$.
+
+\section{Exchanging two labels}\label{pr:weaker}
+
+The proof of Theorem~\ref{pr:quartet} uses more equalities of minors
+than are needed for an upper bound.  We now compare minors in which
+only one row is replaced.  We also keep track of how much of the
+comparison can be made using just the selected sets.
+
+Write $0,1,2,3$ for the four distinguished labels in their prescribed
+order.  This notation is local to the exchange argument.
+Write $U=\{0,1,2,3\}$, and, for $J\subseteq U$, put
+\[
+ \Sel_J=\{F\setm U:F\in\Sel,\ F\cap U=J\}.
+\]
+A string such as $023$ denotes the corresponding set of labels.
+We write $X+J$ for the union of an old set $X$ with $J$.
+
+\begin{theorem}\label{pr:exchange}
+Suppose $d,n\ge4$.  For every ordered list $B$ avoiding $1,3$
+of the appropriate size suppose
+\begin{equation}\label{pr:swap}
+ \chi_K(B,1)=(-1)^{[2\in B]}\chi_K(B,3),\qquad
+ \chi_G(B,1)=(-1)^{[0\in B]}\chi_G(B,3).
+\end{equation}
+Set
+\[
+ v=\nu_2-\nu_{02},\qquad
+ w=\nu_{01}+\nu_{23}-\nu_{03}-\nu_{12}.
+\]
+For one of $(r,s)=(1,3),(3,1)$, with $C=0r,D=2s$,
+\begin{equation}\label{pr:swapbound}
+ N\le N_D+N_C+v-|w|.
+\end{equation}
+If $|\Sel_{12}|\le\max(|\Sel_{01}|,|\Sel_{03}|)$, the same choice
+gives $N\le N_D+N_C+N_{DC}$.
+\end{theorem}
+
+The signs in \eqref{pr:swap} determine the other two labels once
+$1,3$ have been specified.  In the $K$ table, intersect the sets $B$
+on which a sign changes and remove the union of those on which it does
+not.  A surviving label can serve as 2.  There is at most one such
+label, since a list of the prescribed size can contain one of two
+different candidates and omit the other.  The same procedure in
+$G$ finds 0.  The labels found must be distinct.  The aligned
+quartet condition implies \eqref{pr:swap}.
+
+\begin{proof}
+When writing short lists of special subscripts in a minor we suppress
+a common initial list of old labels.  In both tables the signs satisfy
+$[1]=[3]$ and $[012]=[023]$.  In $K$ one has
+$[01]=[03]$ and $[12]=[23]$, and in $G$ one has
+$[01]=-[03]$ and $[12]=-[23]$.
+These are exactly the four cases of \eqref{pr:swap} according to
+the presence of 0 and 2.  In this proof the short brackets denote
+signs.
+
+First, $\Sel_2$ is empty by the opposite $K$ signs $[21]$ and
+$[23]$.  In $\Sel_{123}$ the $G$-cofactors for 1 and 3 would have
+opposite signs, so that family is empty too.  The $K$ signs $[021]$
+and $[023]$ exclude $\Sel_{02}$, while the equal $G$ signs $[1]$
+and $[3]$ exclude $\Sel_{13}$.
+
+Next, $\Sel_{12}=\Sel_{23}$.  On the $K$ side the old external tests
+are identical, and the special external signs $([012],[123])$ agree
+with $([023],[231])$.  On the $G$ side the cofactor signs on the
+old labels change by a common minus sign.  The two special cofactor
+signs, up to the same factor in both tests, are $([2],-[1])$ and
+$([3],-[2])$.  They also agree up to reversal and negation.
+
+The families $\Sel_{01},\Sel_{03}$ are disjoint.  Their signs
+at an external old label agree.  The tests against each other
+give the opposite signs $[013]$ and $[031]$.  Similarly $\Sel_1\cap\Sel_3$ is empty.
+Also $\Sel_{012}\cap\Sel_{023}$ is empty, since the $G$-cofactors
+on the old labels agree while the occurrences of $[02]$ have
+opposite alternating signs.  The hypotheses on $n,d$ ensure the
+existence of the old labels used in these comparisons.
+
+Take $D=23,C=01$.  On deleting $D$, each $X\in\Sel_3$ gives
+an additional selection $X+1$.  For the old exterior labels use
+$[1]=[3]$ in $K$, and for the remaining special label use $[10]=[30]$.
+The $G$ test is preserved by $[1]=[3]$.
+On contracting $C$, each $X\in\Sel_{023}$ gives an additional
+selection $X+2$.  Before contraction its first-side test is that
+for $X+012$.  The old tests use $[012]=[023]$ and the remaining
+special test uses $[0123]=[0231]$.  In the quotient $G$ test
+the cofactor for 2 uses $[01]=-[03]$, exactly the sign needed
+on deleting 2 from $X+023$.  The preceding disjointness statements
+ensure that these are new selections in the two projections.
+
+Write $a_1=|\Sel_{01}|$, $a_3=|\Sel_{03}|$ and
+$b=|\Sel_{12}|=|\Sel_{23}|$.  The empty types listed above give
+$v=2b$.  Evaluating $(x_0-x_2)(x_1-x_3)$ on the incidence vector
+of each selected set and summing gives $w=a_1-a_3$.
+The two projections just constructed account for the terms with
+zero, one, three and four special labels.  Of the terms with two
+special labels, $\Sel_{01}$ is counted twice, leaving
+$\Sel_{03},\Sel_{12},\Sel_{23}$ still to be counted.  Hence
+\[
+ N\le N_D(23)+N_C(01)+2b+a_3-a_1 .
+\]
+Exchange 1 and 3 and choose the direction with $a_r$ larger.
+Finally, both $\Sel_{01}$ and $\Sel_{03}$ survive in the joint
+projection on their old labels.  Only the old tests remain, which
+use $[01]=[03]$ in $K$ and $[01]=-[03]$ in $G$.
+Thus $N_{DC}\ge a_1+a_3$, and if $b\le\max(a_1,a_3)$ then
+$2b-|a_1-a_3|\le a_1+a_3$.
+\end{proof}
+
+For $d=5,6$ a counterexample at the smallest even $n\ge6$ must
+therefore satisfy $v-|w|\ge b_d(n-2)+2$ at every exchange pair,
+by \eqref{pr:increments} and the parity of $N$.
+Even the tests in \eqref{pr:swap} for $B$ containing 2 and omitting
+0 may be dropped if one retains the actual counts $a_1,a_3$.
+Indeed the two projections in the proof still gain the same specified
+sets, and $\Sel_{02}=\Sel_{13}=\varnothing$ still holds.
+Now $\Sel_2,\Sel_{123}$ may occur, and the two middle pair counts
+may differ.  Their four contributions together equal
+$\nu_2-\nu_{02}$.  Thus \eqref{pr:swapbound} holds with $|w|$
+replaced by $|a_1-a_3|$.
+
+\begin{example}\label{pr:swapexample}
+The sum of the three actual projections can be too small under
+\eqref{pr:swap} alone.  Use twelve labels starting at zero and rows
+\[
+ k_i=(1,u_i,\ldots,u_i^6),\qquad
+ g_i=(-1)^i(1,z_i,\ldots,z_i^4),
+\]
+where $z$ swaps consecutive pairs starting with $0,1$, and
+\[
+ (u_0,\ldots,u_{11})=(10,1,2,3,4,5,6,7,8,9,0,11).
+\]
+For the four labels $0,1,2,3$, the two directions give respectively
+$(N_D,N_C,N_{DC})=(24,20,12)$ and $(20,16,12)$, whereas $N=60$.
+The residual $v-|w|$ is 16.  The two determinant tests above,
+with the relevant rows appended for quotient minors, give all
+these counts.  The program \file{VerifyExchange.py} checks this
+example directly.
+\end{example}
+
+\section{Replacing a quotient count by a link bound}\label{pr:links}
+
+The signs of a projected Gale table are not determined by its original
+positive circuits.  Our next bound uses only the original positive
+circuits from the second side.  It counts sets in two links of the
+first polar without requiring them to have positive dependences
+in the actual quotient.  An example in Section~\ref{pr:heights} will
+need this distinction.
+
+Continue to use the special labels $0,1,2,3$, with $C=01$ and $D=23$.
+Let $\Fac_D$ be the first-side facet table after deleting $D$.
+Let $\Fac_C$ and $\Fac_{DC}$ be the facet tables of the links of
+$C$ before and after that deletion.  For instance $X\in\Fac_{DC}$
+exactly when $X+C\in\Fac_D$, where $X$ avoids $C\cup D$.
+A link of a missing edge has an empty table.  Form the following sets,
+using ordinary unions so that repeated items count only once,
+\[
+ \begin{aligned}
+ H_0&=\{F\in\Sel:F\cap D=\varnothing\},\qquad
+ A_0=\{F\setm C:F\in\Sel,\ C\subset F\},\\
+ H&=H_0\cup\{X+1:X\in\Sel_3,\ X+1\in\Fac_D\cap\Pos\},\\
+ A&=A_0\cup\{X+2:X\in\Sel_{023},\ X+012\in\Fac\},\\
+ B&=(\Sel_{01}\cup\Sel_{03})\cap\Fac_{DC}.
+ \end{aligned}
+\]
+The letters $A,B$ here denote local families of faces.
+All members of $H$ are selected after deletion.  The requirements
+on the two link families are $A\subseteq\Fac_C$ and $B\subseteq\Fac_{DC}$.
+
+\begin{proposition}\label{pr:transfer}
+For $d=5,6$ and even $n\ge6$, suppose
+\begin{equation}\label{pr:transfercondition}
+ \nu_2+\nu_3-\nu_{23}-\nu_{01}
+ -( |H|-|H_0| )-( |A|-|A_0| )\le |B|.
+\end{equation}
+In five rows there is no further condition for $n\ge8$.
+At $n=6$ suppose $|A|\le13$ or $|B|\le9$.
+In six rows require each five-set of labels to contain at most
+two members of $A$ and at most two of $B$.  Require also that
+at least one family has even size, or that at least one already
+satisfies its respective bound $b_6(n), b_6(n-2)$.
+Then
+\[
+ N\le N_D+b_d(n)+b_d(n-2).
+\]
+\end{proposition}
+
+\begin{proof}
+Since $|H_0|=N-\nu_2-\nu_3+\nu_{23}$ and $|A_0|=\nu_{01}$,
+condition \eqref{pr:transfercondition} gives
+\[
+ N\le |H|+|A|+|B|\le N_D+|A|+|B|.
+\]
+In five rows the two links are boundaries of simplicial
+three-polytopes, or empty.  They have at most $n+3$ and $n+1$
+vertices, respectively.  Hence $|A|\le2n+2$ and $|B|\le2n-2$.
+At $n=6$ the extra condition bounds the sum by 23, and the evenness
+of $N-N_D$ reduces the bound to 22.
+
+For six rows use the combinatorial part of the proof of
+Proposition~\ref{prop:four}.  In a simplicial four-polytope on
+at most $j+4$ vertices an even number of tetrahedral facets satisfying
+the five-label capacity is at most $j(j+4)/2$ for even $j\ge4$.
+The two links now have at most $n+4$ and $n+2$ vertices.
+If a family has odd size, discard one member before applying the
+bound.  Under the additional hypothesis we lose at most one unit
+in total.  Again $N-N_D$ is even.
+\end{proof}
+
+Here is a sufficient rule for \eqref{pr:transfercondition} that can
+be read from the labeled sets.
+\begin{enumerate}
+\item $\Sel_2,\Sel_{123},\Sel_{02},\Sel_{13}$ are empty.
+\item The three intersections $\Sel_1\cap\Sel_3$,
+$\Sel_{012}\cap\Sel_{023}$ and $\Sel_{01}\cap\Sel_{03}$ are empty.
+\item The following replacements are allowed,
+\[
+ \begin{aligned}
+ X\in\Sel_3&\ \Longrightarrow\ X+1\in\Fac_D\cap\Pos,\\
+ X\in\Sel_{023}&\ \Longrightarrow\ X+012\in\Fac,\\
+ X\in\Sel_{03}&\ \Longrightarrow\ X+01\in\Fac_D .
+ \end{aligned}
+\]
+\item $|\Sel_{12}|+|\Sel_{23}|\le2|\Sel_{01}|$.
+\end{enumerate}
+Indeed, sets with zero or one special label are accounted for in $H$.
+Those with three or four special labels are accounted for in $A$.
+For two special labels, $\Sel_{01}$ contributes once to $H$ and
+once to $A$.  Both $\Sel_{01}$ and $\Sel_{03}$ occur in $B$ on
+their old labels.  The last condition therefore covers all remaining
+items.  Disjointness in the second condition prevents duplicates in
+each family.
+
+If only the $K$ half of \eqref{pr:align} holds, this sufficient rule
+simplifies to
+\begin{equation}\label{pr:onesiderule}
+ \begin{gathered}
+ \Sel_{123}=\varnothing,\qquad \Sel_{012}\cap\Sel_{023}=\varnothing,\\
+ X\in\Sel_3\ \Longrightarrow\ X+1\in\Pos,\qquad
+ |\Sel_{12}|+|\Sel_{23}|\le2|\Sel_{01}|.
+ \end{gathered}
+\end{equation}
+To see this, apply just the exterior support test of
+Theorem~\ref{pr:quartet}.  A single chosen label must be 0 or 3.
+Two chosen labels are either one of $01,12,23$, or else $03$,
+with the alternatives separated by the sign $e$.
+With three labels it is the parity of the omitted position that
+determines support.  Thus $023$ and $012$ have identical support
+tests.  Deleting $23$ takes the right endpoint 3 to the right
+endpoint 1, and the old test for $03$ gives the old test for $01$.
+These observations give all the conditions omitted in
+\eqref{pr:onesiderule}.  The extra link conditions of
+Proposition~\ref{pr:transfer} still apply.
+
+\begin{corollary}\label{pr:linkclass}
+Consider the five-row configurations that can be reduced to four
+columns by successive pair deletions satisfying
+Proposition~\ref{pr:transfer} at every step.  In this class the
+maximum number of actual equilibria at even $n\ge6$ is
+$n^2+2n-9$.
+\end{corollary}
+
+\begin{proof}
+The upper bound follows by induction from \eqref{pr:increments}.
+For equality take the last two complete pairs at every step in
+Theorem~\ref{thm:seven}.  The new labels in this paragraph have
+been renamed locally as $0,1,2,3$.  Both halves of \eqref{pr:align}
+hold.  The four sufficient conditions follow from the quartet tests,
+in particular $\Sel_{12}=\Sel_{23}\subseteq\Sel_{01}$.
+Also $A$ and $B$ are contained in the actual selected tables
+after contraction and after the joint operation, respectively.
+At six columns \eqref{pr:sevenlow} gives $|B|\le8$.
+A complete pair can be removed while preserving the signs of the
+smaller construction by Lemma~\ref{lem:flag}.  This proves membership
+in the stated class.
+\end{proof}
+
+\section{Equal face tables with different contraction counts}\label{pr:heights}
+
+We give a family in which the first polar, the entire complementary
+facet table and all selected labels can be kept fixed as the behavior
+under contraction changes.  This will also exhibit a limitation of
+a proof by induction using actual projections.  For the rest of
+this section set $n=2+2t$ with $t\ge2$, and $r=2t$.
+We return to the original labels $0,\ldots,6$ of
+Theorem~\ref{thm:seven}.  Write $p_s=7+s$ for $0\le s<r$ and
+$Q_j=\{p_{2j},p_{2j+1}\}$ for $0\le j<t$.
+
+\begin{theorem}\label{pr:spectrum}
+There is a fixed pair of labeled facet tables with $T_5(n)$ selected
+sets such that, for every nonempty $J\subseteq\{0,\ldots,t-1\}$,
+some rational realization has
+\begin{equation}\label{pr:profile}
+ N_C(Q_j)=
+ \begin{cases}
+  2n,& j\in J,\\
+  2n+2,&j\notin J .
+ \end{cases}
+\end{equation}
+Every other pair has contraction count at most $2n$.
+These $2^t-1$ records of which pairs attain $2n+2$ are distinct
+even under simultaneous relabeling of the two facet tables.
+\end{theorem}
+
+\begin{theorem}\label{pr:obstruction}
+For the same two labeled facet tables there is a rational
+realization with
+\[
+ \max_{|D|=2}N_D=T_5(n-2),\qquad
+ \max_{|C|=2}N_C=2n
+\]
+and
+\begin{equation}\label{pr:bestjoint}
+ \max_{\substack{|D|=|C|=2\\D\cap C=\varnothing}}
+       (N_D+N_C+N_{DC})
+  =
+ \begin{cases}
+ 38,&n=6,\\
+ T_5(n)-4,&n\ge8.
+ \end{cases}
+\end{equation}
+Another realization of these tables has a chain of deletions down
+to four columns at each step of which $N=N_D+N_C+N_{DC}$ for
+a suitable disjoint pair $C$.  Both realizations belong to the
+class of Corollary~\ref{pr:linkclass}.
+\end{theorem}
+
+In the first realization of Theorem~\ref{pr:obstruction}, even
+maximizing the first two counts separately and replacing the third
+by $b_5(n-2)$ gives only $T_5(n)-2$.  The examples concern the
+choice of realization in a projection argument.  They also show
+why the sets counted in a link in Proposition~\ref{pr:transfer}
+need not be selected in the corresponding quotient.
+
+\subsection{Rows with alternating heights}
+
+Keep the entire $K$ table of Theorem~\ref{thm:seven}.  Start with
+its seven old Gale rows.  Choose arbitrary positive integers
+$a_0,\ldots,a_{t-1}$ and put
+\[
+ W=(r+1)^7,\qquad R=10^6 W(r+1)^8\max_j a_j,\qquad \eps=1/R .
+\]
+In each of the old rows 2 and 3 of $G$ replace only the first
+coordinate by $-\eps^4$.  For $0\le i<r$ set
+\[
+ \begin{aligned}
+ x_i&=i+1,\qquad b_i=(-1)^{i+1},\qquad
+ h_i=b_i a_{\lfloor i/2\rfloor}+x_i^3/W,\\
+ w_i&=(-\eps^3 h_i,\eps^2 x_i^2,-\eps x_i,1),\qquad
+ g_{p_s}=b_{\pi(s)}w_{\pi(s)} .
+ \end{aligned}
+\]
+As before $\pi$ exchanges successive pairs starting at zero.
+All the rows are rational.  The mild cubic term resolves ties in
+the signs of divided differences.
+
+\begin{lemma}\label{pr:heightminor}
+All four-row Gale minors are nonzero.
+The full list of positive five-row circuits is independent of
+the positive integers $a_j$.  Relative to the original construction
+of Theorem~\ref{thm:seven}, the new list has
+\[
+ \binom{t+1}{4}+2\binom{t+2}{5}
+\]
+fewer members.  Its intersection with $\Fac$ is unchanged.
+\end{lemma}
+
+\begin{proof}
+Order a mixed minor by listing the old rows first and then the
+arc rows in increasing parameter index $i$.  Remove the external
+signs $b_i$ temporarily.  Set the first coordinates in old rows 2
+and 3 to zero and call this limiting table $Z$.  Among the
+$\sum_{\ell=1}^4\binom7\ell=98$ old prefix minors the nonzero ones
+retain their original signs.  The zero ones have precisely the
+row sets
+\[
+ \{2\},\quad\{3\},\quad\{2,3\},\quad\{2,4,5\}.
+\]
+This is a finite test of the old rows.  It consists of taking
+the determinant of their first $\ell$ entries for every $\ell$-set
+of rows in both tables.  The procedure \file{core_check} in
+\file{anti.py} checks these signs and the two integer coefficients
+below.
+
+For a nonzero limiting prefix the leading sign is its sign, by the
+Vandermonde factor on the remaining columns.  In the exceptional
+cases, with coordinates numbered from zero, the leading terms are
+\[
+ \begin{array}{cl}
+ \text{old rows}&\text{leading term}\\ \hline
+ 245&12x_i\eps\\
+ 23&26(h_j-h_i)\eps^3\quad (i<j)\\
+ 2\text{ or }3&v\eps^4\det(1,x,h),
+       \qquad v=2\text{ or }-6,\ \text{respectively}.
+ \end{array}
+\]
+The integers 12 and 26 are the minors of $Z$ in columns $0,1,3$
+and $1,2$, respectively.  In $\det(1,x,h)$ the rows use the
+three chosen parameters in order.  With four arc rows the
+determinant is exactly
+\[
+ \eps^6\det(1,x,x^2,h)
+ =\eps^6\left(\det(1,x,x^2,b_i a_{\lfloor i/2\rfloor})
+               +W^{-1}\prod_{i<j}(x_j-x_i)\right),
+\]
+where the product is on the four chosen indices.
+
+In differences of two heights, in $\det(1,x,h)$ and in the
+four-row expression inside parentheses, the cubic correction adds
+a quantity strictly between 0 and 1 to an integer.  For three rows
+it adds the Vandermonde product times the sum of the three
+parameters divided by $W$.  Each nonzero leading coefficient has
+absolute value at least $1/W$.  There are at most 24 determinant
+terms, each a single power of $\eps$ times a coefficient bounded by
+$6^4(r+1)^8\max_j a_j$.  The maximum amplitude occurs only once
+in this estimate because only the first column uses it.
+After division by the leading power, the absolute value of the
+remaining terms together is less than $1/W$.  This proves uniformity
+for the stated value of $\eps$.
+
+For the positive-circuit test let $H$ be the old part, of size
+$\ell$, and let $\beta=(\beta_0,\ldots,\beta_{4-\ell})$ be the
+word of external signs on the chosen arc rows in parameter order.
+Let $m(H,\beta)$ denote the sign of a four-row minor with those
+external signs removed, with the appropriate number of rows in
+each argument.  For now its value may also depend on the actual
+parameters.  After cancelling the product of all external signs
+in a five-set, the cofactor signs are
+\begin{equation}\label{pr:heighttests}
+ \begin{aligned}
+ (-1)^j m(H\setm H_j,\beta)&\quad\text{on deleting old position }j,\\
+ (-1)^{\ell+i}\beta_i\,m(H,\beta\setm\beta_i)
+        &\quad\text{on deleting arc position }i .
+ \end{aligned}
+\end{equation}
+Deletion from a word deletes just the indicated occurrence.
+
+Every signed arc row has a negative first coordinate.
+Thus there are no pure arc positive circuits.
+With $\ell=1$ only the old rows 0, 1 and 4 can participate.
+For these rows the arc-deletion signs in \eqref{pr:heighttests}
+require an alternating word.  If it alternates, the pure four-row
+minor has sign $-\beta_0$, since all terms in its last-column
+expansion have this sign before adding the cubic correction.
+This agrees with the other cofactors.
+
+With $\ell=2$ the pair $23$ is impossible by the negative first
+coordinates.  For the other pairs the arc-deletion tests require
+alternation.  For a remaining singleton 2 or 3 the determinant
+$\det(1,x,h)$ on three alternating signs has sign $\beta_0$,
+independently of the amplitudes.  With $\ell=3$, the same
+alternation follows from the three-row prefix rule including the
+exception $245$.  The difference of two oppositely signed heights
+has fixed sign.  For $\ell\ge4$ all the required signs already
+have fixed values.  This proves independence of the positive
+circuits from the amplitudes.
+
+It remains to compare with the original Gale table.  We may take
+all $a_j=1$.  For $H\ne\varnothing$ the mixed sign is then exactly
+the old prefix sign except for the following rules.
+For $H=23$ the sign is negative only for the word $(+,-)$.
+For $H=2$ or $3$, multiply the sign of $v$ in the table by the sign
+of $\det(1,x,h)$, which is negative exactly when the middle sign is
+positive and the three signs are not all equal.  This follows by
+comparing the middle point with the chord of the other two.
+These formulas allow a direct finite comparison of
+$\sum_{\ell=1}^5\binom7\ell 2^{5-\ell}=511$ old-set and word
+choices.  In \eqref{pr:heighttests} take the old prefix sign for
+each original mixed minor and the two rules just given for the new
+ones, using the pure-minor test above for a single old label.
+The only changes are for $\ell=1$ and the word $(+,-,+,-)$.
+The original table accepts old labels $2,3,5,6$ and the new one
+accepts $0,1,4$.  The comparison is also implemented in
+\file{anti.py}.
+
+The word $(+,-,+,-)$ occurs $\binom{t+1}{4}$ times as a subsequence
+of the alternating parameter sequence starting with a negative sign.
+Indeed the indices have the form $2a+1,2b,2c+1,2d$ with
+$0\le a<b\le c<d<t$.  Subtracting $0,1,1,2$ from $a,b,c,d$
+gives a weakly increasing choice.  The original pure five-row
+positive circuits use either alternating word of length five,
+each occurring $\binom{t+2}{5}$ times by the same argument.
+This gives the asserted difference in table sizes.
+
+Finally, a pure arc five-set cannot support in $K$, since the
+first column of its old table has both signs.  For one old label
+only 0 and 1 pass the old support test, both with $e=+1$.
+The first nonempty pair must then be full or use its right label,
+so its first letter in parameter order is negative.  None of the
+changed positive circuits is a facet of $K$.
+\end{proof}
+
+\subsection{Where full contraction is possible}
+
+For a pair $C$, the first side of the contraction is its link.
+A selected five-set containing $C$ always survives.  For an omitted
+facet containing $C$, the test is simply that its three cofactor
+signs outside $C$ agree.  The link has at most $n+3$ vertices
+and hence at most $2n+2$ triangles.  A missing vertex or even
+one failed triangle gives $N_C\le2n$, using parity in the latter case.
+
+\begin{lemma}\label{pr:wholepairs}
+For the rows of Lemma~\ref{pr:heightminor}, every complete pair
+$Q_j$ lies in exactly $2n$ selected sets.  Its contraction has count
+$2n+2$ precisely under the corresponding condition
+\begin{equation}\label{pr:heightcondition}
+ \begin{array}{ll}
+ j=0      & a_1\ge5a_0,\\
+ 0<j<t-1  & a_{j-1}+a_{j+1}\ge10a_j,\\
+ j=t-1    & a_{t-2}>5a_{t-1}.
+ \end{array}
+\end{equation}
+Otherwise the count is $2n$.
+\end{lemma}
+
+\begin{proof}
+Count the selected sets containing a specified complete pair,
+using the old tests from Theorem~\ref{thm:seven}.
+For four new labels there are two choices of old singleton.
+The other two new labels must form a disjoint adjacent pair.
+Indeed, if the four labels instead use two consecutive crossing
+pairs meeting the specified block on opposite sides, the resulting
+word is $(-,-,+,+)$, which does not alternate.  There are $r-3$
+choices at an end and $r-4$ in the interior per old singleton.
+For three new labels each of $02,12$ contributes once unless the
+specified pair is the last, and each of $03,13$ contributes once
+unless it is the first.  With two new labels there are eight choices
+of old triple.  Thus the end and interior totals are respectively
+\[
+ 2(r-3)+2+8=2n,\qquad 2(r-4)+4+8=2n .
+\]
+
+It suffices to find two further facets which either both pass or
+both fail the quotient test.  In the latter case even a single
+failure suffices.  In each of the following tests $u$ can be
+either 0 or 1, and the two indicated facets are omitted before
+contraction.
+
+For an interior block take
+\[
+ F_u=\{u,p_{2j-1},p_{2j},p_{2j+1},p_{2j+2}\}.
+\]
+The sorted parameter offsets are $0,2,3,5$, corresponding to
+subscripts $2j-1,2j+1,2j,2j+2$.  The four arc cofactor signs in
+\eqref{pr:heighttests} are $+,-,-,+$.  Removing the two middle
+positions leaves two positive signs.  The old cofactor has the
+sign of the third divided difference of the heights, equal to
+\[
+ \frac{a_{j-1}+a_{j+1}-10a_j}{30}+\frac1W .
+\]
+The formula follows from the four denominators $-30,6,-6,30$
+in the divided difference.  This gives the middle line of
+\eqref{pr:heightcondition}.
+
+For the first block take $F_u=\{u,3,p_0,p_1,p_2\}$.
+The parameters are $1,2,4$, in order $p_1,p_0,p_2$.
+The cofactor signs for 3 and $p_2$ are both negative.  The
+cofactor for $u$ has sign opposite to that of the second divided
+difference
+\[
+ \frac{a_1-5a_0}{6}+\frac7W.
+\]
+Thus a positive difference is required.
+For the last block use $F_u=\{u,2,p_{r-3},p_{r-2},p_{r-1}\}$.
+The parameters are $r-3,r-1,r$, in order $p_{r-3},p_{r-1},p_{r-2}$.
+The signs for 2 and $p_{r-3}$ are negative, and the cofactor
+for $u$ has the sign of
+\[
+ \frac{5a_{t-1}-a_{t-2}}{6}+\frac{3r-4}{W}.
+\]
+Here a negative difference is required.  The positive cubic
+correction settles the two equality cases in opposite directions,
+since $30<W$ and $6(3r-4)<W$.
+\end{proof}
+
+\begin{lemma}\label{pr:otherpairs}
+No other pair has contraction count $2n+2$.
+Moreover every automorphism of the first facet table fixes
+each arc label individually.
+\end{lemma}
+
+\begin{proof}
+Call an edge universal if it forms a triangle with every other
+vertex.  We first identify these edges using the support tests
+of Lemma~\ref{lem:flag}.  Denote the first and last arc labels
+by $l=p_0$ and $z=p_{r-1}$.
+
+For a prescribed old set of size $a$, the possible additional
+arc labels in a facet are given in the following list.  The set
+must pass the old support test with the indicated sign $e$.
+\[
+ \begin{array}{cll}
+ a&e=+1&e=-1\\ \hline
+ 5&\text{no arc label}&\text{impossible}\\
+ 4&z&l\\
+ 3&\text{an adjacent pair}&l,z\\
+ 2&\text{an adjacent pair and }z&l\text{ and an adjacent pair}\\
+ 1&\text{two disjoint adjacent pairs}&\text{impossible}
+ \end{array}
+\]
+All labels in a row are distinct.  The two possible singletons
+are 0 and 1.  The possible old pairs are $02,12$ with positive
+sign and $03,13$ with negative sign.  The only negative old triples
+are $012,013$.
+
+An old triple occurs if it is contained in a feasible old set in
+the table.  For an old pair and a prescribed arc point one can
+test the same containment using just the three positions first,
+interior and last.  In the row $a=2$ every individual arc position
+can occur.  Testing the $\binom72$ old pairs for all third labels
+leaves exactly
+\begin{equation}\label{pr:oldedges}
+ 05,\quad 13,\quad 26,\quad 34,\quad 35,\quad 45,\quad 46,\quad 56 .
+\end{equation}
+For the mixed pairs the test against all old third labels leaves
+$0z,2l,3z,4z,5l,6z$.  These short lists can be checked by
+\file{contraction_types} in \file{anti.py}.
+The label $l$ is not adjacent to $p_2$ in the arc order, and $z$
+is not adjacent to $p_{r-3}$.  With these respective third labels
+the table rules out all but $0z$ among the six mixed pairs.
+Any two arc labels fit in two disjoint complete pairs, giving the
+required triangles for $0z$ with old singleton 0.
+
+Nonconsecutive arc labels cannot form a triangle with the old
+label 4, including when they are $l,z$.  Conversely a consecutive
+pair can be used with any old label, since the eight positive old
+triples cover the old labels.  With another arc label the three
+points fit into two disjoint adjacent pairs.  If the third point
+has no neighbor outside the specified pair, use the four consecutive
+points at that end.  This proves that the entire graph of universal
+edges consists of \eqref{pr:oldedges}, $0z$, and
+$p_i p_{i+1}$ for $0\le i<r-1$.  In this graph 5 is the unique
+vertex of degree four, and 0 is its unique neighbor of degree two.
+Successively following the path from 0 fixes $z$ and then all
+arc labels.
+
+For each universal pair meeting the old labels, the following
+facet has two opposite cofactor signs still present after contraction.
+Each comparison uses \eqref{pr:heighttests} with at most one arc row.
+\[
+ \begin{array}{ccc@{\qquad}ccc}
+ C&F&\text{opposite at}& C&F&\text{opposite at}\\ \hline
+ 05&0125l&1,l &0z&0345z&3,4\\
+ 13&01345&0,4 &26&23456&3,4\\
+ 34&01345&0,1 &35&01345&0,1\\
+ 45&01345&0,1 &46&23456&2,5\\
+ 56&23456&2,4 &&&
+ \end{array}
+\]
+For consecutive points belonging to different complete pairs,
+use the four-arc window in the interior case of
+Lemma~\ref{pr:wholepairs}.  Its cofactor signs on arc labels are
+$+,-,-,+$ also in natural order, since the two middle entries have
+the same sign.  Removing a pair crossing a block boundary leaves
+one of each sign.  When $r=4$ the only crossing pair is $p_1,p_2$.
+Use the first-block witness of the same lemma, in which the signs
+for 3 and $p_0$ are opposite.  This exhausts the universal edges,
+and every nonuniversal edge already has a missing link vertex.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{pr:spectrum}]
+For a prescribed nonempty $J$ take
+\[
+ a_j=11^{\,t-\min_{k\in J}|j-k|}.
+\]
+At $j\in J$ no adjacent amplitude is larger, so the corresponding
+test in \eqref{pr:heightcondition} fails.  Elsewhere at least one
+neighbor toward the nearest member of $J$ is eleven times as large,
+so the test succeeds.  Every list of amplitudes has a maximum
+entry, at which the test must fail.  Thus all nonempty low-count
+sets occur in this construction.  Lemma~\ref{pr:otherpairs} fixes
+all arc labels under any simultaneous relabeling preserving the
+two tables.  It follows that the stated records remain distinct.
+All the required signs are strict.  No assertion about connected
+components of a realization space is needed.
+\end{proof}
+
+\subsection{The largest count after deleting two labels}
+
+We next bound all pair deletions.  The result is independent of
+the amplitudes.  Deletion retains precisely the restriction of the
+original positive-circuit table on the second side, and the first
+table is fixed.
+
+\begin{lemma}\label{pr:delbound}
+Deleting a complete pair gives $T_5(n-2)$ selections.  Every other
+deletion of two labels gives at most
+\[
+ T_5(n-2)-
+ \begin{cases}
+ 2,&n=6,\\
+ 4,&n\ge8 .
+ \end{cases}
+\]
+\end{lemma}
+
+\begin{proof}
+After deletion of a complete pair the surviving parameter values
+are still in increasing order and the same parity rules hold on
+all intact pairs.  The tests of Lemma~\ref{pr:heightminor} are
+unchanged on such subsequences.  Thus the count is that of the
+smaller construction, including the value 18 when one pair is left.
+
+We give the finite arithmetic for the other deletions.
+Separate the seven old labels from the pairs.  Let $V$ be the
+old labels left.  For each pair with just one surviving member
+record $+$ for the left member and $-$ for the right one.
+List these signs in order.  Let $b$ be their number and let $v$
+be the number of pairs deleted in full.  The lengths of the runs
+of intact pairs are $u_0,\ldots,u_b$, including the end runs.
+Thus $t=b+v+\sum u_i$.  There are forty cases before the run
+lengths are specified.  These consist of one complete-pair deletion,
+four choices of signs when two pairs lose one member each,
+fourteen cases removing one old label and one arc label, and
+twenty-one cases removing two old labels.
+
+Even after two old labels have been deleted, the first column
+of the old $K$ rows has both signs.  A candidate still has an
+old part $H$ of size at least one.  For each
+$H\subseteq V$ of size at most five use the old support test
+against $V\setm H$ to compute $e$.  When $H=V$ there are exactly
+five old labels and we can take $e=+1$.
+List the words of length $5-|H|$ satisfying \eqref{pr:heighttests}.
+Here is the full counting rule for their multiplicities.  Start
+with the empty word and let $u$ be $(-1)$ raised to its current
+length.  On an intact pair, omitting both labels requires $u=e$.
+Selecting both always appends $(-,+)$.  Selecting just the right
+member requires $u=e$ and appends $(-)$, and just the left member
+requires $u=-e$ and appends $(+)$.  On a one-member pair one may
+append the recorded sign or, if $u=e$, leave it out.  This follows
+by checking every omitted surviving arc row in the support test.
+Words longer than four can be dropped.
+
+To prove that the finite check covers unbounded run lengths, specify
+the nonempty choices in a run, in order, without choosing their
+positions.  Suppose they occupy $h$ pairs and select $a$ labels.
+Of the $h+1$ gaps, let $z$ be the number in which an empty pair is
+allowed.  Between two such gaps there must be a positive even
+number of selected labels.  The same is true between two forbidden
+gaps.  Thus
+\[
+ z-1\le\lfloor a/2\rfloor,\qquad
+ h+1-z\le\lfloor a/2\rfloor+1\le3 .
+\]
+For lengths $u_i\ge3$ and $z>0$ the number of placements is
+$\binom{u_i-h+z-1}{z-1}$.  The upper argument is nonnegative,
+so the expression also gives zero if $u_i<h$.  For $z=0$ we
+have $h\le2$ and the count is zero on this range.
+The product over runs has total degree at most two, since at most
+four new labels are selected.  The state entering the next run
+depends only on the selections, independently of the gap lengths.
+
+Use the four possibilities $0,1,2,\ge3$ for each run length.
+Compute the required upper bound minus the count in each resulting
+region, ignoring $t<2$.  On a long run put $x=u_i-3$.  The
+coefficient of $\binom{x}{j}$ in the placement count is
+\[
+ \binom{3-h+z-1}{z-1-j}
+\]
+by Vandermonde's identity, interpreted as zero if $j\ge z$.
+For a short run use its integer count directly, taking $[u_i=h]$
+if there is no allowed gap.  Multiply the coefficients for the
+runs and sum over all the nonempty choices and all $H$.
+If any run is long then $t\ge3$ and $T_5(n-2)=4t^2+4t-8$.
+With $t_0$ the left endpoint value of $t$, the bound's constant
+coefficient is its value there, including the prescribed subtraction.
+The coefficients of degree one and two in the product binomial
+basis are $8t_0+8$ and 8 respectively.
+The following are the integer checks of the differences.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+Old labels left & Regions & Coefficients & Negative coefficients\\
+\midrule
+7&259&693&0\\
+6&210&448&0\\
+5&42&84&0\\
+\midrule
+Total&511&1225&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+The coefficients lie between 0 and 90, with zero difference for
+complete-pair deletion.  All basis functions are nonnegative on
+the nonnegative integers.  This proves the lemma.
+
+The program \file{anti_second.py} computes the table.
+Its only input data are the two old integer arrays
+in the file \file{strong.py} under \file{certificates}.  For its word tests it evaluates
+determinants on the representative with ten arc labels, whose
+parameter order contains every sign word of length at most four.
+Lemma~\ref{pr:heightminor} justifies this replacement.
+The independent implementation in \file{anti.py} uses the run
+transition rule and checks forward differences from threshold
+five, with total degree bound four.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{pr:obstruction}]
+Take all amplitudes equal to one.  Every complete pair is low by
+\eqref{pr:heightcondition}, so the maximum contraction count
+is $2n$ by Lemmas~\ref{pr:wholepairs} and~\ref{pr:otherpairs}.
+When a complete pair is deleted, the same low-count argument
+applies to the remaining intact pairs with their original parameters.
+Indeed, the mixed signs used for equal amplitudes depend only on
+order and parity.  For the interior witness the word is
+$(-,-,+,+)$, which still gives a negative third divided difference
+at arbitrary increasing parameters.  The first three points have
+positive second divided difference before the cubic correction
+and the last three have negative second divided difference.
+The integer determinant is negative and the correction is less
+than one.  The end witnesses have the same respective signs as
+before.
+
+If $n\ge8$ and $D$ is a complete pair, the joint count is at most
+$2(n-2)$.  Hence
+\[
+ N_D+N_C+N_{DC}\le T_5(n-2)+2n+2(n-2)=T_5(n)-4.
+\]
+Choosing two distinct complete pairs attains the bound.
+If $D$ is not complete, Lemma~\ref{pr:delbound} and the upper
+bound $2n-2$ on $N_{DC}$ give at most $T_5(n)-6$.
+For $n=6$ the upper bound is $18+12+8=38$.
+Deleting one complete pair and contracting the other gives
+the eight old three-sets of \eqref{pr:sevenlow}.  For this last
+comparison, the two-row old prefix $23$ still has positive sign
+on appending a complete pair.
+
+For the second realization take $a_j=11^{t-j}$.
+The last block is high.  Delete the first and contract the last
+block, separately and jointly.  After deletion the final three
+parameter values used in the last-block test are unchanged whenever
+at least two blocks remain.  The large neighboring amplitude again
+makes the last-block test succeed.  Thus the three counts are
+$T_5(n-2),2n+2,2n-2$ for $n\ge8$, and $18,14,8$ for $n=6$.
+The same argument repeats after every initial block deletion.
+
+Finally the two realizations, and indeed every amplitude choice,
+satisfy the link bound with the last two complete pairs.
+The first facet table, the selected sets and the selected sets
+after deleting the last pair agree with those of the construction
+in Theorem~\ref{thm:seven}.  In particular the replacement $X+3$
+by $X+1$ used in the local notation of \eqref{pr:onesiderule}
+still gives a positive circuit, since $X+1$ is selected after that
+deletion.  Hence the three families $H,A,B$ of
+Proposition~\ref{pr:transfer} are the same as for the original
+construction.  This proves membership in the sharp class.
+In the equal-amplitude case $|A|=2n+2$ while the actual contraction
+has only $2n$ selections.
+\end{proof}
+
+\section{Six-row extensions of the height construction}\label{pr:heightlift}
+
+From eight columns onward the alteration changes the list of
+positive circuits used in the extension argument.  In the present family
+there is an additional restriction on every candidate.
+The only Gale rows with positive first coordinate have labels
+in $H=\{0,1,4\}$.  Thus every member of $\Pos$ meets $H$.
+Equivalently $H$ is missing in the complementary polar of the
+five-row projection.
+
+\begin{theorem}\label{pr:sixlift}
+Suppose a six-row game with even $n\ge6$ projects at a label $z$
+to the first-side six-row minor signs of Theorem~\ref{thm:seven},
+up to overall sign and simultaneous relabeling.  Suppose the
+complementary facet table after deletion of $z$ is that of
+Theorem~\ref{pr:spectrum}.  Then $N_6<T_6(n)$.  The bounds for
+$n=6,8,10$ are $70,142,240$, respectively.
+For $n\ge12$ the weaker assumption that the complementary polar
+after deletion of $z$ has missing triangle $\{0,1,4\}$ suffices
+for
+\[
+ N_6\le3n^2-2n+9<T_6(n).
+\]
+\end{theorem}
+
+\begin{proof}
+The exclusion of an excess in the large-column case also follows
+from Corollary~\ref{pr:neighbor}, since a face avoiding $z$
+survives deletion.  We give a bound tailored to the first-side signs.
+In particular the proof here uses no five-row upper bound beyond
+the face count.
+
+By Lemma~\ref{lem:lift}, the projected external facets are compatible
+six-sets.  Each selected external six-set contains two members of
+$\Pos$.  If both belong to $\Sel$, at least one old selection is
+lost when extending, and each such old selection can be charged
+at most once.  Hence $N_6$ is at most $|\Sel|$ plus the number
+of compatible external six-sets containing a member of
+$\Pos\setm\Sel$.  For the large-column estimate we can simply
+require that each external six-set meet $H$.
+
+Use the compression of Lemma~\ref{lem:compression}.  In each
+removed pair of positions the earlier subscript is fixed.  The
+later one varies in the open interval before the next fixed
+subscript or the end of the sequence.  A possible placeholder
+comes before the removed pairs.  These intervals are disjoint,
+so within a group the compressed records must be distinct.  For records of
+length $k$ the test for conflict uses a $(k+1)$-set $W$ of
+ordered labels.  The sign at position $i$ is $(-1)^i$ times the
+old $K$ prefix sign on the core labels in $W\setm w_i$.
+If the two sign classes are respectively contained in the two
+records, the original simplices cannot occur together.
+
+For $n=6,8,10$, add each possible further label to every member of
+$\Pos\setm\Sel$.  Group the six-sets with at most one arc label
+together, replacing a single arc label by a placeholder.
+Group the others by their penultimate arc subscript $c$ and
+remove the last two arc labels.  Remove repeated records in
+each group.  The following table gives the sizes of conflict
+clique covers of the resulting lists.  The first entry refers
+to the group with at most one arc label, followed by the groups
+in increasing order of $c$.
+\begin{center}
+\begin{tabular}{rrlrr}
+\toprule
+$n$ & $|\Sel|$ & Clique counts & Bound on $N_6$ & $T_6(n)$\\
+\midrule
+6 &40& $5,7,10,8$ &70&76\\
+8 &72& $5,7,12,13,17,16$ &142&154\\
+10&112& $5,7,12,14,20,21,25,24$ &240&272\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For $n\ge12$ put $r=n-2$, the number of arc labels.
+Only the condition of meeting $H$ is used from the second side.
+\begin{enumerate}
+\item With zero or one arc label there are 28 possible six-sets
+on the seven old labels and a placeholder.  Ten conflict cliques
+cover them.
+\item With two or three arc labels, group by the penultimate
+subscript $0\le c\le r-2$ and drop the last two.  Replace an
+earlier arc label, if present, by a placeholder.
+For $c=0$, nine cliques cover the 34 four-sets of old labels
+meeting $H$.  For each other $c$, thirteen cliques cover the
+65 four-sets meeting $H$ on the old labels and the placeholder.
+\item With four or five arc labels group by the fourth-last
+and second-last subscripts $(j,c)$.
+There are $\binom{r-2}{2}$ choices, since
+$0\le j\le c-2$ and $c\le r-2$.  Remove the last two pairs
+of arc labels and replace a possible earlier arc label by a
+placeholder $*$.  The resulting two-set still meets $H$.
+The case of six arc labels is excluded by $H$.
+\end{enumerate}
+
+For the last groups order the compressed labels as
+\[
+ 0,\ 5,\ 4,\ 6,\ *,\ 3,\ 2,\ 1 .
+\]
+All two-row signs in this order are negative, as seen from
+the ratios of the first two coordinates of the core, using
+$(0,1)$ for the placeholder.  In a three-point circuit the
+middle point has one sign and the ends have the other sign.
+Consequently the two-sets viewed as intervals have disjoint
+interiors.  Any overlap of distinct intervals puts an endpoint
+strictly inside the other interval and gives a conflict.
+The two end labels 0 and 1 each meet at most one interval,
+and the interior label 4 meets at most two.  Hence each group
+has size at most four.
+
+The file \file{SpectrumLift.json} specifies the covers.
+The verifier rebuilds the lists in lexicographic order.
+For the three small column counts it uses the positive-circuit
+test of Lemma~\ref{pr:heightminor}.  It checks that each record
+appears exactly once.  For each pair assigned to a common clique
+it tests the $(k+1)$-subsets of their union until it finds a signed
+conflict.  There are 4808 such pairwise checks.
+
+Using $|\Sel|\le(n+1)(n+2)$ gives
+\[
+ \begin{aligned}
+ N_6
+ &\le(n+1)(n+2)+10+9+13(r-2)+4\binom{r-2}{2}\\
+ &=3n^2-2n+9.
+ \end{aligned}
+\]
+At $n=12$ the bound is 417 and the target is 438.
+The gap increases thereafter.
+For the full hypothesis of the first assertion, replacing the
+face count by $|\Sel|=n^2+2n-8$ reduces the last bound to
+$3n^2-3n-1$ before rounding down to even.
+\end{proof}
+
+\paragraph{Verification files.}
+The first two programs below are in the directory \file{search/real}.
+The others and the cover file are in its subdirectory \file{advance}.
+The finite examples check the implementations.  The all-column
+conclusions use the sign arguments and the finite coefficient and
+conflict certificates proved above.
+\begin{center}
+\begin{tabular}{@{}l p{91mm}@{}}
+\toprule
+Program & Test\\
+\midrule
+\file{local4.py} & Local determinant identity and its boundary cases.\\
+\file{FlagRecurrence.py} & Word counts and paired-row recurrence.\\
+\file{VerifyExchange.py} & Exchanges and counts on the induced tables.\\
+\file{link_verify.py} & Link capacities and comparison with quotients.\\
+\file{Spectrum.py} & Amplitudes and equality cases of \eqref{pr:heightcondition}.\\
+\file{anti_second.py} & Binomial coefficients for all deletion types.\\
+\file{anti.py} & Mixed signs and a second deletion calculation.\\
+\file{AntiGame.py} & Rational games and support enumeration.\\
+\file{SpectrumLift.py} & Conflict covers for six-row extensions.\\
+\bottomrule
+\end{tabular}
+\end{center}
+With the option \file{--examples}, the deletion checker
+\file{anti.py} computes all pair deletions and contractions for
+$n=6,8,10,12$.  It compares the deletion counts with the word
+calculation.  For $n=6,8$ it also checks every disjoint pair
+of operations in \eqref{pr:bestjoint}.  The support enumeration
+gives 39 and 71 actual equilibria for these two examples.

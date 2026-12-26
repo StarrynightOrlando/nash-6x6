@@ -1,0 +1,254 @@
+\section{Payoff and equilibrium certificates}\label{app:witness}
+
+\subsection{Reading the weights}
+
+Table~\ref{tab:weights} gives all equilibria of \eqref{eq:integer}.
+Divide the five row weights by their sum, and the six column weights
+by their own sum. Each support is read from the nonzero entries.
+For example, in row 5 of the table the first player uses weights
+$(2,5)$ on the first two rows and the second uses $(4,1)$ on
+columns four and six, counting from one. Against the latter weights
+the first two rows score 32 before normalization, with the other
+scores $29,4,25$. Against the former weights the two used columns
+both score 55, and the other four score $10,16,27,42$.
+The same strict comparisons are checked for every row.
+
+\begin{table}[p]
+\centering
+\caption{Integer weights of the 39 equilibria in
+\eqref{eq:integer}. The two players normalize separately.
+The column $k$ is their common support size.}\label{tab:weights}
+\begingroup\small\setlength{\tabcolsep}{5.6pt}
+\renewcommand{\arraystretch}{1.03}
+\begin{tabular}{@{}rr@{\hspace{14pt}}rrrrr@{\hspace{14pt}}rrrrrr@{}}
+\toprule
+ & &\multicolumn{5}{c}{Row player}&\multicolumn{6}{c}{Column player}\\
+\cmidrule(lr){3-7}\cmidrule(l){8-13}
+No.&$k$&$x_1$&$x_2$&$x_3$&$x_4$&$x_5$&
+$y_1$&$y_2$&$y_3$&$y_4$&$y_5$&$y_6$\\
+\midrule
+\input{weights}
+\end{tabular}
+\endgroup
+\end{table}
+
+For \eqref{eq:swap6} at $n=6$ a separate support enumeration as
+in Proposition~\ref{prop:integer} checks 1,572 nonzero difference
+minors and all 923 equal-size nonempty pairs of supports. The
+counts by support size are $2,26,18,26,2,1$. One may use the
+integer matrices obtained from either payoff $r$ by replacing it by
+$27\,720(r-1)$. All divisors in \eqref{eq:swap6} are at most 11
+in absolute value and divide $27\,720$. This common positive affine
+change preserves both equilibrium strategies.
+
+\subsection{Short integer examples at larger sizes}
+\label{app:integerlong}
+
+The next three games give independent finite witnesses for the
+counts in Theorem~\ref{thm:seven}. The matrices were obtained by
+changing the designated origin, varying the real payoffs and
+searching for small integer entries. Only their exact entries and
+the checks in Proposition~\ref{prop:integer} are used to establish
+the counts. Their support counts can differ from
+\eqref{eq:sevensupport}. The following are the complete totals of
+the finite tests.
+\[
+\begin{array}{r|r|r|rrrrr|r}
+ n&\text{Nonzero minors}&\text{Support pairs}&
+  1&2&3&4&5&\text{Equilibria}\\ \hline
+ 8&2\,418&1\,286&5&14&25&20&7&71\\
+ 10&6\,355&3\,002&4&19&39&38&11&111\\
+ 12&14\,739&6\,187&4&23&51&60&21&159
+\end{array}
+\]
+\setcounter{MaxMatrixCols}{14}
+\input{shortmatrices}
+
+\subsection{Nested rational matrices with small bit length}
+\label{app:nested}
+
+For a direct, uniform version of Theorem~\ref{thm:seven} number
+the rows $0,\ldots,4$ in the order $I=(0,1,2,5,6)$ and the columns
+$j=0,1,\ldots$ in their order of appearance. For even $n\ge6$
+take the first $n$ columns. Define
+\[
+ P=\begin{pmatrix}
+ 0&0&0&0\\-11&14&-27&23\\1&6&17&27\\
+ -19&46&-3&-33\\-29&-14&-13&17
+ \end{pmatrix},\qquad
+ (d_0,\ldots,d_4)=(1,131,39,59,149),
+\]
+\[
+ C=\begin{pmatrix}
+ 27&137&146&-82&44&1095\\
+ 144&-41&7&643&-74&-642\\
+ 291&139&-227&-215&217&381\\
+ -315&-55&-160&185&104&-1200\\
+ -63&-11&-32&37&-257&-240\\
+ 54&274&292&-164&88&801
+ \end{pmatrix}.
+\]
+Write $k(j),g(j)$ for the two rows associated with column $j$.
+For $j=0,1$ use the fixed rows of \eqref{eq:core} with labels
+$3,4$ respectively, and set $s_j=5$. For $j\ge2$ let $u=j+511$.
+Put $v=u+1$ for odd $u$ and $v=u-1$ for even $u$, and set
+\[
+          k(j)=P_6(u),\qquad g(j)=(-1)^u P_4(v),\qquad s_j=v^3 .
+\]
+Here $P_D$ is the polynomial row from \eqref{eq:arc}. With $P_i,C_i$
+denoting matrix rows, the payoffs are
+\begin{equation}\label{eq:nested}
+ A_{ij}=2+\frac{P_i\cdot g(j)}{d_i s_j},\qquad
+ B_{ij}=2-\frac{C_i\cdot k(j)}{C_5\cdot k(j)} .
+\end{equation}
+
+To verify these formulas put the rows of $K^0$ indexed by $I,3$
+into a square matrix $H$. Direct multiplication gives
+$CH^\top=1389\,\mathbf I_6$. Thus $Ck(j)^\top/1389$ gives the
+coordinates of $k(j)$ in this basis. The alternating minors of
+$G^0$ on $I$ are $-160,-262,-39,-59,-149$. Divide by $-160$
+to get the weights $w_0,\ldots,w_4$. If $V$ consists in order
+of the four rows of $G^0$ labeled $1,2,5,6$, direct multiplication
+gives
+\[
+ V^\top \operatorname{diag}(w_1/d_1,\ldots,w_4/d_4)
+                  P_{\{1,2,3,4\}}=\mathbf I_4.
+\]
+These are precisely the two expansions in
+\eqref{eq:payoffinverse}, followed by positive column scalings of
+$A$ and common translations. The parity observation at the end of
+Theorem~\ref{thm:seven} verifies the order and signs for every added
+column.
+
+The two initial denominators $C_5\cdot k(j)$ are $1389,942$ and
+positivity for both columns follows by substitution. For $u\ge513$
+the last row of $C$ gives
+\[
+ C_5\cdot k(j)\ge(801-292/(u-1))u^5>800u^5,\qquad
+ |C_i\cdot k(j)|\le(1200+643/(u-1))u^5<1202u^5 .
+\]
+In $P_i/d_i$ the absolute value of the cubic coefficient is less
+than one and those of the lower coefficients are at most one.
+Thus $|P_i\cdot g(j)|<2d_i v^3$. Both payoffs in
+\eqref{eq:nested} are positive, and the absolute numerators and
+denominators are bounded by a constant times $(n+512)^5$.
+\section{An eleven-label construction and a generating function}
+\label{app:eleven}
+
+The following intermediate construction illustrates another way of
+counting families with a variable number of two-point blocks. It
+exceeds the cyclic value by two for every even size. Its generating
+function can be computed without finding a short state rule like
+\eqref{eq:automaton}.
+
+\begin{proposition}\label{prop:eleven}
+For every even $n\ge6$ there is a nondegenerate rational five-row
+game with $n^2+3$ equilibria and support counts
+\[
+            2,\quad 11,\quad 8n-30,\quad
+                        (n-2)^2/2,\quad(n-6)^2/2 .
+\]
+\end{proposition}
+
+\begin{proof}
+Write $n=6+2t$. In the next table the first eleven rows give the
+fixed rows of $K,G$. The rows $V_j$ give the coefficients of
+$P(u)=\sum_{j=0}^{D-1}u^j V_j$ separately in each table, for
+$D=6,4$.
+\[
+\begin{array}{r|rrrrrr|rrrr}
+  &\multicolumn{6}{c|}{K}&\multicolumn{4}{c}{G}\\ \hline
+0&-5&9&-4&9&-1&7&-5&-1&3&-2\\
+1&4&-8&-3&-3&-9&9&-1&-4&2&-5\\
+2&-8&-5&-8&-9&6&7&-3&3&-5&-1\\
+3&-3&-4&-2&7&-9&5&-3&4&-5&-1\\
+4&-9&-7&-8&-2&-2&9&2&-1&5&5\\
+5&-1&4&-6&-9&9&6&3&5&-1&5\\
+6&8&1&3&-9&-8&6&-5&-4&-2&4\\
+7&0&4&9&-6&7&7&5&1&0&0\\
+8&-6&4&9&-1&-1&5&3&-5&-3&2\\
+9&-2&-6&9&5&7&6&1&5&5&-4\\
+10&7&6&-4&0&9&9&2&0&-5&-3\\ \hline
+V_0&8&-8&3&9&6&7&4&-5&-3&0\\
+V_1&9&5&-8&6&-5&2&2&-3&1&-5\\
+V_2&-6&9&-2&2&-3&1&-2&-3&-3&5\\
+V_3&-9&-9&-5&1&-1&0&5&1&2&-3\\
+V_4&4&-5&-2&-9&-6&2&&&&\\
+V_5&0&0&0&0&0&1&&&&
+\end{array}
+\]
+With $b=2048$ and $s^*$ as in \eqref{eq:arc}, for $0\le s<2t$
+use $k_{11+s}=P_K(s/(bn))$ and
+$g_{11+s}=(-1)^sP_G(s^*/(bn))$. Take $I=(0,1,3,5,6)$.
+
+For a mixed determinant first strip off the external signs and
+place the fixed rows in increasing order, then the variable rows
+in order of increasing parameter. With $r$ variable rows the sign
+is that of the corresponding determinant with these last rows
+replaced by $V_0,\ldots,V_{r-1}$. Here is an integer verification
+valid throughout the parameter range. Set $x=bu/(1-bu)$, which
+is nonnegative and strictly increasing on the range used. Multiply
+the polynomial row by $b^{D-1}(1+x)^{D-1}$. The coefficient of $x^k$
+in the result is
+\[
+          W_k=\sum_{j=0}^k \binom{D-1-j}{k-j} b^{D-1-j} V_j .
+\]
+For every increasing set $H$ of $D-r$ fixed rows and
+$0\le k_1<\cdots<k_r<D$ one checks
+\[
+        \det(H,W_{k_1},\ldots,W_{k_r})
+                   \det(H,V_0,\ldots,V_{r-1})>0 .
+\]
+Using the determinant recurrence in Lemma~\ref{lem:flag}, all
+$\binom{17}6=12\,376$ products for $K$ and all
+$\binom{15}4=1\,365$ for $G$ are positive. The same generalized
+Vandermonde argument applies, with a nonnegative first parameter.
+At zero the multipliers are nonnegative by continuity and the
+ordinary Vandermonde term remains strictly positive.
+
+To count the selections, erase every empty block. Record the
+fixed labels in the set and, for each of the $k\le5$ occupied
+blocks, whether its left position, right position or both were
+used. Enumerate these records by taking all five-sets on eleven
+fixed labels and $k$ blocks and requiring that every block be used.
+The $G$ test depends on this record alone. For the $K$ test,
+try all unused fixed labels and unused positions in occupied blocks.
+There is always an unused fixed label to determine the reference
+sign. Insert one empty block in each of the $k+1$ gaps in turn.
+If the two exterior positions of that block agree with the
+reference sign, arbitrarily many empty blocks may be inserted
+in that gap. Otherwise the gap must stay empty. The sign rule proves
+this independence because insertion preserves the order of every
+old pair and the parity within a block.
+
+If $r$ gaps are free, the contribution is $z^k/(1-z)^r$. Here are
+the finite counts. In the rightmost column the entries begin at
+$r=0$ and refer to records passing both tests on the occupied part.
+\[
+\begin{array}{r|r|r|l}
+ k&\text{Records}&G\text{ passes}&\text{Counts by free gaps}\\ \hline
+ 0&462&65&8,\ 32\\
+ 1&825&92&0,\ 22,\ 14\\
+ 2&891&80&0,\ 2,\ 18,\ 2\\
+ 3&578&45&0,\ 0,\ 4,\ 4,\ 0\\
+ 4&208&15&0,\ 0,\ 0,\ 2,\ 0,\ 0\\
+ 5&32&2&0,\ 0,\ 0,\ 0,\ 0,\ 0,\ 0
+\end{array}
+\]
+The resulting ordinary generating function is
+\[
+\begin{aligned}
+ \sum_{t\ge0}N_tz^t
+ &=8+\frac{32+22z+2z^2}{1-z}
+     +\frac{14z+18z^2+4z^3}{(1-z)^2}
+     +\frac{2z^2+4z^3+2z^4}{(1-z)^3}\\
+ &=\frac{40-52z+20z^2}{(1-z)^3}.
+\end{aligned}
+\]
+Thus $N_t=4t^2+24t+40=n^2+4$. The same loop grouping records
+by $|I\setm F|$ gives one member at size zero and the five counts
+in the proposition. In particular $I$ is always selected, so
+\eqref{eq:payoffinverse} realizes the family with $I$ artificial.
+The $2\,996$ records and the determinant signs are verified separately
+by the block and radius checks in Appendix~\ref{sec:verification}.
+\end{proof}

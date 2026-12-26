@@ -1,0 +1,343 @@
+\section{Complementary facets and projection}\label{sec:labels}
+
+\subsection{Realizing a labeled pair}
+
+Let $A,B\in\R^{d\times n}$ be the payoffs to the row and column
+players, respectively. We begin with the labeled-polytope formulation
+of the complementarity conditions~\cite{LH,vS,ITvS}.
+Write $\Omega$ for a set of $m=d+n$ labels. Initially these are the
+$d$ row and $n$ column strategies. Adding a constant to all entries of
+each matrix separately makes both matrices positive without changing
+any best response. With these positive payoffs take
+\begin{equation}\label{eq:PQ}
+ P=\{x\ge0:B^\top x\le\1\},\qquad Q=\{y\ge0:Ay\le\1\}.
+\end{equation}
+A row label $i$ is attached to $x_i=0$ in $P$ and $(Ay)_i=1$ in $Q$.
+A column label $j$ is attached to $(B^\top x)_j=1$ in $P$ and $y_j=0$
+in $Q$. We say that a label occurs at a point if the corresponding
+inequality is tight. A pair of points is \emph{completely labeled}
+if the union of its two sets of labels is $\Omega$.
+
+\begin{lemma}[Labeled realization]\label{lem:polar}
+For a nondegenerate game the polytopes in \eqref{eq:PQ} are simple
+of dimensions $d$ and $n$. Each label occurs on a single facet or
+is absent on that side. The completely labeled pairs are vertex pairs
+with disjoint sets of labels. They comprise the pair of origins and
+one pair for each equilibrium.
+
+Conversely, take two full-dimensional bounded simple polytopes of
+dimensions $d$ and $n$ with distinct facet labels on each side from
+a common set of size $d+n$. If there is a completely labeled vertex
+pair, any such pair can be made the pair of origins of a nondegenerate
+game with the same labeled incidences. The two simplicial polars
+can be placed independently in general affine position while preserving
+these incidences.
+\end{lemma}
+
+\begin{proof}
+Positivity gives boundedness and strictly feasible points. A nonzero
+point of $P$ with $k$ positive entries has $d-k$ zero coordinates and
+at most $k$ binding payoff constraints, by nondegeneracy after
+normalization. At zero only the coordinate constraints bind. A vertex
+requires $d$ independent tight constraints, so it has exactly $d$,
+all independent. Each of them defines a different facet, as is seen
+in the local coordinates given by their slacks. Any tight inequality
+somewhere is tight at a vertex of the corresponding face. This
+proves the assertions about labels on $P$, and the same argument
+applies to $Q$.
+
+A completely labeled pair attains both individual bounds on the
+numbers of labels. All its active constraints on either side remain
+active at a vertex of its minimal face, hence are independent.
+The points themselves are vertices. A zero on one side forces zero
+on the other. For every other pair, division by the respective
+coordinate sums gives two mixed strategies. Every strategy in use
+is a best response. Conversely, divide each equilibrium strategy
+by the opponent's maximal payoff against it. The two maxima are
+positive, and this operation inverts normalization.
+
+For the converse construction, assign the $d$ labels on the first
+chosen vertex to the rows, and the other $n$ to the columns. The
+active slacks at each chosen vertex give global affine coordinates.
+The remaining inequalities have positive right-hand sides at the
+origin and can be divided by those constants. For an absent label
+supply $0\le1$. The resulting description is \eqref{eq:PQ}, possibly
+with signed entries. On every nonzero nonnegative ray the maximum
+payoff is positive, since otherwise the entire ray would be feasible.
+Consequently each mixed strategy can still be scaled to the payoff
+boundary. Simplicity bounds the number of tight constraints there.
+Subtracting the number of zero coordinates proves nondegeneracy
+against \emph{every} strategy. Normalization works as before.
+
+Finally, translate interior points to the origins and take polars.
+A vertex now represents a label and a facet represents a complete set
+of labels at a simple vertex. An absent label may be placed at a
+strictly interior point. Perturb all points slightly into general
+affine position. Each old simplicial facet remains a facet by strict
+support at every other point. Each of its ridges still has two old
+incident facets. Connectivity of the facet adjacency graph therefore
+excludes any additional facet. Taking polars and using the preceding
+coordinate construction finishes the proof.
+\end{proof}
+
+Denote the polars by $K,L$, and their sets of facets by
+$\Fac(K),\Fac(L)$. Unless stated otherwise the same letters denote
+matrices of homogeneous row coordinates, with a column of ones.
+For $F\subseteq\Omega$ write $F^c=\Omega\setm F$. Set
+\[
+ \Pos=\{F:F^c\in\Fac(L)\},\qquad
+ \Sel=\Fac(K)\cap\Pos,\qquad N=|\Sel|.
+\]
+We call the members of $\Sel$ \emph{selected} facets. Facets of $K$
+outside $\Sel$ are \emph{omitted}. A \emph{missing} set of vertices
+is a nonface. This distinction matters when $K$ changes by deletion.
+The artificial pair belongs to $\Sel$ on the same footing as every
+other pair.
+
+\subsection{A Gale test and its inverse}
+
+A Gale transform reduces the dimension of the second test when $d$
+is fixed and $n$ grows. We give both directions of the test, since
+the inverse will provide explicit matrices. Brackets denote a
+determinant of rows in the indicated order. We start positions in
+an ordered list at zero. An empty determinant is one.
+
+\begin{proposition}\label{prop:gale}
+Take $d,n\ge2$ and the configurations of Lemma~\ref{lem:polar}. Let
+the columns of $G$ form a basis of $\ker L^\top$. Then $G$ has
+$d-1$ columns and every $d-1$ rows are independent. For an ordered
+$d$-set $F=(i_0,\ldots,i_{d-1})$ the tests are
+\begin{align}
+ F\in\Fac(K)&\quad\Longleftrightarrow\quad
+       [F,j]_K\quad(j\notin F)\ \text{have a common strict sign},
+           \label{eq:Ktest}\\
+ F\in\Pos&\quad\Longleftrightarrow\quad
+       (-1)^r[F\setm i_r]_G\quad(0\le r<d)\
+                        \text{have a common strict sign}.\label{eq:Gtest}
+\end{align}
+Here $F\setm i_r$ retains the order of the other entries.
+Conversely, let $K,G$ be any two real row tables on $\Omega$ with
+$d+1,d-1$ columns, respectively, in which all maximal minors are
+nonzero. If $N$ sets pass both tests and $N>0$, these tests give
+a nondegenerate $d\times n$ game with precisely $N-1$ equilibria.
+Rational tables give rational payoffs.
+\end{proposition}
+
+\begin{proof}
+If some $d-1$ rows of $G$ were singular, a nonzero vector $Gv$
+could vanish there. Its support would have size at most $n+1$,
+contradicting independence of the corresponding rows of $L$.
+The first test is strict support. By
+$\im L=\ker G^\top$, strict support of $F^c$ is equivalent to a
+vector $z$ positive exactly on $F$, zero elsewhere, with
+$\sum z_i g_i=0$, where $g_i$ is row $i$ of $G$.
+The displayed alternating minors generate the dependence on $F$.
+This explains the second test. We also call its solutions
+\emph{positive circuits}.
+
+For the inverse choose one set $I$ passing both tests, put $J=I^c$
+and fix $j_0\in J$. Write $k_i$ for row $i$ of $K$. Solve
+\[
+ k_j=\sum_{i\in I}c_{ij}k_i+h_j k_{j_0},\qquad
+ \sum_{i\in I} w_i g_i=0,\qquad
+ g_j=\sum_{i\in I} a_{ij}g_i\qquad (j\in J).
+\]
+The first expansion is unique and $h_j>0$ by \eqref{eq:Ktest}.
+Choose $w_i>0$ and use any solution for each last expansion. Take
+\begin{equation}\label{eq:payoffinverse}
+                 A_{ij}=a_{ij}/w_i,\qquad B_{ij}=-c_{ij}/h_j .
+\end{equation}
+For a row strategy $x$ let $v=\max_j(B^\top x)_j$. Define a
+linear functional $b$ on the basis $k_I,k_{j_0}$ by $b(k_i)=x_i$
+and $b(k_{j_0})=v$. Then
+\[
+                   b(k_j)=h_j\bigl(v-(B^\top x)_j\bigr).
+\]
+If a strategy with support of size $s$ had more than $s$ best
+responses, $b$ would vanish on at least $d+1$ independent rows.
+Similarly for a column strategy $y$ let $u=\max_i(Ay)_i$ and set
+\[
+              z_j=y_j,\qquad z_i=w_i\bigl(u-(Ay)_i\bigr)
+                           \quad(i\in I,\ j\in J).
+\]
+This is a nonnegative dependence on $G$. Too many best responses
+would give support of size at most $d-1$. These contradictions prove
+nondegeneracy.
+
+At equilibrium the support sizes are equal and each support is
+the full set of best responses. Thus the zero set of $b$ on $K$
+and the positive support of $z$ agree. They consist of the unused
+rows and the used columns. Conversely, for a set $F\ne I$ passing
+both tests, take the corresponding functional $b$ nonnegative on
+the rows and the corresponding $z\ge0$. Normalize by
+$\sum_{i\in I} b(k_i)=1$ and $\sum_{j\in J} z_j=1$, respectively.
+The denominators are positive because $|F|=|I|$ and $F\ne I$.
+Set $x_i=b(k_i)$ and $y_j=z_j$. The expansion in $K$ gives the
+required comparison of column payoffs, with equality on the used
+columns. Since
+$\sum_{i\in I}(z_i+w_i(Ay)_i)g_i=0$, uniqueness of the dependence
+on $I$ makes $z_i/w_i+(Ay)_i$ constant in $i$. This gives the row
+comparisons. Both normalized objects are unique. The excluded $I$
+is the artificial pair. All the operations admit rational solutions
+for rational inputs.
+\end{proof}
+
+Positive entries can be obtained by translation. A useful extra freedom
+for managing the size of the examples is a separate positive scale
+for each column of $A$ and for each row of $B$. Scaling column $j$
+of $A$ by $s_j>0$ corresponds to replacing $y_j$ by a quantity
+proportional to $y_j/s_j$, with a common renormalization. This
+preserves support and all best-response comparisons under the
+resulting bijection. The argument for $B$ is the transpose. Adding a
+constant within one column of $A$ or one row of $B$ also preserves
+the game in this sense.
+\subsection{Signs, links and the two index classes}
+
+Orient the simplicial boundary of $K$ coherently. Let $\theta(F)$
+be the sign comparing an ordering of a facet with its orientation.
+For \emph{every} facet define
+\begin{equation}\label{eq:signed}
+  s_F(i_r)=\theta(F)(-1)^r\sgn [F\setm i_r]_G .
+\end{equation}
+Changing the ordering leaves this sign unchanged at each label.
+A selected facet has constant sign, called its color. The next
+lemma recovers the index information used in the stable-set
+bound~\cite{ITvS}, in a form that also keeps the signs on the
+omitted facets.
+
+\begin{lemma}\label{lem:color}
+The selected facets form two equally large stable sets in the facet
+adjacency graph of $K$. Here a stable set contains no adjacent
+vertices of the graph, and two facets are adjacent when they share a
+ridge. In particular $N$ is even.
+
+For a face with vertex set $T$ take its link and replace each remaining
+row $g_j$ by its image in $\R^{d-1}/\langle g_i:i\in T\rangle$.
+If $d-|T|\ge2$, the same assertions hold on this link. The signs of
+the positions outside $T$ in each facet through $T$ are preserved
+up to a single common factor $\pm1$ for the whole link. Selections
+through $T$ are retained. New selections may occur.
+\end{lemma}
+
+\begin{proof}
+Across a ridge the two induced boundary orientations are opposite.
+Using the same determinant on the ridge in \eqref{eq:signed} gives
+opposite signs at the two positions removed. This proves stability.
+
+Map the boundary of $K$ affinely on each simplex to $\R^{d-1}$ by
+sending its vertices to the corresponding rows of $G$. Perturb these
+rows if necessary so that every facet maps to a full-dimensional
+simplex. The finitely many nonzero maximal minors keep their signs.
+No image of a ridge contains the origin. The simplices whose interiors
+cover the origin are precisely those of the selected facets. Append a
+column of ones to the images of their vertices and expand along that
+column. All terms have the same sign, so the local orientation at
+zero equals the color, up to one global factor.
+
+The signed covering number is zero. Indeed, follow a generic ray from
+zero to infinity. It avoids the images of faces of codimension at
+least two. On crossing the image of a ridge, the changes from its two
+incident facets cancel by their opposite induced orientations. This
+also holds if several changes occur at once, by summing the oriented
+boundaries. Beyond the compact image the count is zero. It follows
+that each color has size $N/2$, even if the induced graph is
+disconnected.
+
+In the link, the remaining rows are in general linear position in
+the quotient. Order $T$ first in every incident facet and give the
+link the induced orientation. A determinant on the quotient is the
+old determinant with the rows of $T$ prefixed, up to a nonzero
+factor fixed by the choice of quotient coordinates. The change in
+the cofactor position contributes $(-1)^{|T|}$ everywhere. This
+proves the sign assertion. Positive dependence survives projection,
+and the preceding signed covering argument applies to the entire
+link, which is again a simplicial sphere.
+\end{proof}
+
+If $d=1$ or $n=1$, nondegeneracy gives a unique equilibrium, so that
+$E=2$. In higher dimensions the link lemma shows, for example, how
+to use an upper bound $2k$ on the number of positive facets of a
+vertex figure. Each \emph{individual} color in the original game uses
+that vertex at most $k$ times. Restricting the original colors to
+that vertex need not give equal numbers.
+
+Rechoosing the artificial pair and passing to a smaller game have
+precedents in \cite[Lemma~4 and Theorem~4]{ITvS}. We spell
+out the deletion in the polar coordinates used here so that the
+same configurations can later be tested for a lift. Summing the
+resulting inequalities over \emph{all} labels gives a bound for
+the extremal function.
+
+\begin{lemma}[Projection]\label{lem:dimension}
+For $d\ge2$,
+\[
+                  d E(d,n)\le(d+n)E(d-1,n).
+\]
+More generally, for disjoint sets of labels $I,J$ with $|I|<d$,
+$|J|<n$, the number of pairs satisfying $I\subseteq F$ and
+$J\subseteq F^c$ is at most $E(d-|I|,n-|J|)$.
+\end{lemma}
+
+\begin{proof}
+Fix $i$ on the first side and let $d_i=|\{F\in\Sel:i\in F\}|$.
+The inequality $d_i\le E(d-1,n)$ is immediate for $d_i\le1$.
+Otherwise take the vertex figure $K_i$ at $i$. Its facets correspond
+to the facets through $i$, with $i$ removed, and its vertex labels
+are the neighbors of $i$. In the simple description this takes a
+facet of $P$. Its own facets inherit a unique second label because
+a ridge has two incident facets and an intersection of two faces
+is a single face when nonempty.
+
+On the other side first arrange general affine position as in
+Lemma~\ref{lem:polar}. Delete the labeled point $i$ of $L$ and
+take the convex hull $L_{-i}$ of all remaining labeled points,
+including the interior representatives of absent labels. A previously
+interior point may thereby become a vertex. Every
+facet of $L$ avoiding $i$ is still strictly supported. At least
+two distinct such facets occur, since the $d_i$ complementary sets
+are distinct. Their union has at least $n+1$ vertices, so the new
+hull has dimension $n$ and is simplicial. If $i$ was absent, simply
+use $L$. The case $n=1$ is already trivial.
+
+We now have $d_i$ surviving complementary pairs on $m-1$ labels.
+Use \emph{one of these} as the new pair of origins. By
+Lemma~\ref{lem:polar} the new game is nondegenerate and has at least
+$d_i$ pairs. This accounts for the artificial pair even if the
+old pair of origins was lost. Since every old pair uses exactly $d$
+first-side labels,
+\[
+              dN=\sum_{i\in\Omega} d_i\le(d+n)E(d-1,n).
+\]
+Take a game attaining the maximum. To fix several labels apply the
+same operation on the specified sides successively. The designated
+subfamily can be tracked with all its remaining labels unchanged.
+If at any stage it has at most one member, the asserted bound
+already holds.
+\end{proof}
+
+Quotienting $G$ by $g_i$ implements deletion on the other side.
+Indeed the dependences of the remaining rows of $L$ extend by a
+zero at $i$, so they correspond to vectors in the domain of $G$
+annihilated by $g_i$. This observation connects the sign calculation
+with the geometric operation even when a label is absent on one side.
+
+\begin{lemma}[Capacity of a label set]\label{lem:capacity}
+Every $(d+1)$-set $W\subseteq\Omega$ contains either zero or two
+members of $\Pos$. In particular at most two facets of $\Sel$ can
+be contained in $W$.
+\end{lemma}
+
+\begin{proof}
+If $W$ contains a member of $\Pos$, then $W^c$ is a set of $n-1$
+labels of a facet of $L$. It is a ridge and belongs to exactly two
+facets. Taking complements proves the assertion. For an interval
+the empty face plays the same role.
+\end{proof}
+
+Thus each $(d+1)$-set defines a capacity constraint. It is also
+useful to impose a constraint on every odd cycle in the facet graph.
+At least one of its facets must be omitted by Lemma~\ref{lem:color}.
+This is the polygon obstruction of~\cite{ITvS} for a cycle around a
+codimension-two face of the simplicial boundary. The next operation
+produces a whole collection of capacity constraints with controlled
+multiplicities.

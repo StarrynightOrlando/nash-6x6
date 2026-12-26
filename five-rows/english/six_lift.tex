@@ -1,0 +1,563 @@
+\section{Double lifts of neighborly four-polytopes}
+\label{sx:lifts}
+
+A way to obtain large families of neighborly polytopes is to assign
+successively dominant heights to an ordered configuration.  The
+resulting determinant signs depend on the order.  We use a form of
+the double lexicographic lifting construction studied by Gonska and
+Padrol~\cite{GP}.  The coordinates and facet rules below fix the
+particular signs used in our counts.  We will first allow any order
+on a cyclic four-polytope.  Section~\ref{sx:random-section} treats
+orders on arbitrary neighborly four-polytopes.
+
+\subsection{A realization and its layers}
+
+Let $M=n+4$ and $m=M+2$, and let $H$ be a neighborly four-polytope
+on $M$ vertices in general affine position.  Thus every pair of
+vertices is an edge.  Order the vertices and label them $1,\ldots,M$
+in this order.  Write $h_i$ for their homogeneous rows with first
+coordinate one.  For an integer $C>M$ and sufficiently small
+$\varepsilon>0$ take the following seven-coordinate rows
+\begin{equation}\label{sx:coordinates}
+ \begin{aligned}
+ k_i&=(h_i,\varepsilon^{-i},
+                -\varepsilon^{-i}+\varepsilon^{C-2i})
+                     &&(1\le i\le M),\\
+ k_{M+1}&=e_6,\qquad k_m=e_7 .
+ \end{aligned}
+\end{equation}
+The sum of coordinates one, six and seven is positive on all rows.
+Normalize by that sum to obtain affine points.
+
+\begin{lemma}\label{sx:layers}
+For seven rows in increasing label order the sign of their determinant
+is the sign of the five-row determinant of $H$ on the earliest five.
+The resulting polytope $K$ is three-neighborly.
+Let $H_j$ stand for the hull of the first $j$ points of $H$ and
+also for its facet family.  For $6\le j\le M$ put
+\[
+ \begin{aligned}
+ A_j&=\{R\cup\{j,j+1\}:R\in H_{j-1}\cap H_j\},\\
+ B_j&=\{R\cup\{j,m\}:R\in H_{j-1}\setm H_j\}.
+ \end{aligned}
+\]
+The facets of $K$ are these disjoint layers, the initial layers
+$A_5=\{\{1,2,3,4,5,6\}\}$ and $B_5=\{\{1,2,3,4,5,m\}\}$, and the
+last layer
+\[
+ C_0=\{R\cup\{M+1,m\}:R\in H_M\}.
+\]
+Their sizes are $|A_j|=\binom{j-3}{2}$ and $|B_j|=j-4$ for
+$5\le j\le M$, and $|C_0|=M(M-3)/2$.
+\end{lemma}
+
+\begin{proof}
+When both unit rows occur, expand along them.  For just one unit
+row the remaining lift coordinate is dominated by the latest old
+point.  For $e_6$ the expansion sign cancels the minus sign of the
+last coordinate.  When neither unit row occurs, add column six to
+column seven.  The leading term uses the next-to-last point for
+column six and the last point for column seven, uniquely maximizing
+the weighted sum of indices with weights one and two.  All finitely
+many determinants have the stated signs for one sufficiently small
+$\varepsilon$.
+
+On eight rows the alternating cofactors of the first six positions
+have the signs of the dependence among the first six points of $H$.
+There are three of each sign by neighborliness in four dimensions.
+The last two cofactors have opposite signs.  Thus every circuit,
+meaning a minimal affine dependence, has four terms of each sign.
+This implies three-neighborliness.  Indeed if a set of at most
+three points failed to form a face, project its affine span to the
+origin.  A minimal positive dependence of the projected remaining
+points would lift to a circuit with a side contained in the given
+set.  General position excludes a smaller circuit.
+
+Write a six-set as $R\cup\{j,v\}$ with $j<v$ its two largest labels.
+For $j\le M$, an outside point strictly between $j$ and $v$ gives
+the opposite supporting sign from one after $v$, by the determinant
+rule just proved.  Hence $v=j+1$ or $v=m$.  If $j\ge6$, testing the
+earlier outside points requires $R$ to be a facet of $H_{j-1}$.
+Comparing their sign with that at the later outside points requires
+that $R$ survive the insertion of $j$ for $v=j+1$, or disappear
+for $v=m$.  In detail, the ordered determinant with an earlier
+outside point $x$ appended has sign $[R,x]_H$ since $x$ passes two
+larger labels.  The later test gives $[R,j]_H$ for $v=j+1$ and its
+negative for $v=m$.  At $j=5$ there are no earlier tests.  At
+$j=M+1$ only the supporting test in $H_M$ remains.
+
+Each $H_j$ is neighborly, with $j(j-3)/2$ facets and $2j-6$ facets
+through $j$, the latter by the triangular sphere of its vertex
+figure.  This gives the layer sizes.  As also follows from
+\eqref{sx:facets}, $F=U=N_\star+mn/2$.
+\end{proof}
+
+\paragraph{Birth and disappearance of a tetrahedron.}
+We spell out the neighbor rules common to both counting arguments.
+A tetrahedron on old labels can be lost only once, since adding
+points preserves a failed supporting test.  For $R\in H_j$
+let $r=\max R$.  If $r\ge6$, the triangle $R\setm\{r\}$ had
+two completions in $H_{r-1}$.  Exactly one disappeared when $r$
+was inserted, by the separating ridge description in
+Lemma~\ref{lem:patch}.  Denote its completing label by $p(R)$.
+Then $R\cup\{p(R),m\}$ is in $B_r$.  When $r=5$ use the unique
+member of $\{1,2,3,4\}\setm R$ for $p(R)$, and when $r=4$ put
+$p(R)=5$.  These conventions give $B_5$.  In a facet from $B_j$,
+$R$ still belongs to $H_{j-1}$ and no longer belongs to $H_j$,
+so its birth is traced back from $H_{j-1}$.
+
+For $j\ge6$ and $R\in H_{j-1}$ define $y_j(R)$ as follows.
+If $j-1\notin R$, put $y_j(R)=j-1$.  Otherwise take the other
+completion across $R\setm\{j-1\}$ in $H_{j-1}$.  Thus
+$R\cup\{j,y_j(R)\}\in A_{j-1}$.  For $j\ge7$,
+$y_j(R)\ne p(R)$.  If $r<j-1$ the first label is later.
+If $r=j-1$ these are the surviving and disappearing completions
+at birth.  We use the same rule for $y_{M+1}(R)$ with $R\in H_M$.
+
+A neighbor across the ridge obtained by deleting a label will be
+described by the label it adds.  For $A_j$ and $B_j$ a future
+label means one greater than $j$.
+\begin{itemize}
+\item In $A_j$, deleting $j+1$ adds $y_j(R)$.  Deleting $j$ adds
+$j+2$ or $m$ according as $R$ survives or disappears at the next
+insertion, with $m$ used at the final step.  Deleting a member of
+$R$ follows the corresponding neighbor of $R$ in $H_j$ if that
+neighbor adds a label different from $j$.  When it adds $j$,
+the resulting tetrahedron instead determines a future label by
+the same survival test.
+\item In $B_j$, deleting $j$ adds $p(R)$ and deleting $m$ adds
+$y_j(R)$.  At a triangle of $R$ shared with another tetrahedron
+lost at step $j$, the neighbor stays in $B_j$.  At a triangle on
+the boundary of the lost patch, joining the triangle to $j$ gives
+a new tetrahedron of $H_j$.  Its first later disappearance, or
+$M+1$ if it survives to the end, is the label added by the
+six-dimensional neighbor.
+\item In $C_0$, the four replacements in $R$ are those in $H_M$.
+The other two labels added are $p(R)$ and $y_{M+1}(R)$.
+\end{itemize}
+Each assertion follows by substituting the specified set into
+Lemma~\ref{sx:layers}.  It shares the required ridge and the other
+facet through a ridge is unique.
+
+\subsection{Every order on a cyclic four-polytope}
+\label{sx:cyclic-section}
+
+Give the old labels any circular order and realize $H$ by the
+four-dimensional moment curve in that order, with any cut.
+Moving the cut cyclically permutes each five-row determinant,
+which preserves its sign.  Earlier and later still refer to
+the numerical labels.  In the circle of $H_j$ let $\ell_j$ be
+the shorter distance from $j$ to $j-1$, with distance one for
+neighbors.  A peak is a label greater than six that is larger
+than both neighbors in the final circle.  Let $J$ be the set
+of peaks and $s=|J|$.  Define
+\[
+ \rho=\sum_{j=13}^M(j-12)\mathbf1_{\{\ell_j\ge3\}},
+ \qquad \eta=\max\{0,(s-1)(s-4)/2\}.
+\]
+
+\begin{theorem}\label{sx:cyclic}
+If the first polar has the facet family in Lemma~\ref{sx:layers}
+for a cyclic four-polytope in any order, with any second polar,
+then
+\[
+ N\le N_\star-2\left\lfloor\frac{\rho+\eta}{4}\right\rfloor .
+\]
+Equality $N=N_\star$ requires $s\le5$ and $\ell_j\le2$ at every
+step $j\ge16$.
+\end{theorem}
+
+We prove $Q\ge mn$ and $Q-\alpha\ge mn-3+\rho+\eta$.
+Lemma~\ref{sx:charge} then proves the theorem since $N$ and
+$N_\star$ are even.  The natural order gives the cyclic
+six-polytope by the determinant rule.  For $M=10$ the circular
+order $(1,3,5,7,9,2,4,6,8,10)$ gives $Q=83$, whereas the natural
+order gives $72$.  These numbers follow from the count below and
+distinguish the two facet families.
+
+\subsection{Counting demands by the two largest labels}
+
+By the moment-curve supporting test, the facets of $H_j$ are
+unions of two disjoint circular edges.  Indeed the quartic with
+roots at the four labels must have constant sign on the other
+parameters.  The decomposition into edges is unique for $j\ge5$.
+When $j$ is inserted, the tetrahedra of $H_{j-1}$ that disappear
+are exactly those using the cut edge in their decomposition.
+
+Write a seven-set $W$ as $E\cup\{v,w\}$ with $v<w$ its two largest
+labels.  First count the facets obtained by dropping a member of
+the five-set $E$.  These all come from a single layer.  The only
+possible additional facets come from dropping $v$ or $w$, so a
+group with none of the first kind contributes no demand.
+In $A_v$ the choices are two disjoint edges in a path on $v-1$
+points.  Among five points one can omit a point and get such a
+pair in at most three ways, with three precisely for five
+consecutive points.  This follows by splitting the five into
+consecutive runs, all of which except the one shortened must be
+even.  The same argument applies to $C_0$ on a circle of $M>5$
+points.  In $B_v$ the cut edge is fixed and there are at most two
+choices.  Thus the demand before adding the earlier facets is
+\begin{equation}\label{sx:within}
+ \sum_{v=6}^M(v-5)+M=\frac{n(n-1)}2+n+4 .
+\end{equation}
+
+Put $j=\max E$ and $R=E\setm\{j\}$.  For $j\ge6$ at most one
+earlier facet is present in any such group.  An $A_j$ facet requires
+$v=j+1$ and a surviving $R$, a $B_j$ facet requires $w=m$ and a
+disappearing $R$.  The extra demand is one precisely when at least
+two of the first kind are present.  We count each earlier layer
+separately, allowing one $B_j$ facet to be tested at several later
+values of $v$.
+
+\paragraph{Contribution from $A_j$.}
+Write the circle of $H_j$ as $(j,x_1,\ldots,x_w)$, now using
+$w=j-1$ locally.  Here $R$ consists of two disjoint edges on
+the path $x_1,\ldots,x_w$.  The set $E$ contains an additional
+tetrahedron of $H_j$ precisely when $R$ touches an endpoint.
+There are $2(j-4)-1$ such $R$.  Three give three tetrahedra in
+$E$, namely the choice touching both ends and the four consecutive
+points at either end.  All others give two.
+
+For $j<M$ the tetrahedra in $E$ split between $A_{j+1}$ and
+$B_{j+1}$ at the next insertion.  For three tetrahedra exactly
+one part has at least two.  For two at the left end, the pair is
+\[
+ \{x_1,x_2,x_h,x_{h+1}\},\quad
+ \{j,x_1,x_h,x_{h+1}\},\qquad 4\le h\le w-2 .
+\]
+They separate just when the next cut is $(j,x_1)$ or $(x_1,x_2)$.
+The reverse description holds at the right end.  The two pairs of
+cuts are disjoint and each affects $j-6$ choices.  The contribution
+from $A_j$ is therefore
+\[
+ j-3+(j-6)\mathbf1_{\{\ell_{j+1}\ge3\}}\quad(j<M).
+\]
+At $j=M$ the tetrahedra all pass to $C_0$, giving $2n-1$.
+
+\paragraph{Contribution from $B_j$.}
+For each current gap $(x,y)$ denote its first future insertion
+label by $d(x,y)$, using $\infty$ if the gap is never cut.
+A tetrahedron disappears at the earlier of the dates for its two
+edges.  This date, with $\infty$ meaning $C_0$, specifies the
+one future layer $B_v$ or $C_0$ where it occurs with $m$.
+
+Now $R=\{x_w,x_1,x_h,x_{h+1}\}$ with $2\le h\le w-2$.  At the
+interior positions $3\le h\le w-3$ there are just two tetrahedra
+of $H_j$ in $E$, replacing the cut edge by $(j,x_1)$ or by
+$(x_w,j)$.  Their dates coincide exactly when this position adds
+a unit of demand.  Denote the number of such positions by $I_j$.
+Thus $0\le I_j\le j-6$, and $I_j=j-6$ if $j$ is a peak because
+neither gap incident to $j$ is subsequently cut.
+
+At $h=2$ there is also the tetrahedron $\{x_w,j,x_1,x_2\}$.
+Abbreviate the dates by
+\[
+ L=d(j,x_1),\qquad R'=d(x_w,j),\qquad
+ P=d(x_1,x_2),\qquad T=d(x_2,x_3).
+\]
+The three disappearance dates are
+\begin{equation}\label{sx:dates}
+ \min(R',T),\qquad \min(L,T),\qquad \min(R',P).
+\end{equation}
+They contribute one unless they are all distinct.  Use reversed
+order for the other endpoint.  Write $\delta_j$ for the number
+of the two endpoints giving no unit.  The contribution of $B_j$
+is $2-\delta_j+I_j$, which at $j=M$ equals $n$.
+
+\paragraph{The initial five labels.}
+For $E=\{1,2,3,4,5\}$, the group with $(v,w)=(6,7)$ has three
+facets in its layer and one earlier facet.  The group $(6,m)$
+has two in its layer and two earlier ones.  The extra demands
+are one and two respectively.  For the remaining occurrences of
+$B_5$, write $H_6=(6,x_1,\ldots,x_5)$ and let $a,b,c,d$ be the
+first insertion dates of the four consecutive gaps along the
+path $x_1,\ldots,x_5$.  The three surviving tetrahedra on the
+initial five labels have dates
+\[
+ \min(a,c),\qquad\min(a,d),\qquad\min(b,d).
+\]
+Let $\delta_5$ be one if they are pairwise distinct and zero
+otherwise.  These later occurrences add $1-\delta_5$.
+The initial contribution is thus $4-\delta_5$.
+
+\paragraph{A nonnegative expansion.}
+Put $D_j=(j-7)\mathbf1_{\{\ell_j\ge3\}}$ for $7\le j\le M$.
+Adding the three contributions to \eqref{sx:within} gives
+\begin{equation}\label{sx:rawQ}
+ Q-mn=\sum_{j=7}^M D_j+
+       \sum_{j=6}^{M-1}(I_j-\delta_j)-\delta_5 .
+\end{equation}
+For $6\le j<M$ let $r_j$ count peaks later than $j$.
+Each gap filled later contains a distinct final peak, its largest
+interior label.  Hence at most $r_j$ current gaps will be filled.
+
+We have $\delta_j\le r_j-1$.  With one filled gap the list
+\eqref{sx:dates} has a repeated entry at both ends.  With two
+filled gaps one cannot lose both endpoints.  If neither incident
+gap of $j$ is filled the first two dates agree.  If both are
+filled the first and third agree.  If precisely one is filled,
+a loss at the left end requires the second filled gap to be
+one of the two left path gaps in \eqref{sx:dates}.  A loss at the
+right end requires one of two disjoint gaps since $w\ge5$.
+With more gaps the bound follows from $\delta_j\le2$.
+
+Define $\sigma_j=r_j-1-\delta_j$.  In addition,
+$\delta_5\le\sigma_6$.  Indeed, if $\delta_5=1$ at least two of
+$a,b,c,d$ are finite and the earliest of them is $b$ or $c$.
+The first cut anywhere on the six-point circle therefore occurs
+in a gap at 6 or in one of the two middle path gaps.  Formula
+\eqref{sx:dates} gives a repeated entry at at least one end.
+This suffices if $r_6\ge3$.  If $r_6=2$ the two filled gaps are
+both on the path, so $\delta_6=0$.
+
+The label $M$ is a peak, and
+$\sum_{j=6}^{M-1}(r_j-1)=\sum_{k\in J\setm\{M\}}(k-6)$.
+This cancels the terms $I_k$ of the earlier peaks.  Consequently
+\begin{equation}\label{sx:peak}
+ Q-mn=\sum_{j=7}^M D_j+
+     \sum_{\substack{6\le j<M\\j\notin J}} I_j+\Sigma,\qquad
+ \Sigma=\sum_{j=6}^{M-1}\sigma_j-\delta_5
+               \ \ge\ \binom{s-1}{2}.
+\end{equation}
+For the inequality, $\sigma_6$ covers $\delta_5$, and each earlier
+peak has $\delta_j=0$ since its incident gaps persist.  Summing
+$r_j-1$ on those peaks gives the binomial coefficient.  In
+particular $Q\ge mn$.
+
+\subsection{Bounding triple overlaps in the cyclic lift}
+
+Fix a pairwise nonadjacent family of triple overlaps and let
+$a_j,b_j,c_0$ count its members in $A_j,B_j,C_0$, respectively.
+We compare their cost with the terms of \eqref{sx:peak}.
+In the following local descriptions, a position $h$ in a list
+$x_1,\ldots,x_w$ denotes the label $x_h$.
+
+\paragraph{Four-dimensional replacements.}
+For a tetrahedron on a circle with at least seven points, consider
+the four labels added by crossing its triangles.  If its four
+points are consecutive, the two extensions on either side occur
+twice each.  If there are two nonempty gaps between its two edges,
+a gap of length one supplies its point twice, while a gap of
+length at least two supplies its two ends once each.  These rules
+follow by completing the two edges after each deletion.  Thus
+multiplicities $2,1,1$ require the local pattern $1,2,4,5$, with
+the repeated addition at position 3.  The single additions are
+just before and just after the pattern, arising on deleting
+positions 2 and 4 respectively.  A six-point circle gives only
+two equal pairs of additions.
+
+\paragraph{The layers $A_j$.}
+For $R\cup\{j,j+1\}\in A_j$ let $d_R$ count occurrences of $j$
+among the four replacements of $R$ in $H_j$.  The rules following
+Lemma~\ref{sx:layers} give $1+d_R$ future labels among the six
+replacements in $K$.  For a triple overlap the number must be
+even, so $d_R=1$.  The corresponding tetrahedron and $R$ have
+to share their fate at the next insertion.  Among the three
+remaining old replacements there must be a repeated pair and the
+single label $y_j(R)$.  Thus for $j\ge7$, in a suitable direction
+of $(j,x_1,\ldots,x_w)$ with $w=j-1$, the only possibility is
+\begin{equation}\label{sx:apattern}
+ R=\{x_1,x_2,x_4,x_5\},\qquad y_j(R)=x_6 .
+\end{equation}
+The next insertion cannot cut $(j,x_1)$ or $(x_1,x_2)$, since that
+would separate the future labels.  For $j\ge8$ the label $j-1$
+must be $x_4$ or $x_6$.  Indeed, if it lies in $R$, replacing
+it by $x_6$ must still give two disjoint edges on the circle
+of $H_{j-1}$, which requires deleting $x_4$.  At $j=7$
+deleting $x_2$ is also possible.  The admissible positions
+$2,4,6$ at $j=7$ and their reversals are disjoint.  Hence $a_7\le1$.
+The set $A_5$ has only two distinct additions, 7 and $m$, and
+the six-point circle excludes $A_6$.
+
+There are at most two candidates at each later step.  At $j=9$
+the allowed positions in opposite directions are disjoint, so
+$a_9\le1$.  In particular,
+\begin{equation}\label{sx:abounds}
+ \begin{aligned}
+ a_j&\le D_j &&(j\ge9),\\
+ a_j&=0 &&(j\ge9,\ \ell_j\le2),\\
+ a_j&=0 &&(j\ge10,\ \ell_j=3).
+ \end{aligned}
+\end{equation}
+
+We also need $a_7+a_8\le1+D_8$.  When $\ell_8$ is 1 or 3 there is
+no eighth-layer candidate.  Otherwise write $H_7$ in the order
+$(7,x_1,\ldots,x_6)$.  If the eighth insertion cuts $(x_1,x_2)$,
+only the reverse candidate in layer seven can occur, on
+$\{x_2,x_3,x_5,x_6\}$.  The unique eighth-layer candidate uses
+the same four labels, so the two six-dimensional facets share
+five labels and cannot both be chosen.  The other side is
+symmetric.  If the cut is $(x_3,x_4)$, the two candidates in
+layer eight use $\{x_4,x_5,7,x_1\}$ and $\{x_3,x_2,7,x_6\}$.
+They are adjacent respectively to the forward and reverse
+candidates of layer seven in the lifted polytope.  At most two
+can be taken in total, as allowed by $D_8=1$.
+
+\paragraph{The layers $B_j$.}
+For $R=\{x_1,x_w,x_h,x_{h+1}\}$, the lost tetrahedra of
+$H_{j-1}$ form a path indexed by $2\le h\le w-2$.  Its endpoints
+give three future replacements each and cannot give a triple
+overlap.  Its interior vertices give two future replacements.
+Their dates must agree, so $b_j\le I_j$.  This also excludes
+$B_6$, which has only endpoints.  In $B_5$ at least three
+neighbors add 6, since two old tetrahedra disappear at step six
+and deleting $m$ also adds 6.
+
+At an interior position $3\le h\le w-3$, the two neighbors in
+the path add $x_{h-1},x_{h+2}$.  For $j\ge7$ the other old
+additions $p(R),y_j(R)$ are distinct, so their unordered pair
+must be exactly $\{x_{h-1},x_{h+2}\}$.  Adjacent positions on the
+path cannot both be counted.  In particular $b_7,b_8\le1$.
+
+For the next two restrictions we require $j\ge8$.  If $j-1$
+is an endpoint $x_1$ or $x_w$, the two old additions
+$p(R),y_j(R)$ are $x_2,x_{w-1}$, which cannot be the required
+pair since $w\ge7$.  Otherwise $j-1$ belongs to
+$\{x_h,x_{h+1}\}$ or is $y_j(R)$.  Orient the circle to put $j-1$
+at position $\ell_j$.  The only possible $h$ then lie in
+$\{\ell_j-2,\ell_j-1,\ell_j,\ell_j+1\}$.  We obtain
+\begin{equation}\label{sx:bbounds}
+ b_j\le
+ \begin{cases}
+ 0&(\ell_j=1),\\
+ 1&(\ell_j=2,3),\\
+ 2&(\ell_j\ge4)
+ \end{cases}
+ \qquad (j\ge8).
+\end{equation}
+Moreover, if $j-1=x_2$ and $b_j>0$, then $h=3$ and $p(R)=x_5$.
+If $j-2=x_w$, the insertion of $x_w$ at birth cut
+$(x_{w-1},x_1)$, forcing $p(R)=x_{w-1}$, a contradiction.
+We record this as
+\begin{equation}\label{sx:excluded}
+ j\ge8,\quad j-1=x_2,\quad j-2=x_w
+       \quad\Longrightarrow\quad b_j=0 .
+\end{equation}
+
+\paragraph{The last layer.}
+In $C_0$ the distinct additions $p(R),y_{M+1}(R)$ must be
+the two single additions in a pattern $2,1,1$ in $H_M$.
+If $M\in R$, it must occupy position 2 or 4 in the pattern
+$1,2,4,5$ in order that replacing $M$ give a single addition.
+At birth the disappearing completion would be position 3,
+contrary to the requirement on $p(R)$.  Thus $M\notin R$ and
+$M$ is a single addition.  In a suitable direction the only
+possibility is
+\[
+ H_M=(M,x_1,\ldots,x_w),\qquad
+ R=\{x_1,x_2,x_4,x_5\},\qquad p(R)=x_6 .
+\]
+If $M-1$ is $x_1$ or $x_2$, the addition $p(R)$ at birth is
+$x_w$ or $x_3$ respectively.  Thus $c_0\le2$, and
+$c_0\le1$ if $\ell_M\le2$.
+
+\paragraph{Combining the estimates.}
+First take $M\ge12$.  Set
+$D'_j=D_j-(j-12)_+\mathbf1_{\{\ell_j\ge3\}}$, leaving the sum
+$\rho$ in \eqref{sx:peak} as a surplus.  The bounds above give
+the following estimates.
+\begin{itemize}
+\item If $9\le j<M$ is not a peak, $a_j\le D'_j$ and
+$b_j\le I_j$.
+\item If $9\le j<M$ is a peak, $a_j+b_j-D'_j\le1$.  The upper
+bound is zero for $\ell_j=1$ or for $j\ge11$ with $\ell_j\ge3$.
+Indeed $D'_j=\min\{j-7,5\}$ when $\ell_j\ge3$, and
+\eqref{sx:abounds} and \eqref{sx:bbounds} give the stated bounds,
+including the cases $j=9,10$.
+\item We have $a_M+b_M+c_0-D'_M\le1$ except possibly when
+$\ell_M=2$ and $b_M=c_0=1$, when the bound is two.
+For $\ell_M\ge3$ the three counts are at most two each and
+$D'_M=5$.
+\end{itemize}
+The seventh and eighth $A$ layers cost at most $1+D_8$ together.
+Each of their $B$ layers costs at most one if its index is a peak,
+and otherwise is covered by $I_j$.  Taking a maximum nonadjacent
+family and using \eqref{sx:peak} gives
+\begin{equation}\label{sx:penultimate}
+ \alpha-(Q-mn)\le s+2-\rho-\Sigma,\qquad
+ \Sigma\ge\binom{s-1}{2}.
+\end{equation}
+This implies $\alpha-(Q-mn)\le3-\rho-\eta$ for $s=1$ or $s\ge4$.
+For $s=2,3$ one unit must still be saved.  It suffices to examine
+the exceptional last step above.
+
+Orient the circle with $M-1=x_2$.  This label is itself a peak.
+If $\ell_{M-1}\ne2$, its peak bound already saves a unit.
+Otherwise $M-2=x_4$ or $x_w$, and \eqref{sx:excluded} rules out
+$x_w$ since $b_M=1$.  Thus $M-2=x_4$ is another peak and $s=3$.
+In the final circle $M-3$ must then neighbor a larger label, so
+it occupies $x_1,x_3,x_5$ or $x_w$.  At $x_1$, consider the order
+$(x_2,x_3,x_4,\ldots,x_w,x_1)$ at step $M-1$.
+Equation \eqref{sx:excluded} gives $b_{M-1}=0$.  At $x_3$ or $x_5$
+we have $\ell_{M-2}=1$.  At $x_w$ we have $\ell_{M-2}=3$, so
+$a_{M-2}=0$ and $b_{M-2}\le1$ while $D'_{M-2}\ge3$.  Every case
+saves the required unit.
+
+\paragraph{The initial size $M=10$.}
+We check the two places where the last estimates used larger
+indices.  At the final step $\ell_{10}=3,5$ gives $a_{10}=0$.
+When $\ell_{10}=4$, put $9=x_4$.  The forward candidate for
+$C_0$ has birth addition $x_3$ instead of $x_6$.  The reverse
+one would require birth addition 9, later than every member of
+the tetrahedron.  Hence $c_0=0$, so the final contribution after
+subtracting $D'_{10}$ is again at most one.  The preceding
+argument for \eqref{sx:penultimate} applies.
+
+In the exceptional case $\ell_{10}=2$, put $9=x_2$.
+At $\ell_9=1$ there is the usual saving.  At $\ell_9=3$ we have
+$a_9,b_9\le1$ and $D'_9=2$.  At $\ell_9=4$, the label 8 is $x_6$
+or $x_7$.  In the first position the reverse last-layer candidate
+has largest member 8 in its local position 4, so the gap cut at
+birth joins positions 3 and 5.  Its birth addition is position 3,
+excluding that candidate.  The forward one was already excluded
+by $9=x_2$.  In the second position only the reverse candidate for
+$A_9$ can occur, but the insertion of 10 in $(x_9,x_1)$ cuts the
+first path edge for that direction, separating the two future
+additions.  Thus $a_9=0$.
+
+At $\ell_9=2$ the preceding argument again gives $8=x_4$.
+For the position of 7, the case $x_1$ is covered by
+\eqref{sx:excluded} at step nine.  Positions $x_3,x_5$ give
+$b_8=0$.  At $x_w$ we have $\ell_8=3$ and $a_8=0$, so
+$a_7+a_8\le1$ saves one unit from $1+D_8$.
+
+In every case $\alpha-(Q-mn)\le3-\rho-\eta$, completing the proof
+of Theorem~\ref{sx:cyclic}.
+
+\begin{example}\label{sx:star-example}
+The average number of omissions per star needed for the target
+when $K$ is three-neighborly is $3n$.  A single star can fall below
+this value under the one-sided balanced bipartite condition.
+Use \eqref{sx:coordinates} with $n=6$ and circular order
+$(10,9,8,7,1,2,3,4,5,6)$.  The star at 7 has 56 facets.  In each
+of the following two rows each integer $b$ denotes the set consisting
+of 7 and the five labels $i$ for which bit $i-1$ of $b$ is one.
+Each row is broken over two lines.
+\[
+\begin{array}{c@{\quad}rrrrrrrrrr}
+ X&47&155&182&781&817&902&920&1561&1667&1676\\
+  &1712&2105&2211&2220&2976&3085&3206&3224&3457&3617\\[2pt]
+ Y&62&143&179&775&793&908&944&1549&1585&1670\\
+  &1688&1921&2093&2214&2232&2849&3097&3203&3212&3744
+\end{array}
+\]
+These are forty distinct facets by Lemma~\ref{sx:layers}.  Within
+either row the symmetric difference of any two sets has size at
+least four.  Thus they give two equal independent classes under
+ridge adjacency, satisfy the seven-label capacities, and leave just
+$16<18$ omissions in this star.  The finite checks can also be made
+with \file{proofs/geom/advance/lex_local_obstruction.py}.
+
+There can be no second polar selecting all of these facets.
+Project its Gale rows modulo the rows at $7,2,6,8$ to dimension one.
+General position makes the remaining images nonzero.  The five
+masks $2211,143,179,2214,2232$ require each of
+\[
+ \{1,12\},\quad\{1,3,4\},\quad\{1,5\},\quad
+ \{3,12\},\quad\{4,5,12\}
+\]
+to contain both signs, since positive dependences survive the
+projection after zero terms are removed.  The two-element sets
+force 1 and 3 to have one sign and 5 and 12 the other.  The
+three-element sets then require opposite signs at 4.
+\end{example}

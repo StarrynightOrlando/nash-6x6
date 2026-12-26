@@ -1,0 +1,9 @@
+/work/*
+!/work/d15/
+/logs/kernel/
+/english/main.aux
+/english/main.out
+/english/main.toc
+/english/main.log
+/english/main.pdf
+/english/main.xdv

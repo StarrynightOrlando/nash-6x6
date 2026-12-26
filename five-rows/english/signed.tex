@@ -1,0 +1,572 @@
+\section{Recovering signed facets from omissions}\label{app:signed}
+
+There is a complementary use of the signed record. Instead of
+inferring a few local incidences from it, we can recover the sums
+of the signs over entire families of facets. This gives an exact
+reconstruction once sufficiently many vertex stars are known.
+It also gives a rank obstruction. We prove both facts in arbitrary
+dimension and evaluate the ranks on the family of
+Theorem~\ref{thm:seven}.
+
+\subsection{Signed sums and complementary label sets}
+
+Keep the signs $s_F(i)$ of \eqref{eq:signed} in dimension $d$.
+For each $d$-set $F$ that is a facet, choose a most frequent sign
+$z_F$ on its positions, breaking a tie in either way. Put
+$z_F=0$ on every nonfacet and
+$B_F=\{i\in F:s_F(i)\ne z_F\}$ on facets.
+A selected facet has $B_F=\varnothing$. For every $(d-1)$-set $R$
+define
+\[
+        b_R=2\sum_{F\in\Fac(K)}z_F
+                \sum_{i\in B_F}\mathbf1_{\{R=F\setm\{i\}\}} .
+\]
+Only omitted facets enter this expression. In dimension five a
+row of type $(4,1)$ contributes just twice its sign on the four
+effective labels, so $b$ is known even when the minority label
+is unspecified.
+
+\begin{proposition}\label{prop:signed}
+Put $\mu(T)=\sum_{F\supseteq T}z_F$. The numbers $b_R$ determine
+all signed sums of orders at most $d-1$, by
+\begin{equation}\label{sg:marg}
+ \mu(R)=b_R\quad(|R|=d-1),\qquad
+ \mu(T)=\frac1{d-|T|}\sum_{\substack{R\supseteq T\\ |R|=d-1}} b_R
+                              \quad(|T|\le d-1).
+\end{equation}
+If all signed facets meeting $\Omega\setm U$ are known, denote
+the sums restricted to facets contained in $U$ by $\mu_U(T)$.
+They are given by the same formula after the known contributions
+have been subtracted from $b_R$. For every $C\subseteq U$,
+\begin{equation}\label{sg:comp}
+ \sum_{\substack{F\subseteq U\setm C\\|F|=d}}z_F
+     -(-1)^d\sum_{\substack{F\subseteq C\\|F|=d}}z_F
+    =\sum_{\substack{T\subseteq C\\|T|\le d-1}}
+                                 (-1)^{|T|}\mu_U(T).
+\end{equation}
+In particular the unassigned signed facets are uniquely determined
+if $|U|\le 2d-1$.
+\end{proposition}
+
+\begin{proof}
+At a ridge $R$ the two signs at the opposite positions cancel,
+by coherent orientation. On substituting
+$s_F(i)=z_F(1-2\mathbf1_{\{i\in B_F\}})$ this becomes
+$\mu(R)=b_R$. A nonridge contributes zero to both sides. Each
+facet containing $T$ appears in $d-|T|$ of the ridge sums,
+giving \eqref{sg:marg}. For the restricted assertion subtract
+the known terms in the sums over $R$ and apply the same count.
+Now expand the indicator of $F\cap C=\varnothing$ as
+$\sum_{T\subseteq F\cap C}(-1)^{|T|}$. Moving the terms with
+$|T|=d$ to the left gives \eqref{sg:comp}. For $|U|\le2d-1$
+take $C=U\setm F$ for each unknown $d$-set. Its size is at most
+$d-1$, so only $z_F$ remains on the left.
+\end{proof}
+
+For five rows on thirteen labels, four complete signed vertex
+stars leave nine labels, and hence determine all other signed
+facets. With three such stars the formula gives the sum on each
+pair of complementary five-sets. With two such stars, $|U|=11$,
+and \eqref{sg:comp} with $|C|=5$ reads
+\begin{equation}\label{sg:oddgraph}
+ z_C+\sum_{\substack{F\subseteq U\setm C\\ |F|=5}} z_F
+       =\frac1{60}\sum_{\substack{R\subset U\\|R|=4}}
+                  c_{|R\cap C|}\,\mu_U(R),\qquad
+ (c_0,c_1,c_2,c_3,c_4)=(12,-3,2,-3,12).
+\end{equation}
+Indeed $c_i=60\sum_{j=0}^i(-1)^j\binom ij/(5-j)$.
+The sum on the left runs over the neighbors of $C$ in the
+Kneser graph of five-sets of eleven labels. Only the three values
+$0,1,-1$ are possible for each variable. If two different neighbors
+of $C$ are both facets, their intersection is a ridge and
+\eqref{sg:marg} prescribes their signed sum. These are useful
+necessary tests on a partial reconstruction. An assignment that
+passes the linear tests may still lack a polytopal realization.
+
+\subsection{Sums over larger label sets}
+
+A second way of using the same data is to work upwards in set size.
+For $U$ as above put $v=|U|$, $f=\sum_{F\subseteq U}z_F^2$ and
+\[
+ D(W)=\sum_{\substack{F\subseteq W\\|F|=d}}z_F
+ \quad (W\subseteq U),\qquad
+ B_j=\sum_{\substack{T\subseteq U\\ |T|=j}}\mu_U(T)^2
+ \quad (0\le j\le d).
+\]
+In particular $B_d=f$. The next identities allow tests of small
+integer domains for the sums on $(d+1)$-sets. They hold for arbitrary
+real weights on the $d$-sets.
+
+\begin{proposition}\label{sg:norm}
+Suppose $v\ge 2d$. For $d\le r\le v$,
+\begin{equation}\label{sg:normeq}
+    \sum_{\substack{W\subseteq U\\ |W|=r}} D(W)^2
+               =\sum_{j=0}^d \binom{v-2d}{v-r-j} B_j ,
+\end{equation}
+with binomial coefficients outside their range interpreted as zero.
+For each $d$-set $F\subseteq U$,
+\begin{equation}\label{sg:up}
+ \sum_{a\in U\setm F}D(F\cup\{a\})
+        =(v-2d)z_F+\sum_{i\in F}\mu_U(F\setm\{i\}).
+\end{equation}
+In particular the total square on $(d+1)$-sets is
+$(v-2d)f+B_{d-1}$, and if $v>2d$ the individual sums on these
+sets determine all the $z_F$ given the ridge sums.
+\end{proposition}
+
+\begin{proof}
+An ordered pair $F,G$ with $|F\cap G|=h$ contributes its product
+of weights $\binom{v-2d+h}{v-r}$ times on the left of
+\eqref{sg:normeq}. On the right its multiplicity is
+$\sum_j\binom hj\binom{v-2d}{v-r-j}$, the same number by the
+binomial convolution. In \eqref{sg:up} the term $z_F$ occurs
+$v-d$ times on each side. Every other term present occurs once
+on both sides, for a set obtained by replacing a single label.
+\end{proof}
+
+For a full simplicial polytope there is also a version at a single
+vertex. Here $U=\Omega$, $v=m$, and the weights are again signed
+facets. Let $f_i$ count the facets through $i$ and $k_i$ the ridges
+with $|b_R|=2$ for which at least one of the two incident facets
+contains $i$. Then
+\begin{equation}\label{sg:localnorm}
+       \sum_{\substack{|W|=d+1\\i\in W}}D(W)^2
+                        = f+(m-2d-2)f_i+4k_i .
+\end{equation}
+Indeed the diagonal terms give $f+(m-d-1)f_i$. Only adjacent
+facets can contribute an off-diagonal term. There are
+$(d-1)f_i/2$ ridges containing $i$, and another $f_i$ across
+which $i$ is one of the two opposite labels. Each contributes
+$-2$ except for the $k_i$ same-sign adjacencies, which contribute
+$2$ each.
+
+On thirteen labels in dimension five with complete graph, let
+$k$ count all ridges with $|b_R|=2$. The two square sums become
+$270+4k$ and $90+f_i+4k_i$. More can be read off from the
+distribution of the six-set sums. Let $t_3$ count triangles of
+degree three and let $e_4$ count edges whose link has four
+vertices. Then
+\begin{equation}\label{sg:three}
+ t_3-2e_4+\sum_{|W|=6}\left\lfloor\frac{D(W)^2}{4}\right\rfloor
+             = k\le 2u-p ,
+\end{equation}
+where $u$ is the number of omissions and $p$ the number of
+type $(4,1)$. This last identity holds for any number $m\ge 10$
+of vertices with complete graph in general affine position.
+
+\begin{proof}
+Write $a_j$ for the number of six-sets containing exactly $j$ facets.
+Any seven points have an affine circuit with parts of sizes three
+and four, since all vertices and edges are faces. In the coordinates
+of a seventh point in a six-point affine basis, every position
+opposite a facet must be positive. Hence $j\le4$.
+Each triple of facets in a six-set gives a triangle whose link
+already contains a three-cycle, so that cycle is its whole link.
+Conversely the three facets through any triangle of degree three
+give such a triple. Four facets give the whole tetrahedron boundary
+as the link of the common edge, and conversely. Thus
+\[
+       a_3+4a_4=t_3,\quad a_4=e_4,\quad
+       \sum_j j a_j=(m-5)f,\quad
+       \sum_j \binom j2 a_j=5f/2 .
+\]
+The last equation counts adjacent pairs by their union.
+Elimination gives $a_1+a_3=(m-10)f+4t_3-8e_4$.
+These are exactly the six-sets with odd $D(W)$. Subtracting
+their number from the total square sum in \eqref{sg:normeq}
+and dividing by four proves the identity. Each nonzero $b_R$
+requires at least one minority position in the record, proving
+the inequality.
+\end{proof}
+
+\subsection{A signed incidence matrix}
+
+For $2k\le d-1$ take all $k$-sets of $U$ as row indices.
+For each actual facet $F$ contained in $U$ let $v_F$ be the
+zero-one column with entry $\mathbf1_{\{E\subset F\}}$ at a
+$k$-set $E$. Let $A$ have these columns, with $f$ columns in
+total, and put
+\[
+        Q_{E,E'}=\mu_U(E\cup E'),\qquad
+        Q=\sum_{F\subseteq U}z_F v_Fv_F^\top
+                    =A\,\operatorname{diag}(z_F)\,A^\top ,
+\]
+where the sum and diagonal in the last expression use only actual
+facets. All entries of $Q$ are available before the remaining
+facets have been identified.
+
+\begin{proposition}\label{sg:rank}
+If $r=\rank A$ and $s=\rank Q$, then
+\[
+ s\le r,\qquad 2r\le f+s,\qquad
+ \dim(\im A/\im Q)\le\left\lfloor\frac{f-s}{2}\right\rfloor .
+\]
+If $f_+,f_-$ count the two signs and $\nu_+,\nu_-$ are the
+positive and negative indices of inertia of $Q$, then
+\[
+        r-f_-\le\nu_+\le f_+,\qquad r-f_+\le\nu_-\le f_- .
+\]
+\end{proposition}
+
+\begin{proof}
+The first inclusion is $\im Q\subseteq\im A$.
+The quadratic form of $Q$ is the pullback of the diagonal form
+with $f_+$ positive and $f_-$ negative coordinates to the
+$r$-dimensional space $\im A^\top$. The intersection of that
+space with the positive coordinate space has dimension at least
+$r-f_-$. A positive subspace cannot have dimension above $f_+$.
+The negative estimate is identical. Adding the two lower estimates
+gives $s\ge2r-f$. Subtracting $s$ from the resulting upper bound
+on $r$ proves the quotient bound.
+\end{proof}
+
+\subsection{Exact ranks for the seven fixed labels}
+
+The inequality $2r\le f+s$ is sharp on an infinite family with
+both signs present. We give the calculation in detail. It concerns
+the signed matrices of the actual configuration, independently
+of any enumeration of other games.
+
+\begin{theorem}\label{sg:seven}
+Use the two tables of Theorem~\ref{thm:seven}, all $m=n+5$ labels
+and $k=2$. Let $A$ be the incidence matrix of edges against all
+facets of the first polar. Then
+\[
+ \rank A=\binom m2-2m+10,\qquad
+ \rank Q=2m+8,\qquad \nu_+=\nu_-=m+4 .
+\]
+Thus $2\rank A=f+\rank Q$ for every even $n\ge6$.
+\end{theorem}
+
+The proof has two parts. The first uses the first-side facets
+alone, and the second uses the signed omissions.
+
+\subsubsection*{The ordinary incidence rank}
+
+Let the ordered arc positions be $0,\ldots,L$ in this calculation,
+where $L=2t-1$ is odd. Position $i$ means the label $7+i$, distinct
+from the fixed labels $0,\ldots,6$. A fixed part $H$ of a facet
+must pass \eqref{eq:localK}. Here are all such parts with enough
+information to test the arc positions, printed by sign $e$.
+A fixed five-set can be a facet only for $e=+$.
+\begingroup\setlength{\arraycolsep}{4pt}
+\[
+\begin{array}{c|l|l}
+ |H| & e=+ &e=-\\ \hline
+ 1&0,\ 1&\\
+ 2&02,\ 12&03,\ 13\\
+ 3&026,\ 035,\ 056,\ 123,\ 234,\ 246,\ 345,\ 456&012,\ 013\\
+ 4&0126,\ 0134,\ 0146,\ 0345,&0125,\ 0135,\ 0256,\\
+  &0456,\ 1236,\ 1346,\ 2346&1235,\ 2345,\ 2456\\
+ 5&01256,\ 01345,\ 01456,\ 12356,\ 13456,\ 23456&\text{unused}
+\end{array}
+\]
+\endgroup
+On the arc the $+$ case uses disjoint adjacent pairs and, when
+the required number is odd, the last position. The $-$ case
+first uses the first position and applies the $+$ rule to the
+rest. This follows by reading the successive gaps in the parity
+test. These lists can be checked by the fixed determinants of
+\eqref{eq:core}.
+
+We calculate the dimension of $\ker A^\top$. Assign a real
+weight to each edge and require the sum on the ten edges of
+every facet to be zero. For the fixed labels write $\phi(H)$
+for the sum of their mutual weights in a set $H$. Let $u_i$
+be the vector of seven weights from arc position $i$ to the
+fixed labels. Use $g_{ij}=g_{ji}$ for the weight between arc
+positions and $b_i=g_{i,i+1}$. For brevity write $u_i(H)$
+for the sum of the indicated coordinates.
+
+The eight positive-sign triples $H$ give the equations
+\begin{equation}\label{sg:triple}
+          \phi(H)+u_i(H)+u_{i+1}(H)+b_i=0,\qquad 0\le i<L .
+\end{equation}
+The matrix with rows $(\mathbf1_H,1)$ has rank five. Its nullspace
+consists of
+\[
+                 (a,a,b,c,a,b,c,-a-b-c).
+\]
+Indeed substitution verifies the three free directions, and rows
+$026,035,056,123,234$ are independent. Hence the two alternating
+offsets in $u_i(1)-u_i(0)$ have constant sum. That sum must be
+zero. Compare the equations for fixed labels $0$ and $1$ with
+the same two disjoint adjacent pairs. The difference is twice
+this sum, and two disjoint pairs exist even for $L=3$.
+
+We can therefore write
+\begin{equation}\label{sg:u}
+ u_i=(a_i,\ a_i+(-1)^i w,\ b_i',\ c_i,\ a_i+e_i,\
+                                  b_i'+f_i,\ c_i+h_i)
+\end{equation}
+with $e_i,f_i,h_i$ depending only on the parity of $i$.
+To avoid confusion with the edge $b_i$, write $v_i=b_i'$ from
+now on. Set $p_i=v_i+c_i$ and
+\[
+ D_i=a_i+a_{i+1},\quad V_i=v_i+v_{i+1},\quad C_i=c_i+c_{i+1},
+ \quad S_i=V_i+C_i,\quad J_i=V_i-C_i .
+\]
+There is a constant $\eta$ with
+\begin{equation}\label{sg:b}
+                    b_i=-D_i-S_i-\eta .
+\end{equation}
+Conversely the eight equations obtained from \eqref{sg:triple}
+by setting $a_i,v_i,c_i,a_{i+1},v_{i+1},c_{i+1}$ to zero and
+$b_i=-\eta$ guarantee all equations \eqref{sg:triple} under
+\eqref{sg:u} and \eqref{sg:b}.
+
+For $j\notin\{i,i+1\}$ define
+$P_{i,j}=g_{ij}+g_{i+1,j}$. The equations for $0$ with two
+disjoint adjacent pairs become
+\[
+             P_{i,j}+P_{i,j+1}= S_i+S_j+2\eta
+                               \qquad (|i-j|\ge2).
+\]
+Those with $1$ already agree with them. The two-element fixed
+parts give the endpoint conditions
+\[
+ \begin{array}{rlrl}
+  P_{i,L}&=C_i+\eta-r_0 &(0\le i\le L-2),&
+                        r_0=\phi(02)+u_L(02),\\
+  P_{i,0}&=V_i+\eta-l_0 &(1\le i<L),&
+                        l_0=\phi(03)+u_0(03),
+ \end{array}
+\]
+together with the conditions
+$\phi(12)+u_L(12)=r_0$ and $\phi(13)+u_0(13)=l_0$.
+Solving the elementary recursion on each side of $\{i,i+1\}$
+gives
+\begin{equation}\label{sg:P}
+ P_{i,j}=\frac{S_i}{2}+\eta+p_j+(-1)^j
+ \begin{cases}
+  J_i/2+r_0+p_L,&j\ge i+2,\\
+  J_i/2-l_0-p_0,&j<i .
+ \end{cases}
+\end{equation}
+This follows also by direct substitution since $S_j=p_j+p_{j+1}$
+and $L$ is odd.
+
+The only consistency tests needed to recover the nonconsecutive
+edge weights are
+\begin{equation}\label{sg:diag}
+       P_{i,i+2}-b_{i+1}=P_{i+1,i}-b_i,\qquad 0\le i\le L-2 .
+\end{equation}
+Indeed construct $g_{ij}$ for $i<j$ by increasing distance from
+the diagonal using $g_{ij}=P_{i,j}-g_{i+1,j}$. Equation
+\eqref{sg:diag} checks the other expression at distance two.
+At greater distance the identity
+$P_{i,j}+P_{i,j-1}=P_{j-1,i}+P_{j-1,i+1}$ gives it by induction.
+Thus no other restrictions are needed.
+
+Put
+\[
+ \omega=p_0+p_L+l_0+r_0,\qquad
+ D_i^*=\begin{cases}
+        a_i+v_i+2c_i,&i\text{ even},\\
+        a_i+2v_i+c_i,&i\text{ odd}.
+       \end{cases}
+\]
+On substituting \eqref{sg:P} and \eqref{sg:b},
+\eqref{sg:diag} reduces to
+\[
+                      D_i^*-D_{i+2}^*=(-1)^i\omega .
+\]
+The two endpoints give one initial value for each parity, so
+this determines $a_i$ at every interior position once $v_i,c_i$
+are chosen. The weight on the two endpoints is
+\begin{align}
+ g_{0L}
+ &=\sum_{i=0}^{L-2}(-1)^i P_{i,L}+b_{L-1} \notag\\
+ &=-a_0-p_0-a_L-p_L-\eta+(t-1)\omega .\label{sg:ends}
+\end{align}
+In the first line the alternating sum telescopes. In the second
+use $\sum_{i=0}^{L-2}(-1)^i C_i=c_0-c_{L-1}$ and
+$D_{L-1}^*=D_0^*-(t-1)\omega$.
+It remains to count the independent conditions on 35 scalar
+parameters. They are the 21 fixed edge weights, $w$, the two
+values of each of $e_i,f_i,h_i$, the constant $\eta$ and the
+six endpoint values of $a_i,v_i,c_i$. The following fixed
+calculation specifies the small matrices by their rows. Use
+the six positive five-sets of the displayed table, all fourteen
+four-sets, the eight positive triples and the two endpoint
+comparisons, in that order. The resulting 30 linear forms are
+\[
+\begin{array}{ll}
+ \phi(H),&|H|=5,\ e=+,\\
+ \phi(H)+u_L(H),&|H|=4,\ e=+,\\
+ \phi(H)+u_0(H),&|H|=4,\ e=-,\\
+ \phi(H)+u^0_{\rm even}(H)+u^0_{\rm odd}(H)-\eta,&|H|=3,\ e=+,\\
+ \phi(12)+u_L(12)-r_0,\qquad \phi(13)+u_0(13)-l_0.&
+\end{array}
+\]
+Here $u^0$ is given by \eqref{sg:u} with $a_i=v_i=c_i=0$.
+The two negative triples $H=012,013$ add the forms
+\[
+              \phi(H)+u_0(H)+u_L(H)+g_{0L}.
+\]
+The matrix of the first 30 forms has rank 26. With the last
+two forms evaluated at $t=1$ in \eqref{sg:ends} it still has
+rank 26. Appending the single form $\omega$ to the first 30
+instead gives rank 27. These three integer ranks can be checked
+by evaluating the forms on each of the 35 unit vectors and
+performing ordinary row elimination. The calculation is included
+in \file{checks/ranks_seven.py}. Only the last two rows depend
+on $t$, both by addition of $(t-1)\omega$. Thus for every $t\ge2$
+the rank is 27.
+
+Each of the $2t-2$ interior positions has two further free
+coordinates $v_i,c_i$. The construction and the reverse recovery
+show that the parametrization is one-to-one. Consequently
+\[
+       \dim\ker A^\top=35-27+2(2t-2)=2m-10 ,
+\]
+which proves the first formula of Theorem~\ref{sg:seven}.
+
+\subsubsection*{The signed rank}
+
+Return to the original labels. Use $\theta(F)=\sgn[F,j]_K$ for
+any exterior $j$ as the coherent orientation on an increasing
+facet, and write $z=m-1$ for the last label in the following
+tables. Consider the even-length list
+\begin{equation}\label{sg:pathlist}
+ (p_0,\ldots,p_{m-6})=(7,3,9,8,11,10,\ldots,m-2,m-3,2,z).
+\end{equation}
+Here the part between $7,3$ and $2,z$ is obtained by reversing
+each adjacent pair in $8,\ldots,m-2$. The $p_i$ in this list
+are labels, unrelated to the sums in the ordinary rank calculation.
+There are twelve exceptional facets in the following fixed list,
+with the sign of the majority and the minority set in each column
+group.
+\[
+\begin{array}{c@{\quad}cc|c@{\quad}cc|c@{\quad}cc}
+ F&z_F&B_F& F&z_F&B_F& F&z_F&B_F\\ \hline
+ 01257&+&12& 0127z&-&02&01345&-&0\\
+ 0134z&+&0&0137z&-&0&02567&+&2\\
+ 0345z&-&4z&0456z&+&4z&23456&-&23\\
+ 23457&+&2&2346z&+&23&24567&-&2
+\end{array}
+\]
+For each four consecutive members of \eqref{sg:pathlist} starting
+at an even position $i$ there are two further omitted facets
+\[
+       F=\{x,p_i,p_{i+1},p_{i+2},p_{i+3}\},\qquad
+       z_F=(-1)^x,\qquad B_F=\{p_i,p_{i+3}\},\qquad x=0,1 .
+\]
+To verify the list, use the first-side test \eqref{eq:localK}
+and then the five signed cofactors \eqref{eq:signed}. The first
+four-term block contains $3$ and the first three arc labels.
+The last contains $2$ and the last three. Each middle block
+uses four consecutive arc labels starting at an even label, with
+the same adjacent swaps and external signs. The fixed list uses
+only the two ends of the arc. Thus the checks on eleven and
+thirteen labels cover all orders and parities. There are
+$12+(m-7)=m+5$ omissions in total, which exhausts the difference
+between the first-side facet count and \eqref{eq:sevennumber}.
+
+The contribution of the variable blocks to $b_R$ is especially
+simple. For every triple $T$ of consecutive labels in the list
+\eqref{sg:pathlist} it gives $+2$ at $0T$ and $-2$ at $1T$.
+There are no other contributions from these blocks, since deleting
+the first or last member of an even-starting block gives just
+those consecutive triples. The fixed list contributes only on
+the nine labels
+\[
+                              D=\{0,\ldots,7,z\}.
+\]
+
+On the edge coordinate space interchange 0 and 1. Let $e_{ij}$
+denote the unit vector of the unordered edge $ij$. The invariant
+subspace is spanned by $e_{01}$, the edges avoiding $0,1$, and
+$e_{0j}+e_{1j}$ for $j\ne0,1$. The anti-invariant directions
+are $f_j=e_{0j}-e_{1j}$. Enlarge the invariant subspace by just
+four anti-invariant vectors,
+\begin{equation}\label{sg:extra}
+                  f_4,\quad f_5,\quad f_6,\quad
+                  w=\sum_{i=0}^{m-6}(-1)^{i+1} f_{p_i}.
+\end{equation}
+Call this subspace $W$. Its codimension is $m-6$.
+
+We show that the form $Q$ restricted to $W$ has rank 20.
+The part coming from the fixed list is supported on the edges
+of $D$. The variable part changes sign under the interchange,
+by \eqref{sg:marg}, so it vanishes on pairs of invariant
+vectors and on pairs of anti-invariant vectors. It vanishes
+against $f_4,f_5,f_6$ as well, because their labels do not occur
+in the variable part. It remains to pair $w$ with invariant
+vectors using a label outside $D$.
+
+Write $\lambda_i=(-1)^{i+1}$. A position $i$ outside the first
+two and last two positions of \eqref{sg:pathlist} occurs in three
+consecutive triples. For $i\ne j$ write $n_{ij}$ for the number
+of triples containing both $p_i,p_j$. From \eqref{sg:marg}, the
+pairing of the variable part with $e_{p_i p_j}$ and $w$ is
+\[
+       2 n_{ij}(\lambda_i+\lambda_j)
+            +4\sum_{\{p_i,p_j,p_k\}\ {\rm consecutive}}\lambda_k .
+\]
+It vanishes when at least one of $i,j$ is interior. Indeed at
+distance one the two possible third positions have opposite
+signs. At distance two the unique middle sign cancels the
+endpoint contribution. Greater distances contribute nothing.
+The pairing at $e_{0p_i}+e_{1p_i}$ for an interior $i$ is
+\[
+              4\lambda_i+2\sum_{j\ne i}n_{ij}\lambda_j=0 ,
+\]
+because the positions at distance one occur twice and those at
+distance two once. This exhausts the invariant vectors involving
+a label outside $D$.
+
+The remaining matrix uses the 29 invariant generators supported
+on $D$ and the four vectors \eqref{sg:extra}. Its entries are
+constant for all $m\ge11$ odd, with the last label renamed $z$.
+Indeed the fixed contributions are constant, and the only
+variable pairings still needed are with $w$ at the first two
+and last two positions. They depend on neighbors at distance
+at most two there, with fixed alternating parities. The two
+ends are separated by at least three positions in index
+difference. For checking this last matrix use the eleven-label
+list, set $Q_{E,E'}=\mu(E\cup E')$ by \eqref{sg:marg}, and
+take the pairings of the 33 displayed generators. Integer
+elimination gives rank 20. The program \file{checks/ranks_seven.py}
+reproduces the calculation.
+
+Restoring the other $m-6$ rows and columns adds at most
+$2(m-6)$ to the rank, so $\rank Q\le2m+8$.
+On the other hand $f=(m-3)(m-4)$ and our ordinary rank formula
+give $2\rank A-f=2m+8$. Proposition~\ref{sg:rank} makes the
+two bounds equal. The two signs each occur $f/2$ times by
+Lemmas~\ref{lem:color} and~\ref{fb:balances}, hence both
+indices of inertia are at least $m+4$ and must equal $m+4$.
+This proves Theorem~\ref{sg:seven}.
+
+The same example nearly saturates the triangle count in
+\eqref{sg:three}. In fact, among all six-sets, precisely one has
+absolute signed sum greater than one. The fixed list contributes
+eighteen distinct ridges with nonzero $b_R$, and the variable
+list contributes $2(m-7)$ more. They do not overlap because
+each consecutive triple in \eqref{sg:pathlist} uses a label
+outside $D$. Thus $k=2m+4=2u-p$. The six-set lists in
+Theorem~\ref{thm:local} give $e_4=0$ and $t_3=2m+3$ for $n\ge8$.
+For $n=6$ the five-set test \eqref{eq:localK} gives $e_4=0$,
+$t_3=25$ as well. The sum of the floors in \eqref{sg:three}
+is consequently one. The exceptional set is $01237z$. Its
+only facets are $0127z$ and $0137z$, both negative in the
+displayed list.
+
+As an additional check, \file{checks/signed_moments.py} computes
+the following ranks directly from the full facet lists.
+\[
+\begin{array}{r|r|r|r|r}
+ m& f &\text{Omitted facets}&\rank A&\rank Q\\ \hline
+ 11&56 &16&43 &30\\
+ 13&90 &18&62 &34\\
+ 15&132&20&85 &38\\
+ 17&182&22&112&42
+\end{array}
+\]
+It also reconstructs the thirteen-label signed list from each
+choice of four known stars. There are $\binom{13}4=715$ choices,
+and all $715\binom95=90\,090$ reconstructed values agree, including
+the zeros. The two rank equalities above are specific to this
+family. Proposition~\ref{sg:rank} applies to arbitrary families
+under its stated hypotheses.

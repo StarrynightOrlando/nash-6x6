@@ -1,0 +1,76 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[hmargin=28mm,top=25mm,bottom=26mm,headheight=14pt,headsep=20pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,xcolor}
+\usepackage{hyperref}
+\definecolor{accent}{HTML}{145958}
+\definecolor{muted}{HTML}{405761}
+\definecolor{faint}{HTML}{ABC3BF}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+  bookmarksnumbered=true,bookmarksopen=false,bookmarksdepth=2,pdfdisplaydoctitle=true,
+  pdftitle={Nash equilibria in five-row bimatrix games and the 6 by 6 maximum},
+  pdfauthor={Shicheng Cao},pdfsubject={Game theory, convex polytopes and extremal combinatorics},
+  pdfkeywords={Nash equilibrium, nondegenerate bimatrix game, simplicial polytope, Gale transform, vertex deletion}}
+\urlstyle{same}
+\newcommand{\authorname}{Shicheng Cao}
+\newcommand{\affiliation}{Independent Researcher}
+\newcommand{\contact}{\href{mailto:berserkerorlando@gmail.com}{berserkerorlando@gmail.com}%
+\enspace$\cdot$\enspace\href{mailto:scao0035@student.monash.edu}{scao0035@student.monash.edu}}
+\newcommand{\paperdate}{December 2026}
+\newcommand{\doititle}[2]{\href{https://doi.org/#1}{#2}}
+\newcommand{\pretitle}[2]{\href{https://arxiv.org/abs/#1}{#2}}
+\pagestyle{myheadings}
+\markright{\small\authorname\hfill Vertex deletion and Nash equilibria\qquad}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{0pt plus .8pt}
+\setlength{\emergencystretch}{1.7em}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{4pt plus 2pt}
+\setlength{\belowdisplayshortskip}{5pt plus 2pt}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\setlength{\belowcaptionskip}{6pt}
+\makeatletter
+\renewcommand*\l@section{\vskip 2.7pt\@dottedtocline{1}{0pt}{1.9em}}
+\makeatother
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Sel}{\mathcal S}
+\newcommand{\Fac}{\mathcal F}
+\newcommand{\Pos}{\mathcal P}
+\newcommand{\calK}{\mathcal K}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\setm}{\setminus}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\file}[1]{{\small\ttfamily\detokenize{#1}}}
+\newcommand{\lk}{\operatorname{lk}}
+\newcommand{\st}{\operatorname{st}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\aff}{\operatorname{aff}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\cone}{\operatorname{cone}}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\shortsum}[1]{\text{\normalfont\small #1}}
+\newcommand{\chigh}{\ensuremath{^{\rm c}}}
+\newcommand{\proofcode}[1]{\par\smallskip\noindent\file{#1}\par\smallskip}
+\newcommand{\checkhead}[1]{\par\medskip\noindent\textbf{#1}\par\nobreak}
+\newcommand{\tablefont}{\small\renewcommand{\arraystretch}{1.14}\setlength{\tabcolsep}{5pt}}

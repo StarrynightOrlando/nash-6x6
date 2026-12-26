@@ -1,0 +1,280 @@
+\section{Two applications of the deletion count}\label{sec:earlier}
+
+In dimension six the face formula involves triangles. In dimension
+four it involves only edges. We work out both applications, since
+they explain two features of the five-row problem. A restored face
+can force an omission elsewhere, and different vertex figures must
+agree on their common links.
+
+\subsection{The earlier six-strategy bound}
+
+We give a self-contained version of the argument in~\cite{Cao85}.
+It provides an analytic benchmark for the later finite proof. The
+following useful local bound will be used again.
+
+\begin{lemma}\label{lem:ten}
+Suppose the chosen facets of a simplicial five-polytope induce a
+bipartite graph under ridge adjacency. There are at most 36 chosen
+facets on at most ten vertices. On eleven vertices with at least one
+missing edge there are at most 50.
+\end{lemma}
+
+\begin{proof}
+Let $q$ be the number of missing edges, $u$ the number of omitted
+facets. A vertex of degree nine has a four-dimensional vertex figure
+on nine vertices. Restricting the bipartition to its star and using
+Lemma~\ref{lem:fourcolour} shows that at least three omitted facets
+contain it.
+
+For at most nine vertices the face count is at most 30. With ten
+vertices it is $42-2q$ by Lemma~\ref{lem:volume}. For $q\le2$ at
+least $10-2q$ vertices have degree nine, so $5u\ge3(10-2q)$.
+This gives upper bounds $36,35,34$ at $q=0,1,2$, respectively.
+For $q\ge3$ the total is at most 36.
+With eleven vertices the total is $56-2q$. If $q=1$, the two
+endpoints of the missing edge have degree nine and no common
+incident facet. At least six omissions follow. If $q=2$, at least
+one vertex has degree nine. For $q\ge3$ the total suffices.
+\end{proof}
+
+\begin{proposition}[Analytic bound of 85]\label{prop:85}
+An arbitrary family of facets of a simplicial six-polytope with
+complete graph on twelve vertices, at most two in each seven-set,
+has size at most 87. For a nondegenerate $6\times6$ game, without
+any hypothesis on the graphs, $N\le86$.
+\end{proposition}
+
+\begin{proof}
+First suppose the graph of $K$ is complete. Let $s$ count missing
+triangles, and $h$ those with four restorers. The latter are the
+maximally restored triangles by Lemma~\ref{lem:restore}. The number
+of facets is $V=112-s$. Each deletion retains a complete graph on
+eleven vertices and gives 77 facets minus the remaining number of
+missing triangles. A missing triangle $T$ remains missing after
+$9-r(T)$ deletions. Every old facet persists under six deletions.
+Thus, summing over the missing triangles,
+\begin{equation}\label{eq:benchmark-B}
+ B_* = 12\cdot77-\sum_T(9-r(T))-6V
+     =252+\sum_T(r(T)-3).
+\end{equation}
+By \eqref{eq:weight}, $3N\le252+h$.
+
+For each maximally restored $T$ let $R=R(T)$ and $U=T\cup R$.
+The three facets in $U$ omit the three different members of $T$.
+Their omissions recover $T$, so the $U$ are distinct. Two such
+triples of facets cannot share a facet, since that facet would
+receive weight at least $4+4>6$ in \eqref{eq:weight}.
+Each costs at least one omitted facet. Consequently
+\begin{equation}\label{eq:benchmark}
+        3N\le252+h,\qquad N\le112-s-h\le112-2h .
+\end{equation}
+Twice the first inequality plus the last gives $7N\le616$.
+
+\paragraph{Consequences of equality.}
+Suppose $N=88$. We have $s=h=12$, $V=100$ and all twelve omitted
+facets occur once in the triples just counted. Moreover,
+\begin{equation}\label{eq:weighted-sat}
+               b_W>0\quad\Longrightarrow\quad m_W=2
+\end{equation}
+by equality in \eqref{eq:weight}. Let $s_i$ count missing triangles
+containing $i$ and $a_i$ count restoring sets containing $i$, with
+multiplicity. The figure at $i$ has eleven vertices and
+$\binom{11}2-s_i$ edges. The number $v_i$ of old facets through
+$i$ and the number $B_i$ of new facets therefore satisfy
+\[
+ v_i=56-2s_i,\qquad B_i=77-s+s_i+a_i-(V-v_i)=21-s_i+a_i .
+\]
+The partition and \eqref{eq:weighted-sat} give $2B_i$ chosen facets
+through $i$. The $v_i-2B_i=14-2a_i$ omitted ones include a different
+facet for each restoration by $i$. Thus $a_i\le4$. Since
+$\sum_i a_i=4h=48$, each label occurs exactly four times.
+
+\paragraph{An exchange forced by the weights.}
+Fix $T,R,U$ as above and $a\in R$. We show that another restoring
+set has the form
+\begin{equation}\label{eq:benchmark-exchange}
+                       (R\setm\{a\})\cup\{p\},\qquad p\notin U .
+\end{equation}
+For $z\notin U$ put $W_z=(U\setm\{a\})\cup\{z\}$ and let $k_z$
+count all facets contained in $W_z$. We claim
+\[
+                       \sum_z k_z=3,\qquad \sum_z b_{W_z}=3 .
+\]
+Every facet counted by the first sum omits some $t\in T$, since
+it cannot contain $T$. Each ridge $U\setm\{a,t\}$ has a completion
+by $a$, and the other completion is exterior to $U$. This gives
+one occurrence for each $t$.
+
+For the second sum write $z_j$ for coordinate $j$ of $z$ in the
+affine basis $U$. By Lemma~\ref{lem:restore} and its proof,
+$z_j$ is positive on $T$ and negative on $R$. In the basis $W_z$,
+the coordinates of $a$ and of another exterior point $p$ are
+\[
+\begin{array}{c|cc}
+ &\text{at } z &\text{at } j\in U\setm\{a\}\\ \hline
+ a &1/z_a &-z_j/z_a\\
+ p &p_a/z_a &p_j-z_j p_a/z_a .
+\end{array}
+\]
+There is no separating omission at $z$ or on $T$. For
+$j\in R\setm\{a\}$ there is one precisely when $z_j/z_a$ is the
+smallest of the five ratios for this $j$. Ties would violate general
+affine position. Each of the three retained restoring labels thus
+contributes once.
+
+By \eqref{eq:weighted-sat} a positive weight requires $k_z\ge2$.
+There is a unique such $z$, with weight three. It cannot have
+$k_z=3$, since the omitted facet would also belong to a group of
+weight four, exceeding its total weight six. Thus $k_z=2$.
+Let $t$ be the unique element of $T$ whose omission fails to give a
+facet of $W_z$. The coordinate of $a$ there is positive. Some
+$p\notin U\cup\{z\}$ must have negative coordinate there. The other
+two positions of $T$ give facets, and the three positions of
+$R\setm\{a\}$ are separating omissions. The two sign classes of the
+affine dependence for this $p$, written in the basis $W_z$, are
+\[
+        T'=(T\setm\{t\})\cup\{z\},\qquad
+        (R\setm\{a\})\cup\{t,p\}.
+\]
+The convex hulls meet. Hence $T'$ is missing, and its four restorers
+must lie in the second class. The label $t$ cannot be among them.
+Otherwise the seven-set of $T'$ and its restorers would contain
+$T$, although every triple in it other than $T'$ lies in one of its
+three facets. This proves \eqref{eq:benchmark-exchange}.
+
+\paragraph{The divisibility obstruction.}
+Fix $i$ and remove it from the four restoring sets that contain it.
+Every pair of labels in each resulting triple occurs in a
+\emph{distinct} triple, by \eqref{eq:benchmark-exchange} applied
+while retaining $i$ and the pair. Starting with $xyz$, the other
+three triples must be $xyu,xzv,yzw$ with $u,v,w$ outside $xyz$.
+Repeating $xu$ and $yu$ forces $u=v=w$. Thus the four triples
+are the boundary of a tetrahedron. Join two labels when they occur
+in a common restoring set. Each vertex of this graph has exactly
+four neighbors and its neighbors form a clique. Each component is
+a complete graph on five vertices. This cannot partition twelve
+vertices. We have excluded $N=88$ and proved the first assertion.
+
+\paragraph{Completing the game bound.}
+If either graph is complete on twelve vertices, parity gives
+$N\le86$. If a label is absent on one side, all selected facets
+on the opposite side go through it, hence number at most 56 by the
+five-dimensional figure bound. Otherwise both sides have twelve
+vertices and missing edges. Take an endpoint $i$ of a missing edge
+of $K$. Its figure has at most ten vertices. In $L$ the figure at $i$
+has at most ten vertices or it has eleven and lacks an edge, since
+in the latter case a missing edge of $L$ avoids $i$.
+Every pair uses $i$ on one side. Lemmas~\ref{lem:color}
+and~\ref{lem:ten} give $N\le36+50=86$. Removing the artificial pair
+gives the bound of 85.
+\end{proof}
+
+For example, if either polar has all triangles on twelve vertices,
+\eqref{eq:benchmark} already gives $N\le84$. This illustrates why
+a large face number alone need not lead to a large equilibrium count.
+\subsection{Four rows and the comparison of edge links}
+
+For four rows the cyclic construction and its optimality for two
+cyclic polars are given in~\cite{ITvS26}. Wadhawan~\cite{Wadhawan}
+treated the unrestricted case of six columns by classification.
+We next use the argument of~\cite{Cao4} for even columns. Its
+combinatorial statement will also apply to families obtained from
+sections of larger games. For a cyclic polytope $C_d(m)$ we use
+the convex hull of $m$ points in order on the moment curve
+$(t,t^2,\ldots,t^d)$. A hyperplane through $d$ vertices evaluates
+there as a polynomial with those $d$ simple roots. Supporting
+hyperplanes are exactly the ones for which the values at the
+remaining vertices have constant sign. Thus between successive
+omitted vertices every run of included vertices has even length.
+In even dimension the run through the cut also has even length.
+This is the facet form of Gale's evenness criterion~\cite{Ziegler}.
+
+\begin{proposition}\label{prop:four}
+For even $n\ge4$,
+\[
+                             E(4,n)=n(n+4)/2 .
+\]
+More generally, on a simplicial four-polytope with at most $m=n+4$
+vertices, any even-sized family of facets with at most two in each
+five-set has size at most $m(m-4)/2$.
+\end{proposition}
+
+\begin{proof}
+Let $N$ be the family size. If there are at most $m-1$ vertices
+then $N\le(m-1)(m-4)/2$ by Lemma~\ref{lem:volume}. Otherwise let
+$s$ count missing edges and $u$ omitted facets. Then
+\[
+                  N=m(m-3)/2-s-u .
+\]
+Assume $N>m(m-4)/2$. The latter number is even, hence
+$s+u\le m/2-2$.
+
+Let $\delta_i$ be the degree of vertex $i$, $a_i$ the number of edges
+restored by deleting $i$, and $u_i$ the number of omitted facets
+through $i$. The vertex figure has $2\delta_i-4$ triangular facets.
+The change in the edge count of the four-polytope is
+$-\delta_i+a_i$. Its facet count is the edge count minus the vertex
+count. Therefore
+\[
+ B_i=\delta_i-3+a_i,\qquad
+ 2\delta_i-4-u_i\le 2B_i,\qquad u_i+2a_i\ge2 .
+\]
+The middle inequality is the individual partition in
+Lemma~\ref{lem:patch}. Put $H=\{i:u_i=0,\ a_i=1\}$ and $p=|H|$.
+Outside $H$ we have $u_i+a_i\ge2$. Each missing edge has at most
+three restorers by Lemma~\ref{lem:restore}. It follows that
+\[
+ 2m-p\le\sum_i(u_i+a_i)\le4u+3s,\qquad
+                          s+8\le p\le3s .
+\]
+Thus $s\ge4$, impossible for $m=8,10$. For $m\ge12$ every vertex
+has degree at least $m-1-s\ge m/2+1\ge7$.
+
+For $i\in H$ let $e_i=xy$ be the restored edge. Its link in
+$\partial K_{-i}$ is a cycle $C$. Each edge $ab$ of the cycle gives a
+new facet $xyab$. All groups at $i$ attain capacity, since
+$2\delta_i-4=2B_i$ and every facet through $i$ was chosen. The
+only possible assignments to $xyab$ are $ixab,iyab$, as the other
+choices contain $xy$. Both must occur. The two cones over $C$
+with apices $x,y$ already form a closed triangulated two-sphere in
+$\lk_K(i)$. Each edge has both incident triangles, and triangle
+adjacency is connected, so this is the whole link. Its equator
+$C_i$ has length $\delta_i-2\ge5$.
+
+Since $p>s$, some missing edge $e=xy$ is restored by a group of
+two or three members of $H$ with this same unique restored edge.
+Take two such members $j,k$. Outside the group and $\{x,y\}$
+there are at least $p-5>s$ members of $H$. At most $s$ of them
+fail adjacency to $j$ or $k$, since failures for distinct candidates
+require different missing edges. Choose a common neighbor $i$ among
+them. We have $e_i\ne e$. For $v=j,k$ compare the two descriptions
+of the same labeled edge link,
+\[
+          \lk_{\lk_K(v)}(i)=\lk_K(iv)=\lk_{\lk_K(i)}(v).
+\]
+In the first, $i$ is equatorial, so the common link is a four-cycle
+with $x,y$ opposite. In the last, $v$ cannot be an apex because its
+link would have length at least five. It is equatorial, and one
+opposite pair is $e_i$. Thus the two neighbors of $v$ on $C_i$
+are $x,y$. Now $x,j,y,k$ form a four-cycle component of $C_i$,
+contradicting its length and connectedness. This proves the upper
+bound.
+
+For attainment write $m=2r$. Use $C_4(m),C_n(m)$ with orders
+\[
+       a_1,b_1,\ldots,a_r,b_r\qquad\text{and}\qquad
+       b_1,a_1,\ldots,b_r,a_r .
+\]
+The first facets are pairs of disjoint cycle edges with a unique
+such decomposition. In cyclic subscripts let $E_i=a_i b_i$,
+$D_i=b_i a_{i+1}$. The four labels must alternate in type $a,b$
+in the second order. Two $E$ edges pass, as does a disjoint
+$E,D$ pair. Two $D$ edges pass unless their indices are consecutive,
+when the order from $b_i$ reads $b,b,a,a$. There are $r$ failing
+pairs. The number selected is $\binom m2-m-r=m(m-4)/2$.
+Lemma~\ref{lem:polar} realizes them as a game.
+\end{proof}
+
+The signature of a tight deletion in this proof was a bipyramid.
+The five-dimensional argument will meet suspensions again. To
+detect them we will need the signs on the omitted facets as well.

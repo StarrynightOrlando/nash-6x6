@@ -1,0 +1,195 @@
+\begin{proposition}\label{sx:ten}
+In the boundary case $n=10$, $N=302$, the first polar cannot
+have exactly one missing edge.
+\end{proposition}
+
+\begin{proof}
+Assume there is a single missing edge $e$.  By
+Section~\ref{sx:boundary} its set $R$ of restorers has size five.
+Let $Z$ be the other eleven labels.  Both endpoints of $e$ lie in
+$Z$.  The proof will bound how often the points of $Z$ can restore
+minimal missing triples.  This forces many restorations by $R$,
+which conflicts with the required omissions in their stars.
+
+\paragraph{The available loss.}
+Use $h$ for the number of minimal missing triples with four restorers,
+$g$ for the number of remaining minimal missing triples.  For a triple
+$T$ counted by $h$ write $B_T=R(T)$ and $U_T=T\cup B_T$.  The three
+old facets of the group $U_T$ are $U_T\setm\{t\}$ for $t\in T$.
+These groups use disjoint collections of old facets.
+Let $R_b$ be the total restorations of the fourteen triples containing
+$e$, and $R_g$ the total for the $g$ triples.  By \eqref{sx:edge},
+$R_b\le3\cdot14+10=52$.  Set $\epsilon=52-R_b+3g-R_g\ge0$.
+Equations \eqref{sx:facets} and \eqref{sx:totalnew} give
+\[
+ u+h+g=38,\qquad \Lambda=\sum_W b_W(2-m_W)=2(h-18-\epsilon).
+\]
+Thus $h=18$ with $\Lambda=\epsilon=0$ and $g\le2$, or $h=19$ with
+$\Lambda\le2$, $u=19$ and $g=0$.  Every group $U_T$ omits just one
+facet, since two omissions there alone would contribute at least
+four to $\Lambda$.  We call these $h$ omissions the designated ones.
+
+\paragraph{Replacing a restorer.}
+We refine the exchange in Proposition~\ref{prop:85} by allowing
+a nonzero loss at a group.
+In the affine basis $U_T$ every exterior point has positive
+coordinates on $T$ and negative coordinates on $B_T$.  Fix
+$a\in B_T$ and put $J=B_T\setm\{a\}$.  For this choice $(T,a)$
+consider the entire list
+\[
+ W_z=T\cup J\cup\{z\},\qquad z\notin U_T .
+\]
+Write $k_z=k_{W_z}$ and $b_z=b_{W_z}$.  In the new basis $W_z$,
+the old point $a$ is positive on $T$ and negative on $J\cup\{z\}$.
+Any other exterior point $p$ has positive $z$-coordinate $p_a/z_a$
+and coordinates $p_j-z_jp_a/z_a$ for $j\in T\cup J$, where
+subscripts on the right are in the old basis.  Therefore $k_z$
+counts those $j\in T$ for which $z$ uniquely minimizes $|x_j/x_a|$
+over $x\notin U_T$.  Similarly $b_z$ counts those $j\in J$ with
+this minimum at $z$.  A tie would give a zero coordinate in the
+new basis.  Hence
+\begin{equation}\label{sx:lists}
+ \sum_z k_z=\sum_z b_z=3 .
+\end{equation}
+Call a list split if at least two values $b_z$ are positive.
+We claim that there are at most $\Lambda$ split lists.
+
+First consider repetitions of one $W_z$ among lists.  Distinct
+groups $U_T,U_{T'}$ cannot share six elements.  If those six form
+a facet, the sum of weights there would be at least eight.  If
+they do not, they contain $T$, whereas $T'$ is the only missing
+triple in $U_{T'}$ since every other triple there lies in an old
+facet.  The same group cannot give a repetition in different
+lists, as the one removed point is determined by the two sets.
+
+An extra occurrence thus comes from a group
+$U_{T'}=(W_z\setm\{y\})\cup\{p\}$, with $p$ a removed restorer of
+$T'$ and $y\in T$ since otherwise $U_{T'}$ would contain $T$.
+In the $W_z$ basis the $y$-coordinate is negative at $p$ and
+positive at every other exterior point.  This follows from the
+same basis change applied to the other group.  In particular
+$p\ne a$, and $p$ is the unique minimum for position $y$ in the
+original list.  Different repetitions have distinct $p$, since
+otherwise their groups would share six elements.  In the $W_z$
+basis $p$ has exactly three positive coordinates.  One is at $z$,
+and at least $b_p$ are on $J$ by the minimum rule.  Thus at least
+$1+b_p$ of its coordinates on $T$ are negative.
+
+For a given list the loss $\sum_z b_z(2-m_{W_z})$ is at most
+$\Lambda\le2$.  The split $1+1+1$ in \eqref{sx:lists} would cost at
+least three by $m_{W_z}\le k_z$.  The only remaining split is
+$b_y=2,b_z=1$, now using $y,z$ for the two exterior points.  If
+$k_y=0$ the loss already exceeds two.  The following cases bound
+how many lists may use a charged term.
+\begin{itemize}
+\item If $k_y=1$, then $k_z=2$ and $W_y$ costs two.  The only
+possible other occurrence uses $p=z$, since $k_p>0$ is necessary.
+\item If $k_y\ge2$ and $k_z=1$, then $k_y=2$.  A repetition of
+$W_z$ must use $p=y$, giving three negative coordinates on $T$.
+One coordinate in $T$ is positive on all exterior points by
+$k_z=1$.  This contradiction makes the cost of at least one at
+$W_z$ unique to the list.
+\item If $k_y\ge2$ and $k_z=0$, then $W_z$ costs two.  If there
+were two extra occurrences, one would use $p=y$, since at most
+one other position has $k_p>0$.  At $p=y$ all three coordinates
+on $T$ would be negative.  No coordinate on $T$ could then be
+negative only at a different exterior point as required by the
+second repetition.
+\end{itemize}
+In each case the term chosen has cost at least its multiplicity
+among all lists, which proves the claim.
+
+\paragraph{A boundary count over the field of two elements.}
+For a label $i$ let $h_i$ count the groups with $i\in B_T$, and
+let $g_i$ count the triples from the other $g$ restored by $i$.
+For $i\in Z$, deletion restores no edge.  Equation
+\eqref{sx:local} gives
+\begin{equation}\label{sx:tenlocal}
+ u_i=22-2\delta_i-2h_i-2g_i+\Lambda_i,\qquad u_i\ge h_i .
+\end{equation}
+Fix $i\in Z$ with $g_i=0$.  For each group counted by $h_i$ take
+the abstract triangle on $B_T\setm\{i\}$.  Add their boundaries
+modulo two.  Each edge occurrence corresponds to deleting a
+restorer $a\ne i$ from the group, and its two endpoints are
+$J\setm\{i\}$ for the list $(T,a)$.
+
+In an unsplit list let $z$ be the unique point with $b_z=3$.
+We must have $k_z\ge2$ as $\Lambda\le2$.  If $k_z=3$ at least one facet
+of $W_z$ is omitted.  It contains $i$ and cannot be a designated
+omission, since $3+4>6$ in the weight sum at a facet.  Distinct
+lists of this kind at $i$ require distinct omissions.  Indeed,
+for fixed $i$ the groups of the deletion partition the old facets
+through $i$.  Given the same $W_z$, the three labels whose removal gives an old facet
+recover $T$, which determines $B_T$, and
+the three separating positions recover $J$.  There are therefore
+at most $u_i-h_i$ such lists.
+
+If $k_z=2$, let $D\subset T$ be the two positions with constant
+positive sign in the basis $W_z$, and let $t$ be the remaining
+member of $T$.  Some outside point is negative at $t$.  It differs
+from $a$, so its coordinate at $z$ is positive.  On $J$ all
+coordinates are negative.  The positive part $T'=D\cup\{z\}$
+is a missing triple.  Each element of $J$ restores $T'$ because
+the corresponding new facet contains it.  As $i\in J$ and
+$i\in Z$, this triple is minimal.  Since $g_i=0$, it has four
+restorers.  The fourth cannot be $t$, for then $W_z$ itself would
+have three old facets.  In the list of $T'$ deleting the fourth
+restorer and adding $t$ gives exactly $W_z$, with the same
+separating set $J$.  This second list is unsplit by
+\eqref{sx:lists}.  Applying the construction twice returns to the
+first list, interchanging $t$ and $z$.  Hence these edge
+occurrences cancel in pairs.
+
+If $h_i$ is odd, the remaining number of edges is odd since each
+triangle contributed three.  Each vertex has even degree in
+the boundary, so at least three edges remain.  They must come
+from split lists or the unsplit lists with $k_z=3$.
+
+When $h=18$, \eqref{sx:tenlocal} and $\Lambda=0$ imply that $h_i\ge7$
+forces $h_i=7$, $g_i=0$ and $u_i-h_i\le1$.  There is no split
+list, contradicting the preceding lower bound of three.
+Thus $h_i\le6$ throughout $Z$.  When $h=19$, all omissions are
+designated and $g=0$.  There are at most two split lists, so
+$h_i$ is even throughout $Z$.  Since $3h_i\le22+\Lambda_i$ and
+$\sum_i \Lambda_i\le2$, at most one label in $Z$ can have $h_i>6$,
+and then $h_i=8$.
+
+\paragraph{The five restorers of the edge.}
+From $\sum_i h_i=4h$ and $|Z|=11$ we obtain
+\[
+ H_R:=\sum_{i\in R}h_i\ \ge\
+ \begin{cases}
+ 72-66=6 & (h=18),\\
+ 76-68=8 & (h=19).
+ \end{cases}
+\]
+Only points of $R$ restore nonminimal missing triples.  Each
+restores one edge and has $\delta_i=0$.  Summing
+\eqref{sx:local} over $R$ gives
+\[
+ \begin{aligned}
+ \sum_{i\in R}u_i
+ &=130-2R_b-2H_R-2\sum_{i\in R}g_i+\sum_{i\in R}\Lambda_i\\
+ &\le26-2H_R+2(h-18)\le14 ,
+ \end{aligned}
+\]
+where $2(52-R_b)+\Lambda\le2(h-18)$.
+
+On the other hand, if $i\in R$ has $u_i\le3$, its vertex figure
+with fifteen vertices must have at least fifteen missing edges by
+Lemma~\ref{sx:odd}.  At most one is an original missing edge.
+Thus $i$ belongs to at least fourteen minimal missing triples,
+including at least $14-g$ of the $h$ triples.  Two such points
+$i,j$ occur together in at least $2(14-g)-h$ of them.  In each
+corresponding group the designated omission contains at least
+one of $i,j$, so $u_i+u_j\ge2(14-g)-h$.  For $h=19$ the right
+side is nine.  For $h=18$ it is at least six, while $\Lambda=0$ in
+\eqref{sx:local} makes both $u_i,u_j$ even, with sum at most four.
+Thus at most one point of $R$ has $u_i\le3$.  The other four
+contribute at least sixteen in total, a contradiction.
+\end{proof}
+
+Together with Section~\ref{sx:boundary}, this completes the
+proof of Theorem~\ref{sx:general}.  The argument leaves open
+whether the indicated boundary cases with two or three missing
+edges can occur.

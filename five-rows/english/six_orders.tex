@@ -1,0 +1,263 @@
+\section{Orders on an arbitrary neighborly four-polytope}
+\label{sx:random-section}
+
+The argument for the cyclic starting polytope used the two ends
+of each circular interval.  Without that circular structure, one
+can still use the tree of tetrahedra that disappear at an insertion.
+Its leaves and branch vertices control the cost of triple overlaps.
+In this section $H$ is any fixed neighborly four-polytope with
+$M=n+4$ vertices in general affine position.  We vary its order in
+\eqref{sx:coordinates}.  Let $N_{\mathrm{cap}}(K)$ be the maximum
+number of facets satisfying the seven-label capacities alone.
+It dominates the attainable count for every second polar.
+
+\begin{theorem}\label{sx:random}
+Under a uniform permutation of the vertices of $H$,
+\[
+ \mathbb E\bigl[N_\star-N_{\mathrm{cap}}(K)\bigr]
+ \ \ge\ \frac{M^2-35M+178-240/M}{4}.
+\]
+A deterministic choice of the order with at least this saving
+is possible using four-dimensional facet and adjacency tests.
+For even $n\ge26$ the right side is at least five, so this
+choice gives $N\le N_\star-6$ for games.  In addition, for
+$M\ge17$,
+\[
+ \Pr\!\left[N_{\mathrm{cap}}(K)>N_\star-\frac{M^2}{8}\right]
+ \le\min\left\{1,\ 2\left(\frac{164\mathrm e}{M}\right)^{M/112}\right\}.
+\]
+In particular, the exceptional proportion is
+$\exp(-\Omega(M\log M))$ or smaller as $M$ tends to infinity.
+The probability space consists of orders of the given $H$.
+\end{theorem}
+
+\subsection{Local counts in four dimensions}
+
+Use $H_j,A_j,B_j,C_0$ as in Lemma~\ref{sx:layers}.  For $j\ge6$
+a five-set in $H_j$ contains at most three tetrahedral facets.
+To verify this, complete it to any six points.  Their dependence
+has three coefficients of each sign.  In the five-point affine
+basis exactly three positions have positive coordinate at this
+sixth point, and every facet among the five must omit one of
+those positions.  If three tetrahedra occur, they share an edge
+whose link is a triangle, since their three link edges already
+form a cycle.  Conversely every edge of degree three gives such a
+five-set.  Define
+\[
+ \begin{aligned}
+ t_j&=\#\{\text{edges of degree three in }H_j\},\\
+ r_j&=\#\{\text{such edges incident to }j\},\\
+ s_j&=\#\{\text{such edges with }j\text{ in the link triangle}\}.
+ \end{aligned}
+\]
+Here $r_j+s_j$ counts the five-sets of this kind containing $j$.
+The symbols in this section are local to the general starting
+polytope.
+
+Delete any point $x$ from $H_j$.  The visible patch on adding
+it back consists of $j-4$ tetrahedra, by the facet counts in the
+proof of Lemma~\ref{sx:layers}.  It is connected across triangles
+by Lemma~\ref{lem:patch}.  Its boundary has $2j-6$ triangles,
+so its dual graph has
+\[
+ \frac{4(j-4)-(2j-6)}2=j-5
+\]
+edges and is a tree.  The three boundary triangles of a leaf
+tetrahedron meet at a vertex $p$.  After inserting $x$ they give
+a full triangular link at $xp$, so this is an edge of degree
+three, different for different leaves.  Every vertex is thus
+incident to at least two such edges, and $t_j\ge j$.  If $z$
+tree vertices have degree four, the tree has at least $2+2z$
+leaves by the degree sum.  For $x=j$ this gives
+\begin{equation}\label{sx:tree}
+ z\le(r_j-2)/2 .
+\end{equation}
+
+For a tetrahedral facet $R\in H_j$ let its four additions be
+the four labels supplied by its neighbors across triangles,
+with multiplicities.  No label occurs more than twice by the
+five-set bound.  For $j\notin R$ let $d_R$ count occurrences of
+$j$ among these additions.  Then
+\begin{equation}\label{sx:replacement}
+ \sum_{R\in H_j,\ j\notin R}d_R=2j-6,\qquad
+ \#\{R\in H_j:j\notin R,\ d_R=2\}=s_j .
+\end{equation}
+The first sum assigns every facet through $j$ to its neighbor
+across the opposite triangle.  The second counts the degree-three
+edges whose link contains $j$, using the unique facet of the
+five-set that avoids $j$.  In particular $s_j\le j-3$.
+
+Two further counts detect the effect of the nearby positions
+in the order.
+\begin{itemize}
+\item Let $X_j$ count the adjacent pairs in $H_j$ separated by the
+visibility test for inserting $j+1$ and having exactly one member
+through $j$.  Put $X_M=0$.
+\item For each $R\in H_j$ with addition multiplicities $2,1,1$,
+suppose the two single additions are $j$ and $y$.  Let $b_1,b_2$
+be the two labels of $R$ replaced by them.  Count $R$ in $P_j$
+if $j-1\in\{y,b_1,b_2\}$.
+\end{itemize}
+
+\begin{lemma}\label{sx:orders-count}
+Put $D_j=\tfrac32r_j+2s_j$.  For $a=6$ and also for $a=9$,
+\[
+ Q-\alpha\ \ge\
+ 3+\sum_{j=a}^M(2j-5+t_j-D_j-X_j-P_j).
+\]
+\end{lemma}
+
+\begin{proof}
+The terms counted below are lower bounds on demands, so unused
+groups can be left out.  We first account for $A_j$ and the
+groups to which it contributes an earlier facet.  Within $A_j$
+there are $t_j-r_j-s_j$ groups of three, from the five-sets
+avoiding $j$.  For each $R\in H_j$ avoiding $j$, the set
+$E=R\cup\{j\}$ contains $1+d_R$ tetrahedra of $H_j$.  Split
+them by their visibility at the next insertion, or keep them
+together for the final layer.  If $d_R=2$, some part contains
+at least two.  If $d_R=1$, the same holds except for a pair
+counted by $X_j$.  In either successful case the earlier facet
+$R\cup\{j,j+1\}$ adds one to the demand of that part.  These
+are distinct contributions because $E$ determines $j$ and $R$.
+Thus \eqref{sx:replacement} gives at least $2j-6-s_j-X_j$ more.
+
+A triple overlap in $A_j$ must have $d_R=1$, since $1+d_R$
+of the six additions are future labels.  Its four additions in
+$H_j$ must have multiplicities $2,1,1$ with singles $j,y$,
+where $y=y_j(R)$ is the added label on deleting $j+1$ in the
+lift.  If $j-1\notin R$, then $y=j-1$.  Otherwise, across
+$R\setm\{j-1\}$ in $H_{j-1}$ the other completion is $y$.
+If the other tetrahedron survives insertion of $j$, this addition
+is still $y$ in $H_j$.  If it disappears, the new addition is
+$j$.  Either way $j-1$ is one of $b_1,b_2$.  Thus $P_j$ bounds
+the cost of these triple overlaps.  Each also belongs to a
+three-facet group within $A_j$ by the repeated addition.  So a
+pairwise nonadjacent family can alternatively be charged to those
+groups, with at most one charge per group.
+
+Next consider $R$ lost at insertion of $j$, giving a facet in
+$B_j$.  If its degree in the visible tree is $d$, then $4-d$
+boundary triangles give new tetrahedra containing $j$.  The
+disappearance dates of these tetrahedra, with $M+1$ used for
+survivors, give the future labels among the six additions.
+All other additions are old by the rules following
+Lemma~\ref{sx:layers}.  For a triple overlap $4-d$ must be even.
+The tree has at least two vertices, so $d=2$ or $4$.  In the
+first case the two dates must agree.  Hence there is a group
+on $E=R\cup\{j\}$ and the two labels given by that date and
+$m$, with at least two facets from the later layer.  Its extra
+unit of demand supplied by the earlier $B_j$ facet pays for the
+overlap.  Different $R$ give different $E$, and $R$ was lost
+at step $j$, so these extra units are distinct from those already
+counted for $A_j$.  The degree-four cases cost at most
+$(r_j-2)/2$ by \eqref{sx:tree}.
+
+In $C_0$, a triple overlap requires a repeated label among the
+four additions within $H_M$, as there are only three distinct
+labels among all six.  Each such overlap can be charged to a
+three-facet group of $C_0$ in a pairwise nonadjacent family.
+The two initial facets in $A_5,B_5$ are not triple overlaps.
+At the groups with earliest five labels $1,\ldots,5$ and final
+two $(6,7)$ or $(6,m)$, their contributions to the demands
+beyond the single-layer counts total three.  This uses the
+three surviving and two disappearing tetrahedra at the sixth
+insertion.  Adding the bounds proves the formula for $a=6$.
+For $6\le j\le8$ the tree has at most four vertices, so there
+is no degree-four case.  Pay for the $A_j$ overlaps by their
+own three-facet groups during these steps.  They have nonnegative
+net contribution, proving the version with $a=9$.
+\end{proof}
+
+\subsection{Conditional averages and the choice of an order}
+
+Reveal the order backwards.  Given the unordered first $j$ points
+and the ordered suffix beyond them, write $\mathbb E_j$ for
+conditional expectation.  The quantity $t_j$ is already known.
+Position $j$ is uniform on the remaining points and position
+$j-1$ is then uniform on the rest.  Counting endpoints and
+link-triangle vertices gives
+\begin{equation}\label{sx:mean}
+ \mathbb E_j D_j=\frac{9t_j}{j},\qquad
+ \mathbb E_j X_j=\frac{2(2j-4)}j\quad(j<M),\qquad
+ \mathbb E_j P_j\le\frac{3(j-3)}{j-1}.
+\end{equation}
+For the second expression, there are $2j-4$ separating triangles
+for the next insertion, and only the two differing labels in each
+adjacent pair contribute.  For the third, each of $j(j-3)/2$
+tetrahedra has at most two choices of a single addition for $j$
+and then three choices for $j-1$.
+
+When $j\ge9$ we have $(1-9/j)t_j\ge j-9$.  Lemma~\ref{sx:orders-count}
+with $a=9$ now gives
+\[
+ \begin{aligned}
+ \mathbb E(Q-\alpha)
+ &\ge3+\sum_{j=9}^M
+        \left(3j-21+\frac8j+\frac6{j-1}\right)+4-\frac8M\\
+ &\ge\frac32M^2-\frac{39}{2}M+81-\frac{120}{M}.
+ \end{aligned}
+\]
+The correction $4-8/M$ uses $X_M=0$.  For the second line each
+of the two reciprocals in the sum is bounded below by $1/M$.
+By Lemma~\ref{sx:charge} and $mn=M^2-2M-8$ this proves the
+mean bound in Theorem~\ref{sx:random}.
+
+For the deterministic order, let $\overline P_j(x)$ be the
+average of $P_j$ over position $j-1$ conditional on putting
+$x$ in position $j$.  This choice of $x$ also fixes $P_{j+1}$,
+with $P_{M+1}=0$.  From $j=M$ down to $9$ choose $x$ minimizing
+\[
+ D_j(x)+X_j(x)+\overline P_j(x)+P_{j+1}(x).
+\]
+Its minimum is at most its average, bounded by the three terms
+in \eqref{sx:mean} and the already fixed $\overline P_{j+1}$.
+On summing the inequalities along the chosen order, the successive
+averages of $P_j$ cancel.  The remaining $t_j$ terms obey the same
+pointwise inequality $(1-9/j)t_j\ge j-9$.  Choose position eight
+to make $P_9\le\overline P_9$ and complete the earlier positions
+arbitrarily.  This yields the same lower bound on $Q-\alpha$ for
+the constructed order.
+
+\subsection{A bound on the exceptional proportion}
+
+We have $D_j\le2t_j$ and $D_j\le7j/2$, the latter by
+$r_j\le j-1$ and $s_j\le j-3$.  Therefore
+\[
+ t_j-D_j\ge j-\frac{3j}{2t_j}D_j .
+\]
+Indeed with $y=t_j/j\ge1$ and $x=D_j/j\le7/2$ the required
+inequality is $y^2-y-x(y-3/2)\ge0$.  It holds immediately for
+$y\le3/2$, and otherwise the lower bound
+$y^2-(9/2)y+21/4$ is positive.
+
+Let $Z_j=3jD_j/(2t_j)+X_j+P_j$.  By \eqref{sx:replacement},
+$P_j\le2j-6$.  Also $X_j\le2j-4$.  We have $0\le Z_j\le7M$
+and $\mathbb E_j Z_j\le41/2$ by \eqref{sx:mean}.  Taking $a=6$
+in Lemma~\ref{sx:orders-count} yields
+\begin{equation}\label{sx:tailbase}
+ N_\star-N_{\mathrm{cap}}(K)
+ \ge\frac{M^2-3M-18}{4}-\frac12\sum_{j=6}^M Z_j .
+\end{equation}
+Each $Z_j$ requires only the next two backward positions $j,j-1$
+beyond the known suffix.  Split the indices into the even and
+odd classes.  In one class $J$, all terms of larger index are
+known at the time of conditioning for $j$.  For $\theta>0$,
+convexity gives $\exp(\theta x)\le1+x(\exp(\theta)-1)$ on $[0,1]$.
+Taking conditional expectations successively in one class thus
+gives
+\[
+ \mathbb E\exp\left(\theta\sum_{j\in J}\frac{Z_j}{7M}\right)
+ \le\exp\bigl(\mu(\exp(\theta)-1)\bigr),
+ \qquad \mu=\frac{41}{28},
+\]
+since each class has at most $M/2$ indices.  This uses no
+independence assumption.  For $a>\mu$, applying Markov's inequality
+with $\theta=\log(a/\mu)$ and summing the two class bounds gives
+\[
+ \Pr\!\left[\sum Z_j\ge14Ma\right]\le2(\mathrm e\mu/a)^a .
+\]
+For $M\ge17$ and $\sum Z_j\le M^2/8$, the lower bound in
+\eqref{sx:tailbase} is at least $M^2/8$.  Taking $a=M/112$
+proves the final assertion of Theorem~\ref{sx:random}.  For
+$a\le\mu$ the stated truncated bound is one.

@@ -1,0 +1,5 @@
+independent counters [400061, 148015330521, 109506381780, 20356311932, 4766687250, 1765179, 1496622, 60788892]
+independent records and different labeled tables 1496622 1493444
+primary records and different labeled tables 1497719 1493444
+primary only 0 independent only 0
+OK exact equality with independent sweep.

@@ -1,0 +1,393 @@
+\section{Ten columns with two missing edges}
+\label{ten:holes}
+
+\begin{proposition}\label{ten:q2}
+For a five-row game with ten columns, a first polar on $m=15$
+vertices and with $q=2$ missing edges cannot have $D=12$.
+\end{proposition}
+
+The two missing edges impose tight restrictions on the locations
+of the restorers. We first describe all the information used from
+the finite search. The remaining argument is geometric.
+
+\subsection{The recorded data and the available restorations}
+\label{ten:q2data}
+
+Use the conventions of Lemmas~\ref{ten:rules} and~\ref{ten:odd}.
+Let $Z$ be the set of vertices in no odd triangle, and put
+$z=|Z|$. Here a triangle is odd if it lies in an odd number of
+facets. Write $e,f$ for the missing edges. We use $B_e$ for the
+members of $Z$ restoring just $e$, and similarly for $B_f$. Put
+$b=|B_e|+|B_f|$. Both groups have size at most one. Every other
+member of $Z$ restores both edges.
+
+Partition the labels outside $Z$ by equality of their full
+columns in the signed record of Section~\ref{fb:record}. Let
+$\rho$ be the sum, over these classes, of the class size minus
+one. Then
+\begin{equation}\label{ten:q2budget}
+                     2z-b+\rho\le8,\qquad 2z+\rho\le10 .
+\end{equation}
+Indeed a class of size $h$ with $k$ labels of zero single
+restoration count contributes at least $h-k$ single restorations.
+If $k>0$, those $k$ labels give a clique in the graph of
+Lemma~\ref{fb:budget}, by Lemma~\ref{fb:twins}. This adds at
+least $k-1$ to the cover number. The cliques for different
+classes are disjoint and all lie outside $Z$.
+
+Here $u=8$. The file \file{audit/adversarial/check_twoholes15.py}
+checks the following counts and conditions on the complete output
+of the signed-record search for $q=2$. The checker reads the
+records, computes odd triangles by Lemma~\ref{ten:odd}, and
+applies $2z+\rho\le10$. It also checks the sets and pairs
+described below by direct comparison. Its role is to verify the
+properties of the enumerated records. Coverage comes from the
+record enumeration.
+\[
+\begin{array}{c@{\qquad}r@{\qquad}r@{\qquad}rrr}
+\toprule
+p&\text{records}&2z+\rho>10&z=5&z=4&z=3\\
+\midrule
+0&332&282&50&0&0\\
+2&0&0&0&0&0\\
+4&14&0&4&8&2\\
+6&0&0&0&0&0\\
+8&0&0&0&0&0\\
+\bottomrule
+\end{array}
+\]
+In the last three columns $2z+\rho=10$ throughout. The geometric
+proof uses precisely the following further data.
+\begin{enumerate}
+\item At $z=5$ no additional information is needed.
+\item At $z=4$ there are two six-element subsets $C_1,C_2$ of
+$\Omega\setm Z$ with intersection $\{h\}$. Their union is
+$\Omega\setm Z$. The odd triangles are exactly the triples
+contained in one of the two sets. The only nonsingleton column
+classes outside $Z$ are two pairs $P_i\subset C_i\setm\{h\}$.
+In each $C_i\setm(P_i\cup\{h\})$ there is a label $v_i$ whose
+nonempty effective support is contained in that of $h$.
+\item At $z=3$ the two six-element sets $C_1,C_2$ are disjoint
+and partition $\Omega\setm Z$. Again the odd triangles are
+exactly their internal triples. Each $C_i$ has two disjoint
+equal-column pairs, and these four pairs are the only nonsingleton
+classes outside $Z$. Writing $P,Q$ for the two pairs in one set
+and $r,s$ for its other labels, $PQr$ and $PQs$ are facets.
+These are rows of type $(3,2)$, so all their positions are known.
+\end{enumerate}
+No step assigns a label to an unrecorded minority of a row of
+type $(4,1)$.
+
+It follows from equality in \eqref{ten:q2budget} that
+$B_e=\{j\}$ and $B_f=\{k\}$. Every indicated equal-column pair
+contributes exactly one unit. Either one member restores just
+one edge and the other restores none, or neither restores an edge
+individually and both together restore an edge. No label outside
+these pairs and $Z$ has a single restoration.
+
+For later use, assign a set of labels to each unit. Use a singleton
+for a single restoration and the pair for a simultaneous restoration
+when both members restore nothing individually. Each of $e,f$
+has exactly four such sets, disjoint for that edge. In fact the
+eight units in total can give at most four per edge by
+Lemma~\ref{ten:budget}. In applying that lemma one only needs
+the sets for the particular edge under consideration. A label may
+restore another edge as well. A further restoring set of at most
+three labels, disjoint from the four sets for this edge, would
+give five disjoint restoring sets with union of size at most
+$8+3<13$. This is impossible.
+
+\subsection{Five vertices in no odd triangle}
+\label{ten:q2five}
+
+Write $T=Z\setm\{j,k\}$. These three labels all restore both
+edges. Use $S_j,S_k$ for the equatorial spheres of the suspensions
+$\lk_K(j)=\partial e*S_j$ and $\lk_K(k)=\partial f*S_k$.
+By the forced-face argument of Lemma~\ref{fb:common}, $T$ is a
+triangle of both spheres. In the link circle of $T$ the neighbors
+of $j$ are exactly the endpoints of $e$, and those of $k$ are
+exactly the endpoints of $f$.
+
+We spell out a consequence of the common vertex figure argument.
+Suppose $v$ is outside $T\cup e\cup f\cup\{j,k\}$. If two members
+$a,b$ of $T$ both restore the triangle $e\cup\{v\}$ on their
+individual deletions, then $abv$ is a triangle of $S_j$. Indeed,
+in the figure $K_v$ the labels $a,b,j$ all restore $e$. Apply
+Lemma~\ref{lem:restore} there and delete $j$. This gives the face
+$e\cup\{a,b\}$. The return to $K_{-j}$ uses the same section,
+since $j$ restores only $e$ and $v\notin e$. The lifted face is
+in the visible ball $e*S_j$. The assertion with just one member
+$a$ gives the edge $av$ of $S_j$. Both conclusions hold for $f$
+and $S_k$ as well.
+
+For any such $v$ and each $i\in T$, some visible simplex at $i$
+contains $v$, since $iv$ is an edge. The link at $i$ is
+four-colorable, so this simplex must contain a restored edge.
+Thus $K_{-i}$ contains at least one of the triangles
+$e\cup\{v\}$ and $f\cup\{v\}$. Two of the three choices coincide.
+It follows that $v$ completes an edge of $T$ to a second triangle
+on $S_j$ or $S_k$.
+
+If $j\in f$ then $k\in e$ by the link circle, and conversely.
+In that event $e,f$ are disjoint since $j$ is adjacent to both
+endpoints of $e$. The spheres $S_j,S_k$ both equal $\lk_K(jk)$.
+There are eight choices of $v$ outside $T\cup e\cup f$ and only
+three possible second triangles. Hence neither $j$ nor $k$ is an
+endpoint of a missing edge. Now $\lk_K(jk)$ is a suspension with
+poles $e$ and also with poles $f$. The distinct pairs cannot have
+a common endpoint because a pole has a unique nonneighbor.
+Write $e=xy$ and $f=uv$.
+
+Exactly six labels remain outside $T\cup\{j,k,x,y,u,v\}$.
+Call their set $W$. In the two spheres there are exactly six
+choices of a sphere and an edge of $T$, each with only one second
+triangle. Every member of $W$ must occur in such a triangle,
+so each occurs exactly once. For $i\in T$, let $P_i$ and $Q_i$
+be the vertices opposite the edge $T\setm\{i\}$ in the second
+triangles on $S_j$ and $S_k$, respectively. These are six
+distinct vertices.
+
+Fix $T=\{i,a,b\}$. The facets $j x a b i$ and $j x a b P_i$
+show that in the four-coloring of $\lk_K(a)$, the labels $i,P_i$
+have the same color. Thus $aiP_i$ is not a face. In particular
+$P_i$ cannot be a vertex of the link of $T$. The same applies
+to $Q_i$ and to every choice of $i$. The link circle of $T$ now
+has just six vertices. Up to exchanging $u,v$, it is
+\[
+                            j,x,u,k,v,y,j .
+\]
+In $\lk_K(i)$ the colors on this circle alternate, as two colors
+are already used by $a,b$. Thus $j,u,v$ have one color, and
+$k,x,y$ another. In particular $iju,ijv$ are not faces. Nor is
+$ijk$ a face, since that would put $ij$ in $S_k$ and give the
+face $kiju$ by suspension.
+
+We can now reverse the one-member implication used above. For
+$h\in W$ and $i\in T$ one has
+\begin{equation}\label{ten:q2iff}
+             ih\in S_j\quad\Longleftrightarrow\quad
+             e\cup\{h\}\text{ is a face of }K_{-i}.
+\end{equation}
+Indeed, if $ih\in S_j$, then $jh$ is an edge of $\lk_K(i)$.
+Any tetrahedron of this link containing $jh$ is a boundary ridge
+of the visible ball at $i$, so a visible simplex contains both
+$j,h$. It cannot contain $f$, since $ju$ is an old edge and
+would be an edge of $\lk_K(i)$, contrary to the equal colors of
+$j,u$. It must therefore contain $e$. The converse was proved by
+projection. An identical statement holds with $S_k,f$.
+
+For each $h\in W$ its two sets of neighbors in $T$, on the two
+spheres, cover $T$ by \eqref{ten:q2iff} and the visible-simplex
+argument. Any two such neighbors on one sphere give a triangle
+with $h$ there, by the two-member projection argument. The six
+second triangles were already exhausted. Hence $P_i$ has the two
+neighbors $a,b$ on $S_j$ and just $i$ on $S_k$, and conversely
+for $Q_i$. In $S_j$ the neighbors of $i$ are now exactly
+\[
+                             a,b,P_a,P_b,Q_i .
+\]
+The other candidates $k,u,v$ were excluded above. This gives
+degree five in a three-colored two-sphere, an impossibility.
+
+\subsection{Four vertices in no odd triangle}
+\label{ten:q2four}
+
+Take $h,v_1,v_2$ from the record description in
+Section~\ref{ten:q2data}. All three have zero single restoration
+count, and none occurs in any of the eight sets assigned to the
+two missing edges. For $i=1,2$, support inclusion gives the
+conclusion of Lemma~\ref{ten:chain} at $v_i,h$. Thus every
+neighbor of $v_i$ other than $h$ forms a triangle with $v_i,h$,
+and
+\[
+             \lk_K(v_i)\cap\lk_K(h)=\lk_K(v_i h).
+\]
+
+If $v_1v_2$ were an edge, then $h$ would be adjacent to every
+other vertex of its link. In fact $v_1v_2h$ would be a triangle.
+For any other triangle $v_1v_2w$ we would also have $v_2hw$,
+and the link intersection at $v_1,h$ would give $v_1v_2hw$.
+Yet $v_1v_2$ lies in no odd triangle by the two six-element sets
+of the record. Its link would be an even-degree two-sphere, hence
+three-colorable, in which each color occurs at least twice.
+It follows that $v_1v_2$ is a missing edge, say $e$.
+
+Delete $v_1$ and then $v_2$. The first deletion leaves the link
+of $v_2$ unchanged, since these two vertices were nonadjacent.
+More explicitly, every new visible facet uses only neighbors
+of $v_1$. The second deletion does not restore $f$, since
+$\{v_1,v_2\}$ would be a fifth disjoint restoring set for it.
+The two deletions therefore use the same link decompositions
+at $h$ as in Lemma~\ref{ten:chain}. For distinct surviving
+labels $a,b$ different from $h$, with absent triangles counted
+as having degree zero, the final degree of $hab$ has parity
+\[
+                    t_{hab}+t_{v_1ab}+t_{v_2ab}\pmod2 .
+\]
+Here $t$ on the right refers to the original table of triangle
+degrees. The link of $v_2$ was unchanged at the first step, so
+its contribution in the second step really is the original one.
+The sum is even. Each triple through $h$ within either six-set is
+matched by the triple with $h$ replaced by the corresponding $v_i$,
+and all other surviving pairs $a,b$ contribute zero.
+
+The new link of $h$ thus has only even-degree edges and is
+four-colorable. Deleting $h$ must restore an edge. If $f$ meets
+$\{v_1,v_2,h\}$, there is no edge available for this restoration.
+Otherwise the restored edge can only be $f$, giving
+$\{v_1,v_2,h\}$ as a fifth disjoint restoring set for $f$,
+contrary to Lemma~\ref{ten:budget}.
+
+\subsection{Three vertices in no odd triangle}
+\label{ten:q2three}
+
+Write $Z=\{j,k,t\}$, so $t$ restores both missing edges.
+There are two disjoint six-element sets, each with two equal-column
+pairs. We first determine which edge each pair restores and then
+where its endpoints occur.
+
+\paragraph{Deleting a pair.}
+Let $P=\{p,p'\}$ be any of the four pairs, choosing $p$ with
+$a_p=0$. The identical columns give the link intersection in
+Lemma~\ref{ten:chain}. The closed antistars $U_p,U_{p'}$ are
+four-colorable and their colorings agree after relabeling on the
+common boundary
+\[
+                         S_P=\lk_K(P).
+\]
+This is the edge-parity argument of Lemma~\ref{fb:twins}.
+Only $a_p=0$ is needed for this step. In particular, all vertices
+of $U_p$ lie on $S_P$, whereas $U_{p'}$ may have additional
+vertices. After deleting $p$, the link of $p'$ is the four-colored
+three-sphere $L'=U_p\cup U_{p'}$. Deleting $p'$ must now restore
+some missing edge.
+
+In fact deleting $P$ restores exactly the edge to which its unit
+was assigned. If neither member restores an edge individually,
+the pair is already one of the four sets for its assigned edge.
+For the other edge the pair is disjoint from all four sets.
+If $p'$ alone restores the assigned edge, the pair is again
+disjoint from all four sets for the other edge. Thus in both cases
+a restoration of that other edge would violate
+Lemma~\ref{ten:budget}. This argument also rules out $p$ being
+an endpoint of the edge restored singly by $p'$. Otherwise that
+edge would no longer be available at the second deletion.
+
+Say that $P$ restores $e$ if this is its assigned edge, exchanging
+$e,f$ for the present discussion when necessary. The second
+deletion has exactly one restored edge and the preceding link is
+four-colorable. By the visible-ball argument in
+\eqref{fb:suspension},
+\begin{equation}\label{ten:q2susp}
+                         L'=\partial e*S'
+\end{equation}
+for a three-colored two-sphere $S'$. The facets of $K_{-P}$ new
+relative to $K$ are exactly the maximal simplices of $e*S'$.
+Indeed all facets new at the first deletion contained $p'$ and
+disappear at the second. The other surviving facets are exactly
+the original ones avoiding $P$. There are two pairs restoring
+$e$ and two restoring $f$, since $j,t$ and $k,t$ already account
+for two sets at the respective edges.
+
+The missing edges are disjoint. Otherwise let $f=xv$ with
+$x\in e$. For any pair $P$ restoring $e$, if $v\notin P$ then
+$v$ is a neighbor of $p'$ and belongs to $L'$. It must be adjacent
+there to the pole $x$, although $xv$ is missing in $K_{-p}$.
+Thus $v$ would belong to both of the disjoint pairs restoring $e$.
+
+\paragraph{Locating the endpoints inside a six-set.}
+Fix $C=P\cup Q\cup\{r,s\}$, with $P$ restoring $e$. Every triple
+in $C$ is a face. Thus each pair of labels in $C\setm P$ belongs
+to both vertex links at $p,p'$. The link intersection makes
+$Q\cup\{r,s\}$ a four-vertex clique on $S_P$. Exactly one endpoint
+of $e$ lies in this clique. Without either pole the clique would
+lie in the three-colorable sphere $S'$ of \eqref{ten:q2susp},
+and the two poles are nonadjacent. In particular $e$ has one
+endpoint in $C$ and one outside.
+
+Suppose the endpoint in $C$ is $r$, interchanging $r,s$ if
+necessary. The recorded facet $PQs$ gives the triangle $Qs$ in
+$S_P$. All three of its vertices are different from the poles.
+Thus $Qs$ lies in the equatorial sphere $S'$ and $Qrs$ is a
+tetrahedron of $L'$. It belongs to one of $U_p,U_{p'}$, so
+$p_*Qrs$ is a facet of $K$ for some $p_*\in P$.
+
+We claim that every four-element subset of $C$ containing
+$p_*,r$ is a face. Sets avoiding $s$ are in $PQr$. Sets using
+$s$ and a member of $Q$ are in $p_*Qrs$. The remaining set is
+$Prs$, which is a face by the link intersection at $P$.
+Consequently every edge in the interior of the closed antistar
+of $p_*$ in $\lk_K(r)$ has even degree. Indeed an odd edge
+would have both endpoints in $C$ by the list of odd triangles,
+and then the four-element face just proved would put that edge
+on the boundary of the antistar.
+
+Now $a_r=0$, since $r$ lies outside $Z$ and the equal-column
+pairs. Also $t_{ruv}\equiv t_{p_*uv}\pmod2$ for all remaining
+pairs $u,v$, since the odd triples through either label are
+exactly its triples in $C$. By Lemma~\ref{ten:chain}, deleting
+$r,p_*$ must restore an edge. It cannot restore $e$, which has
+lost its endpoint $r$. If $p_*$ is an endpoint of $f$ as well,
+no restoration is possible. Otherwise $\{r,p_*\}$ would be a
+fifth disjoint restoring set for $f$, since $P$ was assigned
+to $e$ and $r$ is in none of the assigned sets. Both alternatives
+are impossible.
+
+Thus the endpoint of $e$ in $C$ belongs to $Q$. The same
+reasoning with $Q$ in the role of the first pair shows that the
+edge restored by $Q$ has its endpoint in $P$. These edges must
+be distinct, since an edge restored by a pair avoids both of its
+members. Indexing the two six-sets by $i=1,2$ we may therefore
+write
+\begin{equation}\label{ten:q2endpoints}
+  P_i=\{p_i,p_i'\},\quad Q_i=\{q_i,q_i'\},\quad
+                  e=q_1q_2,\quad f=p_1p_2 ,
+\end{equation}
+where $P_i$ restores $e$ and $Q_i$ restores $f$.
+
+The unprimed member of each pair must be the one with zero
+single restoration count. For instance, $p_i'$ is adjacent to
+every other vertex. If $a_{p_i'}=0$, the link decomposition
+from deleting $p_i'$ would force every other neighbor of $p_i'$
+to be adjacent to $p_i$, contradicting the missing edge $f$.
+Hence $p_i'$ alone restores $e$, and similarly $q_i'$ alone
+restores $f$.
+
+\paragraph{Reversing the order of insertion.}
+Starting from $K_{-P_i}$ insert $p_i$ to obtain $K_{-p_i'}$.
+Every visible facet contains $e$, since all facets of $K_{-P_i}$
+avoiding $e$ were already facets of $K$. There is at least one
+visible facet because $p_i$ was an original vertex. The edge
+$e$ survives this insertion, since $p_i'$ alone restores it.
+Lemma~\ref{lem:patch} therefore puts $e$ on the boundary of
+the visible ball. In particular $e\cup\{p_i\}$ is a triangle
+of $K_{-p_i'}$.
+
+Let $p_h$ be the other endpoint of $f$. It was a neighbor of
+$p_i'$ and so belongs to the equatorial sphere in
+\eqref{ten:q2susp} for the pair $P_i$. Thus $e\cup\{p_h\}$ is a
+triangle of $K_{-P_i}$. No facet visible from $p_i$ can contain
+$p_h$, since $f$ remains missing in $K_{-p_i'}$. This triangle
+also survives the insertion.
+
+Consequently in the fixed four-dimensional vertex figure at
+\emph{either} endpoint of $f$, both $p_1',p_2'$ restore $e$.
+So does $j$, by its suspension. Lemma~\ref{lem:restore} allows
+at most three single restorers of an edge in this figure. Thus
+$K_{-t}$ cannot contain $e$ together with either endpoint of $f$
+in a triangle. Such a triangle would supply a fourth restorer
+by projection to the original figure. This forward implication
+needs only strict support on the original neighbors, even if the
+deletion of $t$ creates new neighbors. By symmetry $K_{-t}$
+cannot contain $f$ together with either endpoint of $e$ in a
+triangle.
+
+The link of $t$ is four-colorable, so each visible simplex at $t$
+contains $e$ or $f$. Both kinds occur because both edges are
+restored. A simplex containing $e$ now avoids both endpoints of
+$f$, and a simplex containing $f$ avoids both endpoints of $e$.
+Two simplices of different kinds cannot share four vertices.
+This contradicts connectivity across ridges of the visible ball.
+
+The three possibilities in Section~\ref{ten:q2data} have all
+been excluded. This proves Proposition~\ref{ten:q2}.

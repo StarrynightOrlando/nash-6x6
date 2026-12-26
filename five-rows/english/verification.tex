@@ -1,0 +1,327 @@
+\section{Reproducing the finite arguments}\label{sec:verification}
+
+\subsection{Which computations enter which claims?}
+
+The source archive for the article contains the typesetting files.
+The separate computation archive contains the programs, integer
+witnesses and verification data. All paths and commands in this
+appendix are relative to the root of the computation archive. The
+files can be checked offline. Use Python with assertions enabled
+and a C17 and C++20 compiler. The test environment used Python
+3.13 and Zig 0.14.1 as the C and C++ driver. The Python verifiers
+use the standard library. The \file{-B} option merely suppresses
+bytecode files. On Windows, \file{py} can be used for \file{python}.
+
+The lower bounds use actual games. The proof for every even $n$
+uses a finite integer calculation for the sign rule, followed
+by a symbolic count. The two unrestricted exact upper bounds use
+a larger coverage computation. The following division of the work
+may help in checking the conclusions separately.
+\begin{center}
+\begingroup\tablefont
+\begin{tabular}{@{}p{.31\linewidth}p{.63\linewidth}@{}}
+\toprule
+Claim & Required verification\\
+\midrule
+39 and 75 are attained &
+Two explicit games, or the counts of Theorem~\ref{thm:seven}
+and \eqref{eq:sixswap}.\\
+Five-row lower bound &
+The prefix-minor and coefficient signs of Lemma~\ref{lem:flag},
+the fixed subsets and the block count.\\
+Five-row upper bound for all even $n\ge8$ &
+The geometric and signed-incidence arguments of
+Section~\ref{fb:section}. No eleven-label traversal.\\
+At most 39 equilibria &
+The five-dimensional covering lists and the 42-pair traversal,
+including the second-side terminal tests. Alternatively use the
+40-pair traversal and the 441-subfamily argument.\\
+At most 75 equilibria &
+The 39 upper bound, complete coverage of the forty-pair families,
+all relabelings and the lifting certificates.
+The tighter certificates give Theorem~\ref{thm:rigidity}.\\
+\bottomrule
+\end{tabular}
+\endgroup
+\end{center}
+
+\subsection{Examples, integer signs and the analytic refinements}
+
+The shortest checks of the two attaining games are
+\proofcode{python -B certificates/verify39.py}
+\proofcode{python -B certificates/six.py 6}
+The first tests all the support pairs in
+Proposition~\ref{prop:integer}. The second computes rational
+equilibria of \eqref{eq:swap6} and compares them with the two
+cyclic tests. Costs here are small. To check the general construction
+and the displayed weights and matrices use
+\proofcode{python -B certificates/strong.py --proof-only}
+\proofcode{python -B certificates/sequence.py --audit}
+\proofcode{python -B checks/article_tables.py --check}
+The prefix sign computation uses integer determinants throughout.
+The last command checks probability sums, distinct supports,
+strict comparisons and agreement between the computed tables and
+their typeset entries, including the pair frequencies at equality.
+
+The two further commands below check the fixed matrices and the
+illustrative ranks in Appendix~\ref{app:signed}. Row operations
+use integers. Each nonzero pivot acts by eliminating a column and
+then dividing out common integer factors. The proof that the
+matrix sizes in this calculation suffice for arbitrarily long
+sequences is given in the appendix.
+\proofcode{python -B checks/ranks_seven.py}
+\proofcode{python -B checks/signed_moments.py}
+
+The following commands group several additional checks.
+\proofcode{python -B Verify.py --extended}
+\proofcode{python -B Verify.py --structures}
+The first command includes the eleven-label family, independent
+support and radius checks, fixed-polar packings, the compression
+checks and the weighted covers of Appendix~\ref{app:core}. It also
+reconstructs the examples from the cyclic interpolation formula.
+The second covers the exchange, height and six-row calculations
+in the later appendices. The two commands check the file manifest
+when run from the distributed archive. None of these commands
+performs the eleven-label coverage search for the upper bounds.
+
+The finite refinements for eight, ten and twelve columns have separate
+checks,
+\proofcode{python -B Verify8.py --cpp}
+\proofcode{python -B Verify10.py --full --independent}
+\proofcode{python -B audit/adversarial/defect17.py}
+\proofcode{python -B VerifyRadius.py --full}
+The first compares the signed-incidence searches for
+Theorem~\ref{thm:eight}. Without \file{--cpp} the Python search
+is compared to the stored C++ table. The second checks the
+ten-column computation as explained below. The third gives the
+short-prefix verification in Theorem~\ref{thm:twelve}. The last
+regenerates the restricted eight-move computation in
+Proposition~\ref{prop:radius}, requiring support for unsigned
+128-bit integers in the C++ compiler. Omitting \file{--full}
+checks just the recorded counts and the final obstructions.
+
+\paragraph{Ten columns.}
+The reference search in \file{search/eight/distinct.cpp} is
+run without a record limit or node budget. For each of the
+25 choices of $(q,p)$ it must finish, and the number of records
+reported must equal the number of complete output lines. The
+driver compares each output to its reference in \file{work/d15}
+after normalizing line endings. The independent generator
+\file{search/ten/dual.cpp} uses the mathematical letter order in
+Section~\ref{fb:record} and registers each new four-label ridge
+as soon as it occurs. It checks equality of entire five-sets
+separately to exclude repeated facets. The different orderings
+can give different multiplicities. The comparison in
+\file{search/ten/match.py} requires an explicit row and label
+bijection with one common sign multiplier for every identification
+in either direction. There are $53,7,56,7,1$ signed classes in
+order of $q=0,\ldots,4$. The complete signed classes agree in
+both directions.
+
+The case verifier \file{search/ten/verify.py} checks all the
+maps for $q=0$ and the witness for each of the 53 representatives.
+The other cases use \file{check_twoholes15.py} and
+\file{positive_q.py}. The comparison of the 558 multisets in
+Appendix~\ref{ten:twist} uses \file{match_twisted.py}. The
+commands without \file{--full} or \file{--independent} check the
+stored records and geometric case hypotheses alone. The arguments
+from those hypotheses to the contradictions in the text are
+mathematical proofs. No numerical test of realizability is used.
+
+\subsection{From the last certificates back to the two simplices}
+
+The following levels use a separate working directory. Supply
+\file{--scratch} followed by a fresh directory name to change
+the default. Use \file{--zig} followed by the driver path if
+necessary, or use compatible compiler drivers in the environment.
+Use \file{--portable} for software bit extraction on processors
+without BMI2. Keep assertions enabled in every build. The number
+of workers changes scheduling only.
+
+\checkhead{Representative and lift verification}
+\proofcode{python -B ReplayUpper.py --mode selected --jobs 4 --extra}
+This starts with the surviving forty-pair records. It checks the
+subfamily count, each explicit relabeling, equality between the
+representative list and the packet inputs, and all the lift
+certificates by the C and Python verifiers. It does not check
+coverage of the first-side tables or the sign filters.
+
+\checkhead{Terminal replay}
+\proofcode{python -B ReplayUpper.py --mode terminal --jobs 4 --extra}
+This starts with the $\WideTable$ and $\TightTable$ stored terminal
+input tables. It reruns the independent checks of the local bounds,
+the two stable-set filters, the alternative cut calculation and the
+representative and lift checks. It assumes coverage by the stored
+terminal inputs.
+
+\checkhead{Full coverage}
+\proofcode{python -B ReplayUpper.py --mode all --jobs 8 --extra}
+This is the complete computation. The five-dimensional chain starts
+at the six-vertex simplex. The four-dimensional chain starts at the
+five-vertex simplex. Each generates its own ten-point list.
+The first-side sweeps then traverse the ten-point parents and the
+subsequent steps check the resulting lists. To check only the
+unrestricted five-row upper bound by the 42 route add
+\file{--goal 42}. A sample run is only a check of the environment.
+
+\checkhead{A separate first-side traversal}
+\proofcode{python -B ReplayUpper.py --mode cross --jobs 8}
+Run this after the full computation with the same scratch directory.
+It uses a C implementation of the 40-pair traversal with unrestricted
+first facets and exact storage of the visited subsets, without
+eviction. It compares the two sets of \emph{labeled} first-side
+tables, allowing different multiplicities. Thirty-two shards can
+also be run in separate ranges, and compared after all have
+finished.
+\ifdefined\CrossUnique
+The independent traversal and the main traversal gave the same
+$\CrossUnique$ different labeled tables. Both set differences
+were empty.
+\fi
+
+\checkhead{A repeated full run}
+\proofcode{python -B checks/input_coverage.py work/rebuild}
+Here \file{work/rebuild} denotes the scratch directory of a
+completed full run. The repeat used separate files for the six
+and eight residue classes of the parent list. Interleaving the
+files in order of increasing parent index reproduced all 400,061
+lines in each case. The checker compares every terminal-input
+line, in its original order, to the corresponding line in the
+archive. It also checks the integer counters of the two searches.
+The replay passed both comparisons and all subsequent filters,
+relabelings and lift checks. Its terminal verification totals
+were identical to those of the first run. The file
+\file{data/upper/input_coverage.json} records the counts and
+digests. This checks the execution of the coverage algorithm.
+Its mathematical justification is given in
+Sections~\ref{sec:geometry}--\ref{sec:lift}.
+
+\subsection{Data and implementation checks}
+
+The programs \file{extend.cpp} and \file{links.cpp} generate the
+parent lists. The separate C checks \file{route.c} and
+\file{route4.c} use explicit permutations or independent sign
+contradictions. The terminal inputs come from \file{shell.cpp}
+and \file{sh40.cpp}, with their respective included screens.
+The local link table is made by \file{linkvalue.cpp} and checked
+by \file{local_verify.c}. The main terminal programs are
+\file{gale.cpp} and \file{paircheck.cpp}. The independent balanced
+filter is \file{recheck40.c}. The alternative 42-pair proof uses
+\file{radon42.c} and the short cut certificates, whose final
+verifier is \file{check_cut42.py}. The files are under
+\file{proofs/upper6}, \file{search/forty} and
+\file{audit/independent}.
+
+The archive uses zero-based labels and one bit per label, or one
+bit per facet in a specified list. The last parent list has
+400,061 rows. Its SHA-256 digest, after removing carriage returns,
+is printed on two lines here.
+\begin{center}
+\small\ttfamily
+9ea8abb4619ac17b8a9aca5898a53724\\
+85395daead1ffff4bf198d7ce7bb09ff
+\end{center}
+The 42-pair search partitions the rows by residue modulo six,
+and the 40-pair search by residue modulo eight. The replay driver
+writes disjoint input files and interleaves their rows to verify
+equality to the original file, including its end. Each output row
+is a complete facet table, with repetitions retained. Statistics
+and file digests are supplied in \file{data/upper/totals.json}
+and \file{data/upper/verification.json}. Digests identify inputs
+and outputs. They do not prove the exhaustiveness of the loops.
+
+The short check \file{checks/extra_upper.py} verifies
+Example~\ref{ex:cycle} and the nonisomorphism test in
+Section~\ref{sec:rep}. When also given \file{--parents} and the
+path to the newly generated \file{g10.txt}, it checks the original
+constant-stride assignment independently. All facets avoiding
+the new label in a child table must be present in its parent.
+For each shard, one early and one late child identify unique
+parent indices $a,b$ in the generated list. If $h$ parents were
+read in that shard at positive constant step $p$, then
+\[
+             \left\lceil\frac{b-a}{h-1}\right\rceil
+              \le p\le\left\lfloor\frac{400\,060}{h-1}\right\rfloor .
+\]
+In all fourteen cases both bounds coincide, and $a\bmod p$ is
+the designated residue. The count $h$ equals the entire size of
+that residue class.
+
+\paragraph{Ranges of the finite objects.}
+A ten-point parent has at most 42 facets, an eleven-point
+five-polytope at most 56. Each of these facet subsets fits in a
+64-bit word. Every clique with positive demand uses at least
+three memberships and each facet occurs at most twice, so at most
+37 such cliques are needed in the final five-dimensional screen.
+There are $\binom{10}5=252$ possible parent facets. The full
+canonical bit string fits in four words. The eleven-point
+extension does not use that shorter encoding. Cache generations
+advance at most $42\cdot400\,061<2^{32}$ times per sweep.
+
+For the stored stable-set lists one can bound the indices without
+assuming a typical instance. For a $D$-regular graph on $f$ vertices
+the independence polynomial satisfies the weighted bound of
+Zhao~\cite[Theorem~2]{Zhao},
+\[
+                \sum_{I\ {\rm stable}} z^{|I|}
+                    \le \bigl(2(1+z)^D-1\bigr)^{f/(2D)}
+                       \qquad(z>0).
+\]
+At $D=5$, $f\le56$, $z=5/2$, divide by $z^{20}$ or $z^{21}$
+to bound the number of stable sets of the specified size by
+less than $2^{30}$. At $D=4$, $f\le35$, $z=1$, the same limit
+bounds the total number. These inequalities can be checked by
+raising to the power $2D$ and clearing denominators.
+
+An earlier auxiliary four-dimensional coverage checker allocated
+only 160 positions for the $\binom{10}6=210$ six-sets. We discarded
+that check. The distributed \file{route4.c} allocates 210 positions,
+checks the index before each write, and at ten vertices asserts
+the totals of 210 four-sets, 210 six-sets and 4,200 three-term
+relations. Both a standard rebuild and an instrumented rebuild
+checking undefined behavior reproduced the four-dimensional
+counts in Table~\ref{tab:parents} and the independent extension
+totals. The main generator and local capacity checker have separate
+storage. Their results did not depend on the earlier auxiliary
+array.
+
+\paragraph{Lifting packets.}
+The file \file{mapping.cert.gz} records the explicit permutations.
+The files in \file{data/upper/packets35} are the inputs and the
+preorder trees for the lift. After a case identifier, a split
+\file{s F} has two subtrees for the indicated five-set, exclusion
+first. The symbol \file{x} ends an inconsistent branch,
+\file{c} introduces a clique assignment, and \file{d} requires
+a complete graph search. The marker for an inactive state is a dot.
+The two file headers record the assumption $E(5,6)\le40$ and
+the exterior bound 35. The checks use both \file{--max40} and
+\file{--tight}. Their sources are \file{liftcheck.c} and
+\file{batch_verify.py}. Verification constructs the live states
+from the specified selections and the chosen branch. A claimed
+clique label is accepted only after pairwise conflict checks.
+The files are useful as local certificates even when the user
+chooses to check the full coverage in a separate run.
+
+\subsection{Scope of the kernel checks and computational assistance}
+
+The directory \file{lean} contains finite integer checks using Lean
+4.12.0 and ordinary kernel reduction. The files
+\file{Integer39.lean} and \file{Six75.lean} verify nonzero
+difference minors, distinct supports and exact best-response
+comparisons for the two attaining games. The files
+\file{FlagSeven.lean}, \file{Arc.lean} and the grouped checks
+created by \file{CheckArc.py} cover the fixed prefix and translated
+coefficient calculations. The real-variable arguments connecting
+these statements to the games are given in the text.
+The geometric reductions, the unbounded word arguments and the
+two exhaustive upper-bound computations have not been formalized
+in Lean.
+
+\paragraph{Disclosure.}
+OpenAI ChatGPT and Codex were used extensively in developing and
+checking arguments, constructing examples, writing and testing
+the verification software, and drafting and typesetting this
+manuscript. The independent computations described here use
+distinct implementations of specified steps. They share some
+mathematical reductions and inputs. They do not constitute an
+external peer review.

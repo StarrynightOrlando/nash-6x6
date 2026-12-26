@@ -1,0 +1,154 @@
+\section{Seven-label capacities and the cost of overlaps}
+\label{sx:groups}
+
+The weighted count \eqref{sx:weighted} has an unweighted counterpart.
+It is especially useful for highly neighborly polytopes.  We continue
+to assume that $K$ has all $m$ vertices.  For any seven-set $W$ the
+$k_W$ facets it contains are pairwise adjacent, as each pair shares
+five vertices.  We say that the group $W$ is active if $k_W\ge3$.
+Its demand is $k_W-2$, the number of omissions forced there by
+Lemma~\ref{lem:capacity}.  Put
+\[
+ Q=\sum_W(k_W-2)_+ .
+\]
+The integer $Q$ is an invariant of the facet family, independent of
+the second polar.
+
+Each facet belongs to at most three active groups.  Indeed, a group
+containing a facet uses at least two of its six neighbors.  Different
+neighbors from different groups are distinct because the union of
+two adjacent facets specifies their group.  Call a facet belonging to
+three active groups a \emph{triple overlap}.  Its six neighbors then
+have exactly three added labels occurring twice each, and all three
+groups have demand one.  Conversely, this pattern of added labels
+characterizes a triple overlap.  Let $\alpha$ be the largest size of
+a pairwise nonadjacent set of triple overlaps.
+
+\begin{lemma}\label{sx:charge}
+For any selection obeying the seven-label capacities,
+\[
+ 2u\ge Q-\alpha .
+\]
+More precisely, form a graph with active groups as vertices, joining
+two if they share a facet.  For a pairwise nonadjacent set $T$ of
+triple overlaps, delete all vertices of this graph used by $T$.
+Let $\nu(T)$ be the maximum number of distinct remaining edges that
+can be chosen subject to the degree at each vertex being at most
+its demand.  The minimum number of omissions under the capacity
+conditions alone is exactly
+\[
+ Q-\max_T\bigl(2|T|+\nu(T)\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+For each active group designate exactly its demand in omitted
+facets.  Facets designated three times cannot be adjacent since
+their common group would have demand one.  Thus at most $\alpha$
+are designated three times and all others at most twice.  This
+proves the inequality.  For the exact formula take $T$ to be the
+facets designated three times.  Every twice-designated facet gives
+one edge in the remaining graph, and two groups can share at most
+one facet.  The chosen edges obey the degree restrictions, so the
+total savings from repeated designations are at most
+$2|T|+\nu(T)$.
+
+Conversely, omit $T$ and the shared facet of every chosen edge.
+Two such edges cannot use the same facet.  If they did, the facet
+would be a triple overlap and some incident group of demand one
+would have been used twice.  The groups used by $T$ have already
+been met.  Meet each residual demand with individual omissions.
+This uses at most the displayed number, proving equality.
+\end{proof}
+
+The optimization concerns the first side alone.  Realizability on
+the second side and the signs in Lemma~\ref{lem:color} can impose
+further restrictions, as Example~\ref{sx:star-example} will show.
+
+\paragraph{Comparing the two counts.}
+Define
+\[
+ \begin{aligned}
+ D&=\sum_W b_W(2-k_W)_+ ,\\
+ A_0&=\sum_W(2-b_W)_+(k_W-2)_+ ,\\
+ H_0&=\sum_W(b_W-2)_+(k_W-2)_+ .
+ \end{aligned}
+\]
+Since $k_W+b_W\le7$, we have $H_0=2h_{43}+h_{33}+2h_{34}$.
+Separating positive and negative terms in \eqref{sx:weighted}
+gives the identity
+\begin{equation}\label{sx:unweighted}
+ 2Q=2m(n+1)-2R_3-4q+4R_2+D+A_0-H_0 .
+\end{equation}
+In particular,
+\[
+ 2\Delta\ge mn+
+ \left(m+2t-6q-R_3+2R_2+\frac{D+A_0-H_0}{2}-\alpha\right).
+\]
+If the parenthesis is at least $-3$, parity of $N$ and $N_\star$
+gives $N\le N_\star$.
+
+\subsection{A sufficient condition for a three-neighborly first polar}
+
+Here three-neighborly means that every set of at most three vertices
+is a face.  In general position the unique affine dependence on
+any eight points then has four coefficients of each sign, since
+the convex hull of at most three points cannot meet the convex
+hull of other vertices.  Thus in any seven-point basis every
+exterior point has four positive and three negative coordinates.
+In particular $k_W=4$ if and only if $b_W=3$, and $k_W=3$
+implies $b_W\le2$.  Formula \eqref{sx:unweighted} reduces to
+\begin{equation}\label{sx:neighborly}
+ Q=m(n+1)-h_{43}+(D+A_0)/2 .
+\end{equation}
+
+\begin{proposition}\label{sx:criterion}
+For three-neighborly $K$, let $\alpha_0$ be the maximum size of a
+pairwise nonadjacent set of triple overlaps whose three active
+groups all have $b_W=2$.  Then
+\[
+ h_{43}+\alpha_0\le m+3\quad\Longrightarrow\quad N\le N_\star .
+\]
+\end{proposition}
+
+\begin{proof}
+At a triple overlap $F_0$ the three active groups use all six
+neighbors, so every other group containing it has $k_W=1$.
+The weight sum at $F_0$ gives
+\[
+ \sum_{\substack{W\supset F_0\\k_W=3}}(2-b_W)
+   =\sum_{\substack{W\supset F_0\\k_W=1}} b_W .
+\]
+Unless all three active weights are two, each side is at least one.
+The two sides contribute to $A_0$ and $D$ respectively.  In a
+pairwise nonadjacent family of triple overlaps these groups are
+never reused.  Thus $\alpha\le\alpha_0+(D+A_0)/2$.  Combine
+Lemma~\ref{sx:charge} with \eqref{sx:neighborly}, and recall that
+$u=\Delta$ here.  The hypothesis gives $2\Delta\ge mn-3$,
+which suffices by parity.
+\end{proof}
+
+There is a further restriction on the local orders at any triple
+overlap counted by $\alpha_0$.  For its facet $F_0$ take an affine
+function $h$ vanishing on it and positive on the other vertices.
+Choose six affine coordinate functions $c_j$ restricting to the
+usual barycentric coordinates on $F_0$.  For each $j$ order the
+outside labels $x$ by $c_j(x)/h(x)$.  The minimum gives the vertex
+replacing $j$ across its ridge, and a maximum at $x$ means that
+$j$ is a separating label for $F_0\cup\{x\}$.  Indeed the signs of
+the $j$-coordinates of the other outside points $y$ in that basis
+are the signs of
+\[
+ c_j(y)/h(y)-c_j(x)/h(x).
+\]
+General position precludes ties.  By the four-against-four circuit
+condition each pair of outside labels precedes each other three
+times apiece.  The three replacing labels each give two minima and
+two maxima.  Hence each of the six relative orders of these three
+labels occurs once.  To verify this, record the first and last
+label of each order in a three-by-three table.  Its diagonal is
+zero and each row and column sums to two.  A repeated ordered pair
+would force a directed three-cycle with multiplicities two,
+contrary to the three-against-three pairwise comparisons.  Every
+other label is strictly between the first and last labels of each
+of the six orders.

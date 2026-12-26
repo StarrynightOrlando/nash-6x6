@@ -1,56 +1,41 @@
-# Nash equilibria in nondegenerate 6 × 6 bimatrix games
-
-[![DOI 10.5281/zenodo.25466972](https://zenodo.org/badge/DOI/10.5281/zenodo.25466972.svg)](https://doi.org/10.5281/zenodo.25466972)
+# Nash equilibria in nondegenerate bimatrix games
 
 **Shicheng Cao** · Independent Researcher · December 2026
 
-[**Read the nine-page preprint**](preprint.pdf) · [LaTeX source](source/main.tex) · [Optional incidence check](source/check_cyclic.py)
+## Nash equilibria in five-row bimatrix games and the 6 × 6 maximum
 
-> **Preprint v1 · Awaiting independent review · 待审预印本**
-> The manuscript proposes an upper bound. The exact maximum remains open. Comments on specific proof steps are welcome in [Issues](https://github.com/StarrynightOrlando/nash-6x6/issues).
+[**Read the English preprint**](five-rows/Cao-Nash-Five-Rows-and-Six-by-Six.pdf) · [LaTeX source](five-rows/english/main.tex) · [Reproduce the proofs](five-rows/README.md) · [Cite this manuscript](CITATION.cff)
 
-## What the paper claims
+The new manuscript presents computer-assisted proofs that the largest numbers of Nash equilibria are **75 in nondegenerate 6 × 6 games** and **39 in nondegenerate 5 × 6 games**. The [75-equilibrium example of von Stengel](https://doi.org/10.1007/PL00009438) attains the square upper bound. The paper also gives rational five-row counterexamples to the proposed value n² + 1 for every even n ≥ 6.
 
-The paper asks how many distinct Nash equilibria, pure or mixed, a nondegenerate bimatrix game with six strategies for each player can have.
+The preprint awaits independent review. [Questions about a proof step or a verification run](https://github.com/StarrynightOrlando/nash-6x6/issues) are welcome.
 
-| Setting | Bound on genuine Nash equilibria | Location |
-| --- | ---: | --- |
-| All nondegenerate 6 × 6 games | At most **85** | Theorem 1, Sections 2–5 |
-| One simplicial polar has twelve vertices and every triple is a face | At most **83** | Corollary 9 |
-| One polar is cyclic or has one round of the disjoint replacements specified in Section 6 | At most **75**, attained in the family | Theorem 10 |
+### From the earlier bound to the exact maximum
 
-The example with **75** equilibria is due to [von Stengel (1999)](https://doi.org/10.1007/PL00009438). The discussion of cyclic polytopes builds on [Ickstadt, Theobald and von Stengel, Theorem 6](https://arxiv.org/pdf/2609.24878#page=20). Section 6 extends the count to the specified replacements. It makes no claim about arbitrary sequences of flips.
+| Bound for 6 × 6 | Argument | Where to look |
+| ---: | --- | --- |
+| 111 | Count all vertices on one side | Introduction |
+| 85 | Delete vertices and count restored triangles | Proposition 4.2 |
+| 79 | Project to five rows, then average over labels | Lemma 2.4 and Theorem 12.1 |
+| **75** | Test which projected families can lift to six rows | Lemma 13.4 and Theorem 13.5, pp. 51–52 |
 
-## How the main argument works
+The pair count includes one artificial pair. A game with more than 75 equilibria would have at least 78 pairs. One five-row projection would have 40 pairs, and the lifting certificates exclude that possibility. Theorem 13.6 gives further restrictions at equality.
 
-A game with 85 Nash equilibria has **86** complementary pairs after including the artificial pair. In the proof, each selected facet on one side corresponds to one such pair.
+To reproduce the calculations, download the repository including the data files and work in [five-rows](five-rows/). The [verification guide](five-rows/README.md) distinguishes direct checks of examples, replays from stored inputs, and the complete computation from simplices. The latter includes two covering searches. The [recorded checks](five-rows/data/upper/verification.json) also include independent terminal arguments and a second implementation of the 40-pair traversal.
 
-1. **Count deletions.** Each old facet through a deleted vertex belongs to a unique group indexed by a newly exposed facet. The opposite polytope allows at most two selections per group.
-2. **Count missing triangles.** A missing triangle can be restored by at most four single-vertex deletions. Each triangle attaining four forces a distinct unselected facet.
-3. **Exclude equality.** At 88 complementary pairs, the restoring sets would force a graph on twelve vertices to be a union of complete graphs on five vertices. The parity of the number of pairs then gives the claimed bound when one graph is complete.
-4. **Handle the other graphs.** Local bipartite bounds on two vertex figures handle the case in which both graphs are incomplete.
+### Disclosure
 
-## Reproduce the document or the optional check
+OpenAI ChatGPT and Codex were used extensively to develop and check mathematical arguments, find examples, prepare the software and draft the manuscript. The independent checks use different algorithms or implementations at specified steps. Some geometric arguments are common to the checks. The full proof has not been formalized or externally peer-reviewed.
 
-From the repository root, run the following in a shell with Tectonic and Python installed.
+## Earlier preprint on the bound of 85
 
-```sh
-cd source
-tectonic main.tex
-python check_cyclic.py
-```
+[**Read the original nine-page preprint**](preprint.pdf) · [Original LaTeX](source/main.tex) · [Incidence check](source/check_cyclic.py) · [Original citation](source/CITATION-v1.cff) · [Original project notes](preprint-v1.md)
 
-The figure is included as a vector PDF. Regenerating it with `python transition.py` is optional and requires ReportLab. The incidence check uses the Python standard library only, with assertions enabled. It checks all 322 admissible sets of starts in Section 6 and the count of 76 complementary pairs for the swap labeling.
+Cao, S. (2026). *At most 85 Nash equilibria in a nondegenerate 6 × 6 bimatrix game* (Version 1.0.0). [DOI 10.5281/zenodo.25466972](https://doi.org/10.5281/zenodo.25466972).
 
-The check covers finite incidence statements in Section 6 only. The general upper bound is a mathematical argument in the paper and has not been formally verified.
+The linked DOI identifies the earlier paper. The newer manuscript has a different title and includes the finite upper-bound proofs. Its proof of 75 does not require 85 as a premise.
 
-## Citation and disclosure
-
-To cite this version, use the Zenodo DOI for v1.0.0.
-
-> Cao, S. (2026). *At most 85 Nash equilibria in a nondegenerate 6 × 6 bimatrix game* (Version 1.0.0) [Preprint]. Zenodo. [https://doi.org/10.5281/zenodo.25466972](https://doi.org/10.5281/zenodo.25466972)
-
-For the work across all versions, use [10.5281/zenodo.25466971](https://doi.org/10.5281/zenodo.25466971). This DOI resolves to the latest version. [CITATION.cff](CITATION.cff) recommends the specific version above.
+The following account accompanies the earlier preprint and describes the state of the work when that paper was written.
 
 ### Statement on human and AI contributions
 

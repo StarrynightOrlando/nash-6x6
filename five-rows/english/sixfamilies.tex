@@ -1,0 +1,423 @@
+\section{Deletion and restored faces in six dimensions}
+\label{sx:deletion}
+
+Throughout these appendices on six rows, $n\ge6$ is even, $m=n+6$,
+and $N$ counts the artificial pair.  Write
+\[
+ U(v)=\frac{v(v-5)(v-4)}6,\qquad
+ U=U(m),\qquad
+ \Delta=U-N,\qquad
+ N_\star=U-\frac{mn}{2}=\frac{m(n^2+2)}6 .
+\]
+Here $U$ is the largest possible facet count on the first side.
+The comparison value $N_\star$ is even, since $m$ and $n^2+2$
+are both even and $3$ divides $m(n^2+2)$.  We first give a bound
+valid for every first polar and then develop criteria for proving the
+stronger inequality $N\le N_\star$ in particular families.  All the
+arguments are geometric or combinatorial.  The finite examples serve
+to check hypotheses and illustrate limitations.
+
+\begin{theorem}\label{sx:general}
+For every nondegenerate six-row game,
+\[
+ 7\Delta\ \ge\ 2m(n+1)-2\mathbf1_{\{n=10\}} .
+\]
+At $n=10$, equality forces two or three missing edges in the first
+polar.  Each of them has five restorers.
+\end{theorem}
+
+The numerical estimate follows in this section.  The final restriction
+at $n=10$ uses Proposition~\ref{sx:ten} below.  The method keeps track of
+which missing triangles can be restored as well as how many edges are
+missing.  This distinction matters because the two contributions have
+opposite signs in the six-dimensional facet formula.
+
+\subsection{Weighted groups of seven labels}
+
+We may assume general affine position as in Lemma~\ref{lem:polar}.
+If $K$ has fewer than $m$ vertices, then
+\[
+ \Delta\ge U(m)-U(m-1)=\frac{(n+1)(n+4)}{2}
+            \ \ge\ \frac{2m(n+1)}7 .
+\]
+Indeed, for $v\ge8$ the number of missing triples is at least
+$(v-2)/3$ times the number of missing edges, so the facet formula
+of Lemma~\ref{lem:volume} gives the bound $U(v)$.  The case of seven
+vertices is a simplex.  We henceforth assume that all $m$ vertices
+are present.
+
+Denote by $q$ the number of missing edges of $K$ and by $t$ the number
+of missing triples, including the $t_b$ triples containing a missing
+edge.  A missing triple among the other $t-t_b$ is a minimal nonface.
+With $F$ facets in total and $u$ omitted facets, we have
+\begin{equation}\label{sx:facets}
+ F=f_2-2f_1+2f_0=U-t+2q,\qquad \Delta=t-2q+u .
+\end{equation}
+For a nonface $T$ let $R(T)$ be its set of restorers and
+$r(T)=|R(T)|$.  Write $R_2,R_3$ for the sums of $r(T)$ over missing
+edges and missing triples, respectively.
+
+When deleting $i$ forms $K_{-i}$, let $B_i$ be the number of new facets,
+$a_i$ the number of restored edges and $c_i$ the number of restored
+triples.  Each old facet survives $m-6$ deletions.  The total number of
+missing edges in the deleted polytopes is $(m-2)q-R_2$, and the
+corresponding number for triples is $(m-3)t-R_3$.  Subtracting the
+surviving facets from the sum of the facet counts gives
+\begin{equation}\label{sx:totalnew}
+ B_*:=\sum_i B_i=\frac{mn(n+1)}2-3t+R_3+8q-2R_2 .
+\end{equation}
+
+For each seven-set $W$ let $k_W$ count old facets contained in $W$,
+let $m_W$ count the selected ones, and put
+\[
+ b_W=\#\{i\in W:W\setm\{i\}\text{ is a new facet of }K_{-i}\}.
+\]
+The last count records which of the seven labels can be separated
+from the other outside points by the opposite hyperplane.
+Lemma~\ref{lem:patch} gives $\sum_{W\supset D}b_W=6$ at each old
+facet $D$.  Summing over all facets, and then over the selected ones,
+yields
+\[
+ \sum_W b_W=B_*,\qquad
+ \sum_W b_W k_W=6F,\qquad \sum_W b_W m_W=6N .
+\]
+By Lemma~\ref{lem:capacity}, $m_W\le2$.  Thus $3N\le B_*$, and
+\begin{equation}\label{sx:weighted}
+ \sum_W b_W(k_W-2)=2m(n+1)-2R_3-4q+4R_2 .
+\end{equation}
+
+There is a useful exact formula at each vertex as well.  Let $d_i$
+denote its degree, $\delta_i=m-1-d_i$ its missing degree, and $u_i$
+the number of omitted facets through it.  Define the nonnegative
+integers
+\[
+ \Lambda_i=\sum_{\substack{W:\ W\setm\{i\}\ \mathrm{new}\\
+                       \mathrm{in}\ K_{-i}}}(2-m_W),
+ \qquad \Lambda=\sum_i \Lambda_i=2B_*-6N .
+\]
+In the sum, $W$ always contains $i$.  Then
+\begin{equation}\label{sx:local}
+ u_i=2d_i-8+4a_i-2c_i+\Lambda_i .
+\end{equation}
+Indeed, if $t_i$ counts missing triples through $i$, the vertex figure
+has $\binom{m-1}{2}-t_i$ edges.  Its facet count is
+$F_i=2\binom{m-1}{2}-2t_i-6d_i+12$.  The groups from this deletion
+partition the facets through $i$ by Lemma~\ref{lem:patch}, whence
+$u_i=F_i-2B_i+\Lambda_i$.  Finally
+\[
+ B_i=F_i+U(m-1)-U(m)+t_i+c_i-2\delta_i-2a_i ,
+\]
+which proves \eqref{sx:local}.
+
+\subsection{Saturated restoration and overlapping missing faces}
+
+In the affine basis $W$, each point outside $W$ has seven nonzero
+barycentric coordinates.  A coordinate positive on all outside points
+corresponds to an old facet, and one negative on all outside points
+corresponds to a new facet after deletion of that coordinate label.
+This is the hyperplane test on the six remaining points.
+
+For $k,b\ge0$ write $h_{kb}=\#\{W:k_W=k,\ b_W=b\}$.
+A missing $h$-set has at most $7-h$ restorers by
+Lemma~\ref{lem:restore}.  If it has that many and is minimal, the
+union $W$ with its restorers satisfies $k_W=h$ and $b_W=7-h$.
+Conversely, when $k_W+b_W=7$, let $T$ be the labels whose removal
+from $W$ gives old facets.  The signs of every exterior point in
+this basis are positive exactly on $T$.  Moving its negative terms
+to the other side shows that the convex hull of $T$ meets the convex
+hull of other vertices.  Every proper subset of $T$ lies in an old
+facet.  All remaining labels in $W$ restore $T$ since the new facets
+contain it.  This proves the converse and uniqueness of $W$.
+
+In particular $h:=h_{34}$ counts the minimal missing triples with
+four restorers.  Their groups have pairwise disjoint collections of
+old facets, since two weights of four at one facet would exceed six.
+Each such group requires an omission, so
+\begin{equation}\label{sx:h}
+ u\ge h,\qquad t\ge t_b+h .
+\end{equation}
+
+For a missing edge $e$ there is an additional restriction
+\begin{equation}\label{sx:edge}
+ \#\{T\supset e:|T|=3,\ r(T)=4\}\le 2\binom{r(e)}4 .
+\end{equation}
+To see this, write $T=e\cup\{z\}$.  Its restorers lie in
+$R(e)\setm\{z\}$.  For a fixed four-set $J=R(T)$ and any $j\in J$,
+the forced face in Lemma~\ref{lem:restore} gives the facet
+$e\cup(J\setm\{j\})\cup\{z\}$ of $K_{-j}$.  Varying $z$ gives
+facets through one fixed ridge, of which there are at most two.
+
+The same observation bounds a term used later.  If $k_W=b_W=3$,
+one coordinate varies in sign.  Choose an outside point with that
+coordinate negative.  Its positive coordinates form a minimal missing
+triple $T$ restored by the three negative constant coordinates.  Fixing
+$T$ and these three restorers leaves at most two possible seventh
+points, by the same ridge argument.  If $T$ has four restorers then
+its unique group of type $(3,4)$ already uses one possibility for
+each choice of three of them.  Consequently
+\[
+ h_{33}\le 2g_3+4h ,
+\]
+where $g_3$ counts the minimal missing triples with exactly three
+restorers.
+
+\subsection{Two estimates for the loss}
+
+First give each missing edge in a missing triple $T$ the weight
+$4-r(T)$.  Each weight is used at most three times.  If an edge has
+$r\le3$ restorers then its $m-2$ triples give at least
+$(m-2)(4-r)+r$, since the triples containing a restorer give one
+extra unit each.  If $r=4$ or $5$, \eqref{sx:edge} gives at least
+$m-4$ or $m-12$ units, respectively.  Adding $6r$ gives at least
+$m+18$ in each of the six cases $0\le r\le5$, for $m\ge12$.
+It follows that
+\[
+ 3(4t-R_3+2R_2)\ge(m+18)q .
+\]
+Together with \eqref{sx:totalnew} and $3N\le B_*$, this proves
+\begin{equation}\label{sx:four}
+ 4\Delta\ge m(n+1)+\frac{n-6}{3}q+u .
+\end{equation}
+
+For the second estimate retain the exact shortfall
+$\lambda=\sum_T(3-r(T))_+$ over all missing triples, with
+$x_+=\max\{x,0\}$.  By \eqref{sx:edge},
+\[
+ R_3-3t\le h-\lambda+\sum_{e}2\binom{r(e)}4 ,
+\]
+where the sum is over missing edges.  Thus
+\begin{equation}\label{sx:hbudget}
+ h\ge m(n+1)-3\Delta-8q+\lambda+
+       \sum_e\left(2r(e)-2\binom{r(e)}4\right).
+\end{equation}
+Every summand is nonnegative.  Eliminating $h$ by
+$\Delta\ge t_b-2q+2h$ gives
+\begin{equation}\label{sx:seven}
+ 7\Delta\ge 2m(n+1)+t_b-18q .
+\end{equation}
+For use with the last term, inclusion and exclusion in the graph
+of missing edges gives
+\begin{equation}\label{sx:bad}
+ t_b=(m-2)q-\sum_i\binom{\delta_i}{2}+\tau ,
+ \qquad
+ \Delta\ge f(q)+u,\quad f(q)=q(n+2)-\binom q2 ,
+\end{equation}
+where $\tau$ counts triangles in that graph.
+
+\subsection{A coloring test for small numbers of omissions}
+
+\begin{lemma}\label{sx:odd}
+For $d=5,6$, if the graph of a simple $d$-polytope is nonbipartite,
+deleting at most three vertices cannot make it bipartite.
+Consequently, if a simplicial $d$-polytope has $v$ vertices and
+fewer than $v(v-d)/(2d)$ missing edges, every induced bipartite
+family in its facet adjacency graph omits at least four facets.
+\end{lemma}
+
+\begin{proof}
+A nonbipartite simple polytope has an odd polygonal face.  Indeed
+the boundary is simply connected and the boundaries of its
+two-dimensional faces generate the relations among edge walks.
+If three or fewer deletions suffice, every four-face containing the
+odd polygon must contain at least three deleted vertices by
+Lemma~\ref{lem:fourcolour}.  All three lie in their common
+intersection, the polygon itself.  In any such four-face no deleted
+vertex can be restored to the given coloring, since then at most
+two deletions would suffice.
+
+Suppose first that a deleted vertex is isolated among the three
+on the polygon.  In a four-face containing the polygon, the two
+three-faces through that vertex which avoid the full polygon each
+meet it along one incident edge.  Each sees just the one deletion.
+The three surviving neighbors in each such three-face must be
+monochromatic.  This follows by counting degrees of the two colors
+in the cubic graph with one vertex deleted, since the difference
+of the two counts of lost neighbors is divisible by three.  The two
+triples cover all four neighbors and overlap, so the vertex can be
+restored, a contradiction.
+
+Otherwise one of the three deleted vertices has both polygon
+neighbors deleted.  Every pair of its $d-2$ other incident edges
+together with the polygon spans a four-face by simplicity.  Their
+other endpoints must have different colors in order to prevent
+restoration in that four-face.  There are at least three such
+endpoints, which is impossible.
+
+Finally, a bipartite facet adjacency graph gives a proper vertex
+coloring of the simplicial polar with $d$ colors by propagation
+over the boundary.  Each spherical two-cell of the dual has even
+length, so returning around it preserves all colors.  The
+monochromatic pairs of $d$ vertex classes of total size $v$ number
+at least $v(v-d)/(2d)$ by convexity.  All are missing edges.
+\end{proof}
+
+In particular, $u\ge4$ when $12q<m(m-6)$.  At vertex $i$, put
+$v_i=m-1-\delta_i$ and let $p_i$ count minimal missing triples
+through $i$.  The vertex figure has at most $q-\delta_i+p_i$
+missing edges.  A missing pair of its labels is either an old
+missing edge or completes such a triple with $i$.  Hence
+\begin{equation}\label{sx:vertexcolor}
+ q-\delta_i+p_i<\frac{v_i(v_i-5)}{10}
+       \quad\Longrightarrow\quad u_i\ge4 .
+\end{equation}
+\subsection{Removing the dependence on the missing graph}
+
+\paragraph{At least fourteen columns.}
+Assume $7\Delta<2m(n+1)$.  Counting a missing triple at most three
+times gives
+\[
+ \Delta\ge t_b-2q\ge \frac{q(n-2)}3,\qquad
+ q<\frac{6(n+6)(n+1)}{7(n-2)} .
+\]
+For $n\ge16$ the strict bound implies $q\le n+6$.  If $q\ge n-8$,
+concavity of $f$ in \eqref{sx:bad} gives a contradiction since
+\[
+ f(n-8)=\frac{(n-8)(n+13)}2,\qquad
+ f(n+6)=\frac{(n+6)(n-1)}2
+\]
+are both at least $2m(n+1)/7$.  Thus $q\le n-9$.  For $n\ge18$
+this implies $q\le2n-27$, so
+$t_b-18q\ge(n-14)q-\binom q2\ge0$, contradicting \eqref{sx:seven}.
+
+For $n=16$, $U=1122$ and $N$ is even, whence $\Delta\le106$.
+We have $q\le7$.  At $q=7$, $f(7)+4=109$ is already too large.
+For $0\le q\le6$ we have $7\Delta\ge748+2q-\binom q2\ge745$,
+again impossible.  For $n=14$, $U=800$ gives $\Delta\le84$ and
+$q\le21$.  The range $7\le q\le21$ is excluded by evaluating $f$
+at its endpoints.  At $q=6$, $f(6)+4=85$.  Finally for $q\le5$,
+\eqref{sx:seven} gives $7\Delta\ge600-10=590$, more than $7\cdot84$.
+
+\paragraph{Twelve columns.}
+Here $m=18$ and $U=546$.  A violation would give $\Delta\le66$.
+First $q\le19$, then $q\le5$ by $f(6),f(19)>66$.  Inequality
+\eqref{sx:seven} excludes $q\le2$.  Put $g=t-t_b-h$ and
+$d=16q-t_b$.  The inequalities above now read
+\[
+ h\ge36-8q+\lambda,\quad u\ge h,\quad
+ u+h+g\le66-14q+d,\quad 0\le d\le\binom q2 .
+\]
+For $q=5$ we have $u\ge4$, $h+g\le2$ and $u\le6$.
+For $q=4$ we have $u\ge h\ge4$, $h+g\le10$ and $u\le10$.
+Substituting $p_i\le h+g$ and $0\le\delta_i\le q$ gives
+\eqref{sx:vertexcolor} at every vertex in either case.  This
+would force $6u=\sum_i u_i\ge72$.
+
+There remains $q=3$.  We have $h\ge12+\lambda$ and
+$u+h+g\le24+d\le27$.  In particular,
+\[
+ \lambda\le1,\qquad u\le12+d-g,\qquad h+g\le15 .
+\]
+Write $D=\{i:\delta_i\ge2\}$.  For $i\notin D$,
+\eqref{sx:vertexcolor} gives $u_i\ge4$.
+Now let $Z=\{i:a_i=0\}$ and $z=|Z|$.  Every triple restored by
+$i\in Z$ is minimal, since otherwise $i$ would restore a missing edge.
+Write $c_i=h_i+g_i$ there according as the triple has four restorers
+or fewer.  We have $\sum_{i\in Z}g_i\le3g$.  Each of the $h_i$
+groups of type $(3,4)$ consists of old facets through $i$ and
+requires an omission distinct from the others.  Using $u_i\ge h_i$
+in \eqref{sx:local} yields
+\[
+ 3u_i\ge26-2\delta_i-2g_i\qquad(i\in Z).
+\]
+Sum this over $Z$, use $\sum_i\delta_i=6$ and add four per vertex
+outside $Z\cup D$.  The result is
+\[
+ 72+6d-6g\ \ge\ 6u\ \ge\
+ 68-4|D|+\frac{14z}{3}-2g .
+\]
+Each missing edge has at most five restorers.  Two meeting missing
+edges form a triple with at least two restorers since $\lambda\le1$.
+Those restorers are common to both edges.  Thus $z\ge3$ always,
+$z\ge5$ when two edges meet, and $z\ge7$ for a connected graph
+of three edges, ignoring isolated vertices.  In the latter case,
+adding each edge in connected order introduces at most three new
+restorers.  The four possibilities are
+\[
+ \begin{array}{clcc}
+ \toprule
+ d&\text{missing edges}& |D|\text{ at most}&z\text{ at least}\\
+ \midrule
+ 0&\text{three disjoint}&0&3\\
+ 1&\text{one meeting pair}&1&5\\
+ 2&\text{a path or a triangle}&3&7\\
+ 3&\text{a star}&1&7\\
+ \bottomrule
+ \end{array}
+\]
+In every row $14z/3>4+4|D|+6d$, a contradiction.
+
+\paragraph{Six, eight and ten columns.}
+Each degree in the six-dimensional polytope is at least six,
+so $\delta_i\le m-7$ and
+$\sum_i\binom{\delta_i}2\le(m-8)q$.  Hence $t_b\ge6q$ and
+$\Delta\ge4q$.  The following table assumes the indicated upper
+bound on $\Delta$ and applies this last inequality, \eqref{sx:seven},
+\eqref{sx:bad} and $u\ge4$ for $12q<m(m-6)$.  Here
+$t_{\min}=t-t_b$.
+\[
+\begin{array}{cccccc}
+\toprule
+ n&\Delta\text{ at most}&q\text{ initially at most}
+ &q\text{ remaining}&t_{\min}\text{ at most}&u\text{ at most}\\
+\midrule
+ 6&22&5&2&3&7\\
+ 8&34&8&3&3&7\\
+ 10&48&12&4&2&6\\
+\bottomrule
+\end{array}
+\]
+For clarity, on the respective upper ranges $3\le q\le5$,
+$4\le q\le8$ and $5\le q\le12$, the lower bounds on $\Delta$
+from $f(q)+u$ are $25,38,50$.  On the lower ranges $q\le1$,
+$q\le2$, $q\le3$, the lower bounds on $7\Delta$ from
+\eqref{sx:seven} are $160,239,337$.  The last two columns use
+$u+t_{\min}\le\Delta-f(q)$ and $u\ge4$.  In each row
+$q-\delta_i+t_{\min}<v_i(v_i-5)/10$ for
+$0\le\delta_i\le q$.  Thus $6u\ge4m$ by \eqref{sx:vertexcolor},
+contradicting the last column.  Parity gives
+$\Delta\ge24,36,50$ respectively.  This proves the bound in
+Theorem~\ref{sx:general}.
+
+\subsection{The boundary value at ten columns}
+\label{sx:boundary}
+
+Suppose that $n=10$ and $\Delta=50$, so $m=16$, $U=352$ and
+$N=302$.  Then $q\le12$, and \eqref{sx:seven} requires $q\ge1$.
+The range $5\le q\le12$ is excluded using $f(q)$ and, at $q=5$,
+the additional $u\ge4$.  At $q=4$ we have $t_b\ge50$,
+$u+t_{\min}\le8$, and $t_{\min}\le4$.  Applying
+\eqref{sx:vertexcolor} at every vertex gives $u\ge11$, impossible.
+Thus $1\le q\le3$.
+
+We next show that every missing edge has five restorers.  We have
+\begin{equation}\label{sx:tenh}
+ \begin{aligned}
+ h&\ge26-8q+\lambda+
+       \sum_e\left(2r(e)-2\binom{r(e)}4\right),\\
+ u+t_{\min}&\le50-12q+\binom q2 .
+ \end{aligned}
+\end{equation}
+For $q=1,2$ the inequality $u\ge h$ gives $h\le19,13$ respectively.
+For $q=3$ we first get $t_{\min}\le13$.  Any vertex with $u_i\le3$
+must have
+\[
+ p_i\ge\left\lceil v_i(v_i-5)/10\right\rceil-3+\delta_i\ge9 .
+\]
+At most four vertices qualify since $\sum_i p_i=3t_{\min}$.
+Hence $6u\ge4(16-4)$, so $u\ge8$ and $t_{\min}\le9$.
+The displayed threshold now allows only $\delta_i=3$ at such
+a vertex, and there is at most one.  We get $u\ge10$ and
+$t_{\min}\le7$, so every vertex requires four omissions.  Thus
+$u\ge11$ and $h\le6$.
+
+The values $q=1,2,3$ now give upper bounds $1,3,4$ respectively
+on $\lambda$ plus the sum in \eqref{sx:tenh}.  If $r(e)\le2$,
+each of the fourteen triples containing $e$ contributes at least
+one to $\lambda$.  For $r(e)=3,4$ the summand for $e$ alone is six.
+Only $r(e)=5$ remains.
+
+\input{six_ten.tex}
+\input{six_groups.tex}
+\input{six_lift.tex}
+\input{six_orders.tex}
+\input{six_flips.tex}

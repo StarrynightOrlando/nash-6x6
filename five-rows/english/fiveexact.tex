@@ -1,0 +1,234 @@
+\section{The exact maximum in five rows and six columns}
+\label{sec:fiveexact}
+
+\begin{theorem}[Computer-assisted]\label{thm:39}
+A nondegenerate $5\times6$ bimatrix game has at most 39 Nash
+equilibria. This bound is sharp.
+\end{theorem}
+
+\subsection{The two finite searches}\label{sec:sweeps}
+
+We give the finite assertion used for the upper bound, followed
+by two additional ways of checking the exclusion. The same search
+with the smaller threshold will supply the input to the square
+problem.
+
+\begin{lemma}[Finite coverage]\label{lem:fortysweep}
+With eleven labels the following statements hold.
+\begin{enumerate}
+ \item No first-side facet table and rank-four Gale realization
+       can select at least 42 facets of a simplicial five-polytope.
+ \item If there are exactly 40 selected facets, their family agrees,
+       up to a simultaneous permutation of labels, with one of the
+       $\CountReps$ families in the supplied representative list.
+\end{enumerate}
+The second assertion is a necessary condition. It makes no
+realizability claim for the list.
+\end{lemma}
+
+\begin{proof}[Proof by finite computation]
+Use the ten-point parent list of Table~\ref{tab:parents}. The
+induction in Section~\ref{sec:cover} ensures that, up to a
+permutation, a minimizing deletion of every relevant realization
+has its parent on this list. The final search can be specified
+by the following loops.
+
+\begin{enumerate}
+ \item For each parent and each possible first facet grow the
+    visible prefix of Section~\ref{sec:prefix}. At every possible
+    stopping point construct the full eleven-label table by the
+    separating ridges. Require the minimum-patch conditions and
+    \eqref{eq:cliquetest}. For the target 40 also use
+    \eqref{eq:localbudget}.
+ \item Keep a table if it admits two disjoint stable sets of the
+    required size, with the local color bounds when used, and
+    the first-side signs have not led to a contradiction.
+ \item On each retained table enumerate the stable sets again and
+    examine \emph{every} disjoint pair. Test the alternating
+    cofactors, cuts and, where still necessary, the three-term
+    relations on $G$. Save every surviving selected family.
+\end{enumerate}
+
+The last step is implemented in two ways. At the threshold 42 take
+the union of the two stable sets and choose one common cofactor
+direction in each connected component of its induced graph.
+Along an edge the common four-set propagates the direction from
+one facet to the next. One component can be fixed by a global
+reversal, and both choices are considered for every other
+component. These choices may include unbalanced colorings, which
+only enlarge the test. At the threshold 40 use the two stable
+sets themselves as the two colors. Multiplication by the coherent
+orientation gives the common cofactor sign at each chosen facet.
+All colorings relevant to the actual two classes occur because
+all disjoint pairs have been enumerated, including different
+partitions of the same union.
+
+\begin{table}[tbp]
+\centering\tablefont
+\caption{Complete traversals at the two thresholds. The first
+part counts visits, including repeated tables. The second part
+counts terminal tests and surviving records before relabeling.}
+\label{tab:sweep}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Stage & 42 pairs & 40 pairs\\
+\midrule
+Ten-point parents &400\,061 &400\,061\\
+Shelling prefixes after caching &$\WideStates$ &$\TightStates$\\
+After minimum-patch tests &$\WidePossible$ &$\TightPossible$\\
+After six-set capacities &$\WideCliques$ &$\TightCliques$\\
+After link capacities &--- &$\TightLinks$\\
+Disjoint stable sets exist &$\WideStable$ &$\TightStable$\\
+First-side tables passed on &$\WideTable$ &$\TightTable$\\
+\midrule
+Stable sets in terminal test &$\WideSingles$ &$\TightSingles$\\
+Disjoint pairs &$\WidePairs$ &$\TightPairs$\\
+Cofactor orientations tried &$\WideSigns$ &$\TightSigns$\\
+Surviving records &$\WidePending$ &$\TightPending$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:sweep} records the two complete traversals. In the
+first, none of the $\WideSigns$ orientations survived the cofactor
+and cut tests to require a rank-four three-term test. This proves
+the first assertion. In the second, $\TightPending$ records survived.
+Each contains the whole first-side table and the mask of the
+chosen forty facets. Remove all unchosen facets and map each
+remaining family to a representative on eleven labels. A separate
+verification applies the recorded permutation to every one of
+the forty sets of each source record and compares the resulting
+family with the indicated target. All records matched, and every
+one of the $\CountReps$ target rows was used. No other facet of a
+source table is used in this identification.
+
+\ifdefined\IndependentFilters
+An independent terminal program uses a different greedy ordering
+in the stable-set recursion and propagates the orientation starting
+at the last facet. It detects a failed cut by testing whether a
+monochromatic side together with the kernel of the cut contains
+a selected facet. For both thresholds, the multiset of entire
+tables with their surviving selection masks agreed with the
+first terminal computation.
+\fi
+The complete replay procedure is given in
+Appendix~\ref{sec:verification}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:39}]
+By Lemma~\ref{lem:color}, more than 39 equilibria would imply at
+least 42 pairs. The reductions of Section~\ref{sec:geometry} and
+Lemma~\ref{lem:fortysweep} exclude this. Proposition~\ref{prop:integer}
+gives 39, as does Theorem~\ref{thm:seven}.
+\end{proof}
+
+\subsection{A second terminal argument using short sign certificates}
+\label{sec:cuts}
+
+There is an alternative to testing the orientations of balanced
+pairs at the \emph{terminal} step for 42. Start with the same
+$\WideTable$ first-side tables, which have already passed the
+existence test for two disjoint stable sets of size 21.
+For each six-set whose capacity is exceeded, branch on deletions
+from its clique until at most two remain. For any odd cycle still
+present at least one of its members must be deleted. Branch on all
+possibilities and, when the graph is bipartite, continue if necessary
+by all additional deletions down to 42. Recording the first chosen
+deletions in a fixed order avoids duplicate branches. No balance
+test is needed in this alternative terminal procedure.
+
+There were $\RadPairs$ induced bipartite selections. For each of
+the $\binom{11}3=165$ triples $T$, test all cuts of its eight
+remaining labels against \eqref{eq:cut}. Discard a selection if a
+triple admits none. There remain $\RadRows$ records for which all
+the individual cuts are possible. Their cuts still have to come
+from one common collection of four-row determinants.
+
+For each admissible cut on an increasing triple $T$ turn the
+assigned sign at $j$ into the sign of the increasing four-set
+$T\cup\{j\}$ by multiplying by $(-1)^{|\{t\in T:t>j\}|}$.
+If the product of two such determinant signs is constant over all
+the admissible cuts on $T$, join these four-sets by an edge carrying
+that product. A path forces the product of the endpoint signs to
+be the product of its edge signs. A negative product on a cycle is
+therefore impossible. For $\RadDirect$ records such a cycle suffices.
+In the remaining $\RadLong$ cases one triple is specified together
+with paths whose endpoints are four-sets on that triple. Every
+admissible cut on the triple violates at least one of the forced
+products. This alternative uses no three-term relations on $G$.
+
+\begin{example}\label{ex:cycle}
+Encode a set $F$ by the integer $\sum_{i\in F}2^i$. The first
+remaining record in the cut file has the following 42 masks.
+\begingroup\setlength{\arraycolsep}{3.3pt}
+\[
+\begin{array}{rrrrrrr}
+109&233&314&316&362&364&453\\
+458&460&465&570&572&618&659\\
+666&677&684&707&714&737&901\\
+908&913&920&1178&1432&1234&1474\\
+1107&1555&1558&1812&1317&1573&1318\\
+1574&1361&1809&1377&1633&1378&1634
+\end{array}
+\]
+\endgroup
+Use the three four-set masks $27,83,90$. For each row of the
+next table assign all $2^8$ sign vectors outside the indicated
+triple and keep those meeting both signs in every one of the 42
+sets after the triple is removed. Count both global reversals.
+\[
+\begin{array}{c|c|r|c}
+\text{Masks}&T&\text{Cuts retained}&\text{Forced product}\\ \hline
+27,83&014&6&-1\\
+83,90&146&2&+1\\
+90,27&134&2&+1
+\end{array}
+\]
+The products multiply to $-1$, although each determinant occurs
+twice. This supplies a small obstruction which the separate
+existence of each cut would miss.
+\end{example}
+
+\subsection{A second deduction from the forty-element families}
+
+The smaller threshold alone also excludes a larger family. Suppose
+a real game had at least 42 pairs and take 21 of each color.
+Independently removing one from each class gives $21^2=441$
+different families of forty. They must occur on the \emph{same
+labeled first-side table} in the forty-pair traversal. To see this,
+fix one minimizing deletion of the realization and one relabeling
+of its parent to the covering list. This supplies the same candidate
+extension to all 441 trials. The bounds on each color at every link
+hold for all these subfamilies. The positive-dependence signs of
+the true configuration still witness each trial.
+
+Sort the entire facet list in every surviving record, adjusting
+its selection mask accordingly. Before any permutation of labels,
+there are $\CountTables$ different first-side tables and
+$\CountChoices$ distinct pairs of a table and a selection. No
+one table has more than $\CountMax$ different selections. Since
+$\CountMax<441$, this gives another contradiction. The two
+deductions share the parent construction, and the second uses
+the local capacities that the first avoids.
+
+\subsection{What the number of representatives means}
+\label{sec:rep}
+
+The explicit permutations already prove coverage. We can also
+check that the reduced families are pairwise nonisomorphic.
+For one family let $d_i$ and $d_{ij}$ count occurrences of a label
+and of a pair of labels, with $d_{ii}=d_i$. Form the profiles
+\[
+             p_i=\bigl(d_i,\operatorname{sort}_j(d_j,d_{ij})\bigr)
+\]
+and let $c_i$ be the first position of $p_i$ in the sorted list of
+the profiles. Record that list and the multiset of sorted
+$(c_i:i\in F)$ over the forty chosen facets $F$. These invariants
+separate all rows except rows 1631 and 1632 of the representative
+list, numbered from one. On the forty facets join two whose
+intersection has size one. For the adjacency matrix $D$,
+$\operatorname{tr}(D^4)=\sum_{i,j}((D^2)_{ij})^2$ has values
+$9\,592$ and $9\,544$ for the two rows. Thus the $\CountReps$
+families represent distinct classes in the filtered list. The
+input for the next theorem consists only of these families,
+with no fixed realization, orientation or additional facet.

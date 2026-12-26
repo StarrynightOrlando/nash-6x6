@@ -1,0 +1,140 @@
+\section{Necessary sign conditions for the finite proof}
+\label{sec:geometry}
+
+The analytic arguments above leave room for additional equilibria
+in six columns. We now give two finite upper-bound arguments. The
+first excludes 42 pairs for five rows. The second covers the possible
+families of 40 pairs and tests their extensions to six rows. In both
+computations a table is a list of putative facets, each represented
+by its set of labels. It is sufficient to produce lists containing a
+relabeled copy of every relevant realization. The tests may retain
+additional tables.
+
+\subsection{What has to be covered}
+
+For five rows and six columns, the first polar has at most eleven
+vertices. An induced bipartite family of at least 38 facets must use
+all eleven labels. In fact, if some label is unused in the family,
+take the hull of just the used vertices. At least two distinct
+five-sets give at least six points, hence full dimension in general
+position. The designated facets remain strictly supported. Ridge
+adjacency between them is exactly intersection in four labels and
+therefore does not change. This contradicts Lemma~\ref{lem:ten}.
+If a label were absent on the opposite polar, every selected facet
+would contain it and the figure at that label would have at most
+$\binom{10}2-10=35$ facets. In particular no absent label is needed
+in either of the two searches.
+
+By Lemma~\ref{lem:volume} there are $56-2q$ facets on eleven
+vertices with $q$ missing edges. By Lemma~\ref{lem:color}, a
+selection of at least $2k$ admits two disjoint stable sets of $k$
+selected facets, one of each color. The two searches have the
+following requirements.
+\[
+ \begin{array}{c|c|c|l}
+ 2k & k &q\text{ at most}&\text{Required conclusion}\\ \hline
+ 42&21&7&\text{No such selection is possible.}\\
+ 40&20&8&\text{Retain every possible family of forty.}
+ \end{array}
+\]
+In the first search the chosen 42 may be a subset of a larger
+family. In the second search every actual family of exactly 40 must
+occur at least once. We use no classification theorem for the
+$5\times5$ game in either assertion.
+
+\subsection{Partial signs of point configurations}\label{sec:signs}
+
+For a table of rank $r$ in general linear position, store one sign for
+each increasing $r$-tuple, with value unknown until forced. Other
+orders are evaluated by alternation. We use the following standard
+consequences of determinant identities and affine separation,
+expressed as partial sign constraints. The terminology of circuits
+and chirotopes is that of oriented matroids~\cite{BLSWZ}. No
+sufficiency theorem for these constraints is required.
+
+\paragraph{Support.}
+For $K$ of dimension $d$, the rank is $r=d+1$.
+For each prescribed facet $F$ all appended determinants $[F,j]_K$
+must have the same sign. Adjacent facets share the determinant
+on their union, with specified order corrections. For a complete
+facet table, connectivity fixes all these supporting signs up to
+global reversal. When only a few facets are specified, one may fix
+one determinant globally and propagate. Fixing a sign independently
+in each component could discard a true configuration.
+When we have the \emph{complete} facet list, every unlisted
+$d$-set must also have exterior points on both sides. For a partial
+list this last exclusion is unavailable.
+
+\paragraph{Affine circuits.}
+For an ordered $(d+2)$-set $W=(w_0,\ldots,w_{d+1})$ the coefficients
+of its affine dependence have signs
+\begin{equation}\label{eq:Radon}
+                 (-1)^j\sgn[W\setm w_j]_K .
+\end{equation}
+The two sign classes have intersecting convex hulls, since the
+coefficients sum to zero and each side can be normalized to sum
+one. Neither class is contained in a proper face. To implement the
+restriction for one class, include every unknown position in the
+largest possible class. If it is contained in a known face the
+branch fails. If removing one unknown position would have that
+effect, this position must be in the class. This applies also to
+a partial list of known faces.
+
+\paragraph{Positive circuits and cuts.}
+For the other polar we use $G$ of rank $r=d-1$. For a required
+positive circuit $F$ the alternating minors in \eqref{eq:Gtest}
+agree in sign. Furthermore, for every ordered $(r-1)$-set $T$,
+the signs
+\begin{equation}\label{eq:cut}
+            \sgn[T,j]_G,\qquad j\in F\setm T ,
+\end{equation}
+must include both values. Apply the linear functional $[T,\,\cdot\,]_G$
+to a strictly positive dependence on $F$. The terms on $T$ vanish,
+and all others are nonzero. There is no face assumption on $T$.
+If all known terms agree and only one is unknown, that one is
+forced. In dimension five these are cuts by triples, with eight
+labels outside the triple.
+
+\paragraph{Three-term relations.}
+For either table fix $r-2$ ordered rows $H$ and four other rows
+$a<b<c<x$. The identity
+\begin{equation}\label{eq:GP}
+ [H,a,b][H,c,x]-[H,a,c][H,b,x]+[H,a,x][H,b,c]=0
+\end{equation}
+follows by taking the two-dimensional quotient by the span of $H$
+and expanding the two-by-two determinants. The three signed terms
+cannot all have the same sign. If two known terms agree, the third
+has opposite sign. When precisely one factor of that term is
+unknown this determines its sign. Sorting the rows inside every
+bracket changes the three products by a common sign, because each
+of $a,b,c,x$ crosses $H$ once per product.
+
+In these operations an inconsistent assignment discards a branch.
+Iterating the rules terminates since a new assignment removes an
+unknown. Stopping propagation early and keeping a branch can weaken
+an exclusion. It preserves coverage. In particular a candidate
+surviving \eqref{eq:GP} need not be the chirotope of a real
+configuration.
+
+\subsection{Four levels of the selection test}
+
+The implication from a real game to a candidate can be separated
+into four steps.
+\begin{enumerate}
+ \item The first-side table contains the proposed facets and all
+    six-label capacities hold.
+ \item Their induced adjacency graph is bipartite. The chosen
+    classes can be taken of equal size at the threshold in question.
+ \item One common second-side sign table satisfies the positive
+    circuit, cut and determinant constraints for all chosen facets.
+    In a partial propagation calculation we test only necessary
+    consequences of such a table.
+ \item A real game requires actual configurations satisfying both
+    determinant tests, with a complete selection count.
+    Proposition~\ref{prop:gale} gives the conversion when such
+    configurations are supplied.
+\end{enumerate}
+We use the first three levels for exclusions and the fourth for
+lower bounds. The separation is important even for a candidate
+whose first polar has known coordinates. The next section gives
+the coverage argument used before the second-side tests.

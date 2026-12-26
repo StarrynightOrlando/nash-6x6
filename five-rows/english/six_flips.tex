@@ -1,0 +1,257 @@
+\section{Simultaneous local replacements in the cyclic six-polytope}
+\label{sx:flip-section}
+
+The previous lifts were three-neighborly.  We now allow a family
+of changes in which the first side loses facets and can have
+missing triangles.  The calculation uses only seven-label
+capacities.  We give a direct convex realization when a cut in
+the circle leaves all replacement windows unbroken.
+
+Take $m=n+6$ labels arranged cyclically and use indices modulo $m$.
+Start with the facets of $C_6(m)$.  Choose a set $I$ of starts,
+no two consecutive on the circle.  At each $i\in I$ use the
+seven-set $W_i=\{i,\ldots,i+6\}$.  Remove the four facets obtained
+by omitting $i,i+2,i+4,i+6$ in turn from $W_i$ and insert the
+three six-sets obtained by omitting $i+1,i+3,i+5$.  This exchange
+of the two parts of a seven-vertex simplex boundary is the local
+flip considered here.
+
+Let $I^\circ=\{i\in I:i-2,i+2\in I\}$.  Join the members of
+$I^\circ$ at circular distance two, and write $\tau$ for the
+minimum number of vertices meeting every edge of this graph.
+Thus a path on $q$ vertices contributes $\lfloor q/2\rfloor$
+and a cycle on $q$ vertices contributes $\lceil q/2\rceil$.
+
+\begin{theorem}\label{sx:flip}
+If the first polar has the facet family just described, with any
+second polar, then
+\[
+ N\le N_\star-2\left\lceil\frac{\tau}{4}\right\rceil .
+\]
+In particular four starts $i,i+2,i+4,i+6$ save at least two
+pairs.  The capacities alone imply $N\le N_\star-\tau/2$ for
+an arbitrary selection of the six-sets obeying those capacities.
+\end{theorem}
+
+\begin{proof}
+A cyclic facet consists of three disjoint pairs of consecutive
+points, by the supporting sign of the degree-six polynomial with
+the six prescribed roots.  For a seven-set containing a facet,
+exactly one consecutive run has odd size, say $2r-1$.  There are
+$r$ choices to omit a point so that every run becomes even.
+The groups with positive demand therefore consist of
+\begin{itemize}
+\item $m$ intervals of length seven, each of demand two,
+\item $m(m-8)$ groups with two runs of lengths five and two,
+separated on both sides by at least one unused point, each of
+demand one.
+\end{itemize}
+Their total demand is $mn$.  An old facet is in at most two
+of these groups.  For run sizes $6$ or $4+2$, only extension at
+an end of the longest run works.  For sizes $2+2+2$, only a gap
+of length one can be filled, and all three gaps cannot have
+length one since $m\ge12$.
+
+\paragraph{The modified groups.}
+Use local indices at a start $i$, with $0$ standing for $i$,
+and write $[a,b]$ for the successive labels from $i+a$ to $i+b$.
+The reverse of a set is obtained by $r\mapsto6-r$.
+With $W=[0,6]$, denote the three new facets by
+\[
+ N^-=W\setm\{1\},\qquad C=W\setm\{3\},\qquad
+ N^+=W\setm\{5\}.
+\]
+The table lists changes to the groups we will use.  For a row
+with signs $-,+$ the entry is for each side separately.
+\[
+ \begin{array}{llcc}
+ \toprule
+ \text{groups}&\text{set on the indicated side}
+       &\text{old size}&\text{change in demand}\\
+ \midrule
+ W &[0,6]&4&-1\\
+ A^-,A^+ & A^-=[-1,5]&4&-1\\
+ B^-,B^+ & B^-=[-1,6]\setm\{4\}&3&-1\\
+ T^-,T^+ & T^-=[-1,6]\setm\{1\}&3&+1\\
+ D^-,D^+ & D^-=[-1,6]\setm\{3\}&2&+1\\
+ \bottomrule
+ \end{array}
+\]
+Indeed, outside $W$ the four removed facets were in the two
+$A$ and two $B$ groups, one in each.  The three old facets in
+$T^-$ are retained and $N^-$ is added.  The two old facets in
+$D^-$ omit 4 or 6, and $C$ is added.  The reverse sets have
+the stated reverse changes.
+
+These changes can be applied simultaneously.  An eight-point
+interval missing an interior point has a unique such description
+since its outside gap has length at least four.  In common
+interval coordinates the two $B$ holes have offsets 5 and 2,
+the two $T$ holes have offsets 2 and 5, and the $D$ holes have
+offsets 4 and 3.  Coincidence of $B$ with $T$ would require
+consecutive starts.  No chosen $W$ can be an $A$ for another
+start.  An $A$ group may lose two facets, one for each adjacent
+start, leaving size two.  Finally the chosen windows share at
+most five labels, so no removed or inserted facet is used at
+two different starts.
+
+Retain the original active groups with the listed changes and
+the new $D$ groups.  It is enough to impose capacities on just
+the indicated members of these groups.  Write $Q'$ for the sum
+of their positive demands.  The net change in demand per start
+is $-1$, so
+\begin{equation}\label{sx:flipgroups}
+ F=U-|I|,\qquad Q'=mn-|I|.
+\end{equation}
+
+\paragraph{Facets designated three times.}
+Designate the required number of omitted facets in each group.
+No facet can be designated more than three times.  At a fixed
+start the only possibilities for three designations are $C$
+and the two old facets
+\[
+ L=\{-1,0,1,2,4,5\},\qquad R=\{1,2,4,5,6,7\}.
+\]
+Indeed, the new $N^\pm$ each occur only in $W,T^\pm$ and $C$
+occurs in $W,D^-,D^+$.  Old facets can gain a group only in
+$D^\pm$.  In $D^-$ the old facet other than $L$ is
+$\{-1,0,1,2,5,6\}$, which has lost the demand of $B^-$.
+The reverse applies on the other side.  Each of the old facets
+in the $D$ groups identifies its start and side uniquely.  Its
+runs have lengths four and two, the short gap between them is
+one or two, and the other gap is at least four.  The gap length
+and direction relative to the longer run determine the start.
+
+The old groups of $L$ were $A^-$ and $[-2,5]\setm\{3\}$.
+If $i-2\in I$, then $A^-$ has zero remaining demand, ruling
+out three designations for $L$.  The same holds for $R$ when
+$i+2\in I$.  Also $L,C$ share the single demand in $D^-$ and
+$R,C$ share the single demand in $D^+$.  Thus the number $z_i$
+of facets designated three times at $i$ is at most two.
+For $z_i=2$ they must be $L,R$, with neither $i-2$ nor $i+2$
+in $I$.
+
+\paragraph{Compensating single designations.}
+The four members of $T^-$, whose demand is two, are
+\[
+ \begin{array}{ll}
+ F_1=\{-1,0,2,3,4,5\},&F_2=\{-1,0,2,3,5,6\},\\
+ F_3=\{-1,0,3,4,5,6\},&N^-=W\setm\{1\}.
+ \end{array}
+\]
+Outside $T^-$, the only remaining group for $F_1$ is $A^-$
+when $i-2\notin I$, or the $D^+$ group at $i-2$ when
+$i-2\in I$.  This follows from the old run sizes $2+4$ and
+the new $D$ groups just listed.  The old $2+2+2$ facet $F_2$
+has no other group left, since $B^-$ lost its demand.  The
+only other group for $N^-$ is $W$.
+
+Suppose $z_i=2$.  The sole demand of $A^-$ has been assigned to
+$L$.  If both designated members of $T^-$ were designated
+elsewhere, they would therefore have to be $F_3,N^-$, with
+$N^-$ also designated in $W$.  The reverse argument for $T^+$
+would require $N^+$ in $W$ as well.  The single demand of $W$
+cannot accommodate both.  At least one of these two $T$ groups
+therefore supplies a facet designated just once.
+
+Next suppose $i-2,i\in I^\circ$ and each has $z=1$.  The
+threefold designation at either interior start must go to $C$,
+since both neighboring starts are present.  In $T^-$ at $i$,
+the other possible group of $F_1$ is $D^+$ at $i-2$, already
+assigned to its $C$.  The other group of $N^-$ is $W$, also
+assigned to $C$.  Thus this $T^-$ must supply a facet designated
+only once.  Likewise $T^+$ at $i-2$ supplies another.  Different
+edges of the interior graph use different oriented $T$ groups,
+and none is used for the preceding case of $z_i=2$.  A single
+designation cannot witness two groups.
+
+Let $u_j$ count omitted facets designated $j$ times in this
+proof, so $u_3=\sum_{i\in I}z_i$.  If $e'$ counts interior
+edges with $z=1$ at both ends, then
+\[
+ \begin{aligned}
+ 2u&=Q'-u_3+u_1+2u_0\\
+    &\ge Q'-|I|+\#\{i\in I:z_i=0\}+2e'\\
+    &\ge Q'-|I|+\tau .
+ \end{aligned}
+\]
+For the last step, take all interior vertices with $z_i=0$
+and one endpoint of each uncovered edge.  Substituting
+\eqref{sx:flipgroups} gives $N\le N_\star-\tau/2$.
+Rounding by the parity of both counts proves the theorem.
+\end{proof}
+
+\begin{proposition}\label{sx:flip-real}
+If some cut places every chosen start in $\{0,\ldots,m-7\}$,
+the modified family in Theorem~\ref{sx:flip} has an integer
+convex realization.
+\end{proposition}
+
+\begin{proof}
+Set $f_0=\cdots=f_5=0$ and determine the remaining integer
+values successively by the sixth forward differences
+\[
+ \sum_{r=0}^6(-1)^r\binom6r f_{j+r}=
+ \begin{cases}
+ -1& (j\in I),\\
+ m^m& (j\notin I)
+ \end{cases}
+ \qquad(0\le j\le m-7).
+\]
+Take the points $(j,j^2,j^3,j^4,j^5,f_j)$.  For increasing
+nodes $S$ of size seven the homogeneous determinant equals
+the positive Vandermonde product times the sixth divided
+difference
+\[
+ [S]f=\sum_{x\in S}\frac{f_x}{\prod_{y\in S\setm\{x\}}(x-y)} .
+\]
+This follows by expanding in the last column, or by interpolating
+the last coordinate.  For consecutive nodes it is the given
+forward difference divided by $6!$.
+
+For nonconsecutive $S$ with endpoints $a,b$ choose a missing
+integer $p$ between them.  Directly from the coefficients,
+\[
+ \begin{aligned}
+ \relax [S]f={}&\frac{p-a}{b-a}
+  [(S\setm\{b\})\cup\{p\}]f\\
+ &+\frac{b-p}{b-a}[(S\setm\{a\})\cup\{p\}]f .
+ \end{aligned}
+\]
+Both new spans are smaller.  Iteration expresses $[S]f$ as a
+convex combination of consecutive divided differences.
+At span seven the two children have consecutive starts and at
+least one start is unchosen.  At larger span at least one child
+is still nonconsecutive, since two consecutive seven-sets sharing
+six nodes have combined span seven.  Thus an unchosen start occurs
+on a branch of depth less than $m$, with coefficient greater than
+$m^{-m}$ as every step has weight at least $1/m$.  Its positive
+contribution makes the full divided difference strictly positive.
+
+Only the chosen consecutive determinants have changed sign
+relative to the moment curve.  For each six-set there is at most
+one changed determinant in its supporting test.  If the six-set
+belongs to a chosen window, all points outside that window have
+the same original supporting sign, since they all precede or
+follow the entire six-set and its size is even.  Reversing the
+test at the sole remaining point in the window therefore
+interchanges facets and nonfacets precisely as prescribed.
+All points remain vertices by the strictly convex parabola in
+the first two coordinates.
+\end{proof}
+
+\paragraph{Reproducible checks.}
+The files in \file{proofs/geom/advance/} give small independent
+checks of the calculations in these sections.  The script
+\file{test_restore.py} verifies the deletion identities on integer
+configurations.  The script \file{verify_lex6.py} with the
+\texttt{--full} option compares the demand and overlap formulas
+for the 3,024 circular orders obtained at $M=10$ by fixing the
+first six labels in order and inserting the others successively.
+It also checks sample layers directly by determinants.
+The script \file{random_lift.py} tests the deterministic choice
+on examples.  Finally \file{verify_flip6.py} with
+\texttt{--full} checks all 322 and 843 admissible starting sets
+for $m=12,14$ respectively and three integer realizations.
+These checks illustrate the analytic arguments without requiring
+an enumeration of all first polars.

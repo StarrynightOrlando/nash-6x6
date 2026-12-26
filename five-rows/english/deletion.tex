@@ -1,0 +1,314 @@
+\section{Vertex deletion and the recovery of missing faces}
+\label{sec:deletion}
+
+A vertex figure records the faces \emph{through} a label. Deleting
+the label and taking a new convex hull is a different operation. It
+keeps the faces \emph{avoiding} the label and exposes a collection
+of new ones. We use the new facets to distribute the capacity bound
+of Lemma~\ref{lem:capacity}. To control their number, we count the
+lower-dimensional faces that become available under deletion. This
+section develops the method used for the earlier bound
+in~\cite{Cao85}, including the extensions needed here.
+
+\subsection{Face numbers and the visible part}
+
+Let $K$ be a simplicial $d$-polytope in general affine position with
+$v$ actual vertices. The numbers $f_j=f_j(K)$ count $j$-dimensional
+faces, so $f_0=v$ and $f_1$ is the number of edges. We use the link
+$\lk_K(T)$ of a face $T$ in the boundary of $K$, consisting of all
+faces disjoint from $T$ whose union with $T$ is a proper face.
+The boundary of the vertex figure $K_i$ is $\lk_K(i)$.
+
+\begin{lemma}\label{lem:volume}
+The numbers of facets in the dimensions needed below are
+\[
+\begin{array}{c|rrrr}
+ d&3&4&5&6\\ \hline
+ f_{d-1}&2v-4& f_1-v &2f_1-6v+12& f_2-2f_1+2v .
+\end{array}
+\]
+\end{lemma}
+
+\begin{proof}
+The Euler equation for the boundary and the count of ridge
+incidences give
+\[
+ \sum_{j=0}^{d-1}(-1)^j f_j=1+(-1)^{d-1},\qquad
+ 2f_{d-2}=d f_{d-1}.
+\]
+These suffice for $d=3,4$. For $d=5,6$ also sum the Euler equations
+over the vertex links, obtaining
+\[
+ \sum_{j=1}^{d-1}(-1)^{j-1}(j+1)f_j
+     =v\bigl(1+(-1)^{d-2}\bigr).
+\]
+Eliminating $f_{d-2},f_{d-3}$ gives the other two entries.
+\end{proof}
+
+Assume $v\ge d+2$. Let $K_{-i}$ be the convex hull after deletion
+of vertex $i$. A facet $Y$ of $K_{-i}$ is \emph{visible} from $i$
+if its hyperplane separates $i$ strictly from every other vertex
+outside $Y$. Such facets are exactly the new facets of $K_{-i}$.
+Write $B_i$ for their number and $B_*=\sum_i B_i$.
+For a $(d+1)$-set $W$ of vertices define
+\[
+ b_W=\#\{i\in W: W\setm\{i\}\text{ is visible in }K_{-i}
+                                 \text{ from }i\}.
+\]
+A label counted by $b_W$ is called a \emph{separating omission} of $W$.
+Thus $\sum_W b_W=B_*$. In the affine basis $W$, a label $i$ is
+a separating omission precisely when all points outside $W$ have
+negative coordinate at $i$. All those coordinates being positive
+means that $W\setm\{i\}$ is a facet of $K$.
+
+\begin{lemma}[Visible patch and weighted partition]\label{lem:patch}
+The visible facets form a simplicial ball with boundary
+$\lk_K(i)$. The old facets through $i$ are the cones from $i$ over
+the ridges between visible and nonvisible facets of $K_{-i}$.
+Any face of a visible simplex that is still a face of $K$ belongs to
+$\lk_K(i)$. In particular, every vertex in the ball belongs to its
+boundary.
+
+For fixed $i$, the groups of old facets contained in $\{i\}\cup Y$,
+one group for each visible $Y$, partition the old facets through $i$.
+Groups may be empty. If $m_W=|\{F\in\Sel:F\subset W\}|$, then
+\begin{equation}\label{eq:weight}
+ \sum_{W\supset F} b_W=d\quad(F\in\Fac(K)),\qquad
+ dN=\sum_W b_W m_W\le2B_* .
+\end{equation}
+The inequality holds for any family with $m_W\le2$.
+\end{lemma}
+
+\begin{proof}
+Place $i$ at the origin and cut the cone of rays to $K_{-i}$ by
+a hyperplane positive on all the other vertices. More explicitly,
+use the level one of a linear form positive there. The section is
+a vertex figure. Each ray of the section first meets $K_{-i}$ in
+the union of the visible facets. General position excludes a
+supporting facet hyperplane through $i$, so the first points give
+a one-to-one radial projection of this union onto the section.
+The last points likewise come from the nonvisible facets. The two
+surfaces meet exactly over the boundary of the section. At these
+directions the ray is tangent, and the separating ridges give
+precisely the facets of the section. This proves the ball and cone
+statements. If a face of a visible simplex persists in $K$, an
+exposing plane for the face puts $i$ strictly on the inner side.
+Any point of the face is then a last point on its ray as well as a
+first point. Its projection lies in the boundary. This proves the
+link assertion.
+
+Each old facet $F$ through $i$ has an opposite ridge $F\setm\{i\}$.
+The other old incident facet avoids $i$ and persists. In $K_{-i}$
+there is exactly one visible facet on the other side of this
+ridge. It is the unique $Y$ assigning $F$ to a group. Conversely,
+an old facet in $\{i\}\cup Y$ contains $i$, since $Y$ is new.
+Counting once for each of the $d$ choices of $i\in F$ proves the
+first identity. Summing over $\Sel$ and applying the capacity
+constraint proves the second.
+\end{proof}
+
+\begin{figure}[tbp]
+\centering
+\begingroup
+\setlength{\unitlength}{1pt}
+\newcommand{\ptlabel}[4]{\put(#1,#2){\makebox(0,0){\scriptsize$\bullet$}}%
+  \put(#1,#2){\makebox(0,0)[#3]{\strut\small $#4$}}}
+\begin{picture}(373,131)
+\color{muted}\linethickness{.52pt}
+\qbezier(20,70)(48,41)(76,12)
+\qbezier(132,70)(104,41)(76,12)
+\qbezier(85,49)(80.5,30.5)(76,12)
+\qbezier[28](20,70)(76,70)(132,70)
+\color{accent}\linethickness{.95pt}
+\qbezier(20,70)(48,94)(76,118)
+\qbezier(132,70)(104,94)(76,118)
+\qbezier(85,49)(80.5,83.5)(76,118)
+\qbezier(20,70)(52.5,59.5)(85,49)
+\qbezier(132,70)(108.5,59.5)(85,49)
+\color{black}
+\ptlabel{20}{70}{r}{a\,\,}
+\ptlabel{132}{70}{l}{\,\,b}
+\ptlabel{85}{49}{l}{\,\,c}
+\ptlabel{76}{118}{b}{p}
+\ptlabel{76}{12}{t}{q}
+\put(187,68){\makebox(0,0){$\xrightarrow{\text{delete }p}$}}
+\color{muted}\linethickness{.52pt}
+\qbezier(241,70)(269,41)(297,12)
+\qbezier(353,70)(325,41)(297,12)
+\qbezier(306,49)(301.5,30.5)(297,12)
+\color{accent}\linethickness{.95pt}
+\qbezier(241,70)(297,70)(353,70)
+\qbezier(241,70)(273.5,59.5)(306,49)
+\qbezier(353,70)(329.5,59.5)(306,49)
+\color{black}
+\ptlabel{241}{70}{r}{a\,\,}
+\ptlabel{353}{70}{l}{\,\,b}
+\ptlabel{306}{49}{l}{\,\,c}
+\ptlabel{297}{12}{t}{q}
+\put(297,99){\makebox(0,0){\small$Y=\{a,b,c\}$}}
+\end{picture}
+\endgroup
+\caption{Deleting one apex of a triangular bipyramid. The three
+old facets through $p$ are assigned to the same newly exposed
+triangle. The dashed base edge is hidden in the left view.}
+\label{fig:patch}
+\end{figure}
+
+\begin{example}
+In Figure~\ref{fig:patch}, $B_p=1$. The group consists of $pab,pbc,pca$,
+and a selection satisfying the four-label capacity omits at least one
+of them. Here and below, juxtaposition of single labels can denote
+a set. Deleting $a$ from the original bipyramid instead restores the
+missing edge $pq$. All three base vertices restore this edge. This
+is the small case $v=d+2$ in which the next bound on the number of
+restorers requires an extra unit.
+\end{example}
+\subsection{How often can the same face be restored?}
+
+A deletion may expose several faces of lower dimension. For a missing
+$k$-set $T$ of vertices, $2\le k\le d$, call $i\notin T$ a
+\emph{restorer} if $T$ is a face of $K_{-i}$. Write $R(T)$ for the
+set of restorers and $r(T)=|R(T)|$. A minimal nonface is a nonface
+all of whose proper subsets are faces. This minimality is needed in
+the last part of the following lemma.
+
+\begin{lemma}[Restorers]\label{lem:restore}
+Put $\rho=d-k+1$. In general affine position, if $v\ge d+3$, then
+\[
+                              r(T)\le\rho .
+\]
+For $v=d+2$ one has $r(T)\le\rho+1$. For every nonempty
+$R\subseteq R(T)$ and $i\in R$ the set
+\begin{equation}\label{eq:forced}
+                         T\cup(R\setm\{i\})
+\end{equation}
+is a face after deleting $i$, provided its size is at most $d$.
+If $v\ge d+3$, $T$ is a minimal nonface and $r(T)=\rho$, put
+$U=T\cup R(T)$. Then $b_U=\rho$ and the facets contained in $U$
+are precisely $U\setm\{t\}$ for $t\in T$.
+\end{lemma}
+
+\begin{proof}
+Translate a point of $\aff T$ to zero and quotient by the direction
+space of $\aff T$. The other vertices give vectors $w_j$ in
+$\R^\rho$, any $\rho$ of them independent. Strict positivity of a
+linear functional on these vectors would expose $T$. Thus zero
+belongs to their convex hull. A minimal support of zero has exactly
+$\rho+1$ elements, by independence and Carath\'eodory's theorem.
+A label restores $T$ exactly when it belongs to every minimal
+support. Equivalently, its coefficient is positive in every
+nonzero nonnegative dependence.
+
+Fix such a support $C$. Its positive dependence lets us write
+$-w_z$ for any exterior label $z\notin C\cup T$ as a nonnegative
+combination of vectors of $C$ with at least one coefficient zero.
+Indeed, start with any representation and add a suitable multiple
+of the dependence until the minimum ratio of coefficient to
+dependence coefficient is zero. Two zeros are impossible by
+independence. This produces a second support containing $z$ and
+missing one member of $C$. Such a $z$ exists when $v\ge d+3$.
+Intersecting the supports proves the bound, including the exceptional
+case when we have only the first support.
+
+For \eqref{eq:forced}, after deleting $i$ take the further quotient
+by the rows on $R\setm\{i\}$. Failure of strict support there would
+give a relation on the $w_j$ with zero coefficient at $i$, arbitrary
+coefficients on $R\setm\{i\}$ and nonnegative coefficients outside
+$R$, at least one positive. If it were nonnegative throughout it
+would contradict $i\in R(T)$. Otherwise add a growing positive
+multiple of it to an original nonzero nonnegative dependence.
+At the first vanishing coefficient in $R$ the result is still a
+nonzero nonnegative dependence. This contradicts the compulsory
+occurrence of every member of $R$. Strict separation proves the claim.
+
+In the equality case each exterior label $z\notin U$ belongs to a
+minimal support, by the replacement argument. That support must be
+$R(T)\cup\{z\}$. In the affine basis $U$, each coordinate of $z$
+on $R(T)$ is therefore negative. Each coordinate on $T$ is positive.
+In fact no coordinate is zero by general position. If the positive
+ones were on a proper subset of $T$, their convex hull would meet
+the convex hull of other vertices by the affine dependence.
+A proper subset of $T$ is a face and cannot have this intersection.
+The coordinate interpretation of $b_U$ proves the final assertions.
+\end{proof}
+
+The argument uses only nonnegative dependences. In particular the
+restorer bound works in every vertex figure in which the actual point
+configuration is in general position. A quotient of the original
+points, taken on a fixed transverse section, provides such figures.
+When several deletions are compared, using the same section can be
+essential.
+
+\begin{corollary}\label{cor:restorerface}
+Let $T$ be a minimal nonface with $v\ge d+3$. For every
+$R\subseteq R(T)$ and $t\in T$,
+$(T\setm\{t\})\cup R$ is a face of the original polytope.
+\end{corollary}
+
+\begin{proof}
+Induct on $|R|$, starting with minimality of $T$. For $i\in R$ the
+face $T\cup(R\setm\{i\})$ after deleting $i$ lies in a visible
+facet, since it contains $T$. Its subface obtained by removing $t$
+was a face before deletion by induction. Lemma~\ref{lem:patch}
+puts this subface in the link of $i$, proving the claim.
+\end{proof}
+
+\subsection{A four-dimensional coloring test}
+
+We finish with a local obstruction used in dimensions five and six.
+A proper coloring of a simplicial complex means a proper vertex
+coloring of its graph. A suspension over a complex $C$ is the union
+of two cones over $C$ with distinct apices and no edge between the
+apices.
+
+\begin{lemma}\label{lem:fourcolour}
+Let $H$ be a simplicial four-polytope. If deleting at most two
+vertices from its facet adjacency graph leaves a bipartite induced
+graph, the entire graph is bipartite and $\partial H$ has a proper
+four-coloring. Each color has at least two vertices. A two-vertex
+color class makes the boundary a suspension over the link of either
+vertex in that class. In particular such a deletion is impossible
+when $H$ has nine vertices.
+\end{lemma}
+
+\begin{proof}
+Pass to the graph of the dual simple four-polytope. In a $k$-regular
+graph, if deletion of a set $D$ leaves a bipartition $X,Y$, and
+$a,b$ count edges from $D$ to $X,Y$ respectively, then
+\[
+                         k(|X|-|Y|)=a-b .
+\]
+For a cubic graph with one vertex removed, $a+b=3$ forces all three
+neighbors to have the same color.
+
+At a deleted vertex of the simple four-polytope, the four incident
+facets contain the four triples of its neighbors, one each. Each
+facet avoiding a second deletion is a simple three-polytope, so
+the cubic observation makes its triple monochromatic. With one
+deletion, or with two nonadjacent deletions, at least two triples
+are available at each deleted vertex. Indeed, two vertices sharing
+three facets would be adjacent. The colors therefore extend.
+With two adjacent deletions the three surviving neighbors at each
+endpoint are monochromatic. Their colors are opposite, since otherwise
+$a-b=\pm6$ in the four-regular graph. Again the colors extend.
+
+To see the four-coloring, assign four different colors to one
+tetrahedron and propagate across a triangle by keeping its three
+colors and using the remaining color at the new vertex. Around an
+edge the other two colors alternate. The dual circuit is even, so
+the coloring returns unchanged. These circuits give all relations
+needed for path independence, since the dual cell decomposition of
+the three-sphere has simply connected two-skeleton. The tetrahedra
+through each vertex are connected across triangles containing it.
+This proves consistency at the vertices, as in the coloring criterion
+of Joswig~\cite[Theorem~4.5]{Joswig}.
+
+Every tetrahedron uses every color. A triangle missing a color has two
+distinct completions of that color, so each class has size at least
+two. If a class has size two, every tetrahedron containing one member
+has a counterpart using the other. This is exactly the suspension
+description, with all other vertices in the common link. For nine
+vertices the sizes would be $2,2,2,3$. Removing the three pairs of
+apices successively would give a zero-sphere on three vertices,
+which is impossible.
+\end{proof}

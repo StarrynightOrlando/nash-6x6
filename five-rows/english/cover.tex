@@ -1,0 +1,382 @@
+\section{Covering the possible facet tables}\label{sec:cover}
+
+\subsection{Deleting a vertex with a small visible patch}
+
+In this section $v$ denotes the current number of vertices and
+$b=v-1$ the number in the parent obtained by deleting one vertex.
+For a vertex $i$ let $r_i$ be the number of its nonneighbors, $f_i$
+the number of incident facets and $a_i$ the number of missing edges
+restored by its deletion. Keep $q$ for the total number of missing
+edges. Deletion preserves every face avoiding $i$, so the parent
+has $q-r_i-a_i$ missing edges.
+
+\begin{lemma}\label{lem:smallpatch}
+In a simplicial five-polytope in general position on $v\ge7$ vertices,
+choose $i$ minimizing $B_i$. Then
+\begin{align}
+ B_i&= f_i-2b+6+2r_i+2a_i, \label{eq:Bi}\\
+ B_i&\le \left\lfloor\frac{5(v-3)(v-4)+2q}{v}\right\rfloor-2b+6
+             \qquad(v\ge8). \label{eq:cap5}
+\end{align}
+For $v=7$ replace $2q$ in the numerator of \eqref{eq:cap5} by $4q$.
+Writing $z=B_i+2b-6$, we also have
+\begin{equation}\label{eq:minimality}
+ f_j+2q\ge z,\qquad
+ a_i+\sum_{j\ne i}
+    \max\left\{0,\left\lceil\frac{z-f_j-2r_j}{2}\right\rceil\right\}
+      \le c_v q ,
+\end{equation}
+where $c_v=4$ for $v\ge8$ and $c_7=5$.
+\end{lemma}
+
+\begin{proof}
+Subtract the $f_{4}(K)-f_i$ persistent facets from the parent's
+facet count in Lemma~\ref{lem:volume}. This gives \eqref{eq:Bi},
+which holds at every vertex. Sum over the vertices, using
+$\sum_j f_j=5((v-3)(v-4)-2q)$, $\sum_j r_j=2q$ and
+$\sum_j a_j\le c_v q$ by Lemma~\ref{lem:restore}.
+The minimum cannot exceed the average. Finally, $B_j\ge B_i$ and
+$a_j\le q-r_j$ give $f_j+2q\ge z$ and
+$a_j\ge(z-f_j-2r_j)/2$. The second inequality in
+\eqref{eq:minimality} follows by summation.
+\end{proof}
+
+For $v=11$ the visible patch therefore has size at most 11 for
+$q=0,1,2$ and at most 12 for $3\le q\le8$. In dimension four a
+vertex of degree $\delta_i$ has $B_i=\delta_i-3+a_i$, as in
+Proposition~\ref{prop:four}. The restorer bound there gives
+\begin{equation}\label{eq:cap4}
+           \min_i B_i\le v-4+\lfloor q/v\rfloor\quad(v\ge7),
+\end{equation}
+with $q$ replaced by $2q$ for $v=6$.
+Here $q\le v(v-5)/2$ by minimum degree four.
+
+\subsection{From simplices to ten vertices}
+
+Delete a minimizing vertex repeatedly until reaching a simplex.
+The remaining vertices are still extreme and in general position.
+At each step the missing-edge count can only decrease. This gives
+the following way to run the argument in reverse.
+
+\begin{enumerate}
+\item For each parent table, form the graph of its facets across
+ridges. Enumerate candidate sets of visible facets with the size
+bounds above. Include every connected set that can be the visible
+part of an extension.
+\item Keep every nonvisible facet. For each graph edge with one
+visible and one nonvisible endpoint, adjoin the new label to the
+common ridge and insert the resulting facet. These are all the
+facets by Lemma~\ref{lem:patch}.
+\item Check incidence, the missing-edge bound, the necessary
+minimality conditions and the first-side sign conditions of
+Section~\ref{sec:signs}. Save a relabeling of the entire table,
+identifying identical encodings.
+\end{enumerate}
+
+Here are details ensuring coverage in the first and third steps.
+With a point $o$ in the interior of the parent, write a supporting
+inequality as $a\cdot x\le h$. For the added point $p$, the value
+of a linear objective at the corresponding vertex of the polar is
+\begin{equation}\label{eq:polar-order}
+               \frac{a\cdot(p-o)}{h-a\cdot o}
+                 =1+\frac{a\cdot p-h}{h-a\cdot o}.
+\end{equation}
+The visible vertices of this dual graph have value greater than one
+and all others have value less than one. Each of the two sets is
+connected whenever nonempty. From a vertex that is not a maximum
+there is an adjacent vertex of larger value, by the edge description
+of the tangent cone. The same argument works for a minimum and
+on every face of the polar. One may make the objective generic.
+We may thus check connectivity also in the stars of old vertices
+and edges. An old vertex cannot have its entire star visible, since
+the extension retains every old vertex. An old edge with its entire
+star visible disappears. Such edges are exactly the edges restored
+on reversing the addition.
+
+In the enumeration up to ten vertices, start a connected set at
+its least numbered member. Branch on a next vertex on its graph
+boundary, in a fixed order, suppressing earlier choices within the
+later branches. Given a target connected set, always take the first
+available member of it. No suppressed earlier choice was required.
+Along a graph edge only one label changes, so each additional
+facet introduces at most one previously unseen label. This gives a
+valid lower bound on the steps needed for any required number of
+neighbors of $p$.
+
+For example, suppose an old label $j$ occurs in $b_j$ visible
+five-element facets and that they induce $e_j$ adjacencies among
+themselves. The new number of incident facets at $j$ is
+\begin{equation}\label{eq:f-through}
+                      f^{\rm old}_j+3b_j-2e_j .
+\end{equation}
+We remove $b_j$ and add $4b_j-2e_j$, since there are four ridges
+through $j$ in each such facet. These counts evaluate
+\eqref{eq:minimality} on completed extensions. Similarly in
+dimension four the number of separating ridges has to equal
+$2\delta_p-4$.
+
+Any encoding used to merge two tables is obtained by a bijection
+of labels followed by sorting the resulting full facet set.
+Two nonisomorphic tables cannot have the same full encoding.
+A failure to identify isomorphic copies merely enlarges the list.
+Because the construction uses no metric datum of a representative,
+every eligible visible subset of any realization can be transported
+by the same bijection. Induction starting with the simplex now
+proves coverage of all real tables, provided the indicated finite
+lists are generated in full.
+
+\begin{table}[htbp]
+\centering\tablefont
+\caption{Sizes of the two covering lists. The five-dimensional
+list is restricted to at most eight missing edges. The counts
+include tables for which realizability has not been tested.}
+\label{tab:parents}
+\begin{tabular}{@{}rrr@{}}
+\toprule
+Vertices & Dimension five & Dimension four\\
+\midrule
+5& --- &1\\
+6&1&2\\
+7&2&5\\
+8&8&37\\
+9&322&1\,143\\
+10&400\,061&162\,246\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:parents} gives the resulting list lengths. In
+dimension five the last list includes 124 records with eight
+missing edges. We also checked the lists using another enumeration.
+It permits all first facets in the ordering described below.
+For each surviving extension this enumeration either finds an
+explicit bijection of its labels to a listed table or derives a
+determinant-sign contradiction. For the last step to ten vertices
+the numbers are
+\[
+\begin{array}{c|r|r|r}
+ d&\text{Extensions tested}&\text{Bijection found}&
+                     \text{Sign contradiction}\\ \hline
+ 5&1\,923\,671&1\,748\,901&174\,770\\
+ 4&3\,094\,109&2\,685\,829&408\,280 .
+\end{array}
+\]
+Every extension is accounted for. We use neither a database of
+polytopes nor a decision of realizability. For comparison, the
+enumeration of neighborly oriented matroids and the problem of
+realizing candidate types are treated in~\cite{MP,Firsching}.
+
+\subsection{A shelling of the visible part}\label{sec:prefix}
+
+For the final step to eleven vertices, enumerating connected sets
+alone would involve many unneeded trials. We use a linear ordering
+on the polar, in the spirit of line shellings~\cite{Bruggesser}.
+The following formulation gives a test on one extension of a
+prefix, so no explicit coordinates are needed during enumeration.
+
+\begin{lemma}\label{lem:shell}
+For any prescribed visible first facet there is an order of all
+visible facets beginning with it with the following properties.
+When a further facet $F$ is added, let $W\subseteq F$ consist of
+the positions $j$ for which the neighboring facet across
+$F\setm\{j\}$ is earlier.
+\begin{enumerate}
+\item The intersection with the previous union consists of the
+      ridges $F\setm\{j\}$, $j\in W$, and their subfaces.
+      In particular, no earlier facet contains $W$.
+\item The faces of $F$ for which the last incident parent facet
+      has just been added are exactly the faces containing
+      $F\setm W$.
+\item In dimension five, $1\le|W|\le3$ at every step after the
+      first. A step with $|W|=3$ creates exactly one interior edge,
+      and the other steps create none.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Move $o$ in \eqref{eq:polar-order} toward a relative interior point
+of the prescribed first facet. Its positive excess tends to infinity
+after division by the slack at $o$, whereas the other ratios stay
+bounded. A small generic perturbation removes ties while preserving
+the first facet and visibility. Order the polar vertices by
+decreasing value. The visible ones are an initial segment.
+
+A subface shared with an earlier facet corresponds to a dual face
+on which a vertex of larger value has occurred. Within that dual
+face there must be a neighbor with larger value. This proves the
+ridge description. In the simplex on $F$ a subface lies in the
+listed ridges exactly when it misses a member of $W$. Thus $W$
+itself has not appeared, and this one test also suffices to check
+the stated intersection once the earlier neighbors are given.
+
+For $E\subseteq F$, all vertices in the dual face of $E$ have
+occurred if and only if the present vertex is its minimum. This
+is equivalent to all its neighbors within that face being earlier.
+They are obtained by removing one position of $F\setm E$, so the
+condition is $F\setm E\subseteq W$, or $F\setm W\subseteq E$.
+With five labels, $|W|\ge4$ would put the entire star of an old
+vertex into the visible union, impossible. The new interior
+edges are therefore exactly as stated. A nonfirst facet always
+has an earlier neighbor.
+\end{proof}
+
+\subsection{State and pruning of the last enumeration}
+
+Let $\mathcal A$ be a prefix in the preceding lemma. Store it as
+a subset of the at most 42 facets of the ten-point parent. Start
+at the least numbered member of the desired visible set, possible
+by Lemma~\ref{lem:shell}. Try every adjacent unused facet with index
+above this first index satisfying the intersection test. The end of
+a prefix is always considered as a possible completed patch when
+the numerical conditions allow it.
+
+Write $a=|\mathcal A|$, $l$ for the number of unseen parent labels,
+$e$ for the number of interior edges and $q_0$ for the number of
+parent missing edges. At completion the number of missing edges is
+\begin{equation}\label{eq:qprefix}
+                             q=q_0+e+l .
+\end{equation}
+Indeed all the unseen labels fail adjacency to the new point and
+every seen label is a neighbor by Lemma~\ref{lem:patch}. For a
+prefix which can still reach an admissible completion we require
+\begin{equation}\label{eq:prefix}
+ q_0+e\le q_{\max},\qquad a+l+e+q_0\le B_{\max}+q_{\max}.
+\end{equation}
+Here $B_{\max}$ is the largest allowed patch size over the relevant
+$q$. Each further step increases $a$ by one, decreases $l$ by at
+most one and cannot decrease $e$. At equality in the second test
+every further step must introduce a new label without adding an
+interior edge. The stronger $q$-dependent bound \eqref{eq:cap5} and
+the minimum test \eqref{eq:minimality} apply at completion. In
+evaluating the sum in \eqref{eq:minimality} a preliminary calculation
+can omit the endpoint contributions to $r_j$ of the $e$ newly
+hidden edges if it allows an additional $2e$ on the right. Each
+endpoint can change its summand by at most one.
+
+For a fixed parent and first index, two occurrences of the same
+subset $\mathcal A$ can be merged. The seen labels, boundary and
+possible next ridges depend only on the subset. To check that the
+incremental edge counter also has this property, let $w$ be the
+number of seen labels and $c$ the number of adjacency edges from
+$\mathcal A$ to its complement. A one-ridge step introduces exactly
+one new label, by the intersection test. A two- or three-ridge
+step introduces none. Each step after the first changes $c$ by
+$5-2|W|$. Since the first facet has five labels and five outgoing
+edges, this gives
+\[
+                             c=a+2w-6-2e .
+\]
+Thus $e$ is determined by $\mathcal A$ even for a prefix retained by
+the combinatorial tests alone. A step dropped at equality in
+\eqref{eq:prefix} because it uses only old labels cannot become
+necessary later. The cache tests equality of the complete subset
+within the same parent and first index. Replacing a cache entry
+may cause a second visit. A hash collision alone never discards a
+different subset.
+\subsection{Capacity tests before the sign calculation}
+
+Let $f$ be the candidate number of facets, and $u=f-2k$ the budget
+for omissions. For every six-set $W$ containing $h_W\ge3$ facets
+these facets form a clique in the adjacency graph. At least $h_W-2$
+members must be omitted. Two facets sharing a ridge determine their
+six-set uniquely, so the graph edges used by different cliques are
+disjoint. Every facet has five neighbors and uses at least two of
+them in each clique containing it. It therefore participates in at
+most two such cliques.
+
+Put $w=\sum_W(h_W-2)$ and let $Z$ be the set of facets in two of
+these cliques. Let $t_W$ count the facets of the clique of $W$
+outside $Z$. We have
+\begin{equation}\label{eq:cliquetest}
+     w\le2u,\qquad w\le u+|Z|,\qquad
+                  w+\sum_W\max(0,t_W-2)\le2u .
+\end{equation}
+For the last inequality at least $t_W-2$ omissions from the
+single-use facets are needed whenever this number is positive.
+These omitted facets can meet no second demand. This proof works
+for any subcollection of the cliques with $Z,t_W$ recomputed
+for that subcollection.
+
+The first implementation pass counts cliques on old labels and
+those obtained by adding $p$ to a parent facet. For an old-label
+clique only the nonvisible facets remain. For a parent facet $F$,
+the six-set $F\cup\{p\}$ contains $F$ if nonvisible, together with
+one new facet per adjacency from $F$ crossing the visibility cut.
+Thus a new facet can meet two demands in this pass only if its
+visible endpoint has at least three nonvisible neighbors and its
+nonvisible endpoint at least two visible neighbors. Old facets can
+meet demands in old cliques and in their own six-set with $p$.
+The second pass includes the remaining six-sets with $p$, where
+the other five labels do not form a parent facet. All these tests
+only place lower bounds on the necessary omissions.
+
+To select $t$ mutually nonadjacent facets from a graph, greedily
+take $t-1$ disjoint cliques. If these already cover the available
+vertices, there is no solution. Otherwise any solution contains
+at least one vertex outside their union. Branch on its first such
+vertex, exclude its neighbors and the earlier outside choices,
+and recurse for $t-1$. Candidates inside the cliques remain available
+unless excluded by these rules. A second stable set may use any
+vertices outside the first, including its neighbors. The first-stage
+filter needs only the existence of two disjoint stable sets of the
+required size. The terminal filter enumerates all such pairs.
+
+\subsection{Capacities of four-dimensional vertex figures}
+\label{sec:localcapacity}
+
+The forty-pair search uses an additional restriction. For a vertex
+$i$ write $f_i$ for the number of its incident facets. Suppose a
+local bound $2k_i$ is available on the total number of positive
+facets of $K_i$ in the quotient Gale configuration. In the original
+family let $X,Y$ denote its two colors and $X_i,Y_i$ their restrictions
+to $i$. Then
+\begin{equation}\label{eq:localbudget}
+           |X_i|,|Y_i|\le k_i,\qquad
+                   5u\ge\sum_i(f_i-2k_i).
+\end{equation}
+Indeed, Lemma~\ref{lem:color} preserves each class within the
+corresponding link class, up to one global reversal on that link.
+All original selections through $i$ survive and each omission
+is counted at five labels. Neither class has to exhaust its
+projected class.
+
+For a four-dimensional table on at most ten vertices, start at the
+largest even number at most its number of facets and decrease by two.
+For each proposed total $2h$ try disjoint stable sets of size $h$.
+Fix the common cofactor signs on each facet by the colors and its
+orientation. Apply the rank-three Gale tests in
+Section~\ref{sec:signs}, including cuts by pairs and the three-term
+relations. Return an upper bound as soon as a total cannot be
+excluded. One can also stop at an omission count of at least twelve
+and return that total, if all larger even totals have already been
+excluded. This convention is conservative.
+
+For each returned bound $b'$ a separate program tries to retain
+$b'+2$ facets, starting by branching on odd cycles. If the graph
+has become bipartite, it still tries all necessary further deletions
+to reach $b'+2$. It tries the two colors in each connected component,
+requiring balance and the same sign conditions. Larger balanced
+families would contain a balanced subfamily of this size. On the
+ten-vertex level this program checked $935\,825\,749$ search states,
+$254\,199\,189$ bipartite selections and $177\,235\,337$ balanced
+colorings, leaving zero unexcluded. The program also checked each
+smaller level.
+
+For fast matching, give each link edge $xy$ the unordered pair of
+facet degrees of its endpoints and the number of link facets
+containing $xy$. Sum a fixed symmetric numerical function of those
+data over all the edges, with unsigned 64-bit arithmetic. This key
+is invariant under relabeling. In a five-dimensional table the data
+for the figure at $i$ are read off from the counts on $ix,iy,ixy$.
+An edge link in dimension five is a triangulated two-sphere on
+at most nine vertices, with at most fourteen triangles. A triangle
+link is a cycle on at most eight vertices. Thus the index ranges
+used for the three counts suffice.
+
+For a common key keep the \emph{least} required number of omissions
+over all matching tables. Collisions can only weaken
+\eqref{eq:localbudget}. If the key is absent, the link could not
+have come from a real figure, by the coverage of
+Table~\ref{tab:parents}. In the diagnostic histogram the entry
+indexed by 85 denotes this absence, separate from the budget
+histogram. The forty-two-pair search uses no four-dimensional table.

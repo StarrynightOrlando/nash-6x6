@@ -1,0 +1,23 @@
+Nash equilibria in five-row bimatrix games and the 6 x 6 maximum
+Shicheng Cao, December 2026
+
+The entry point is main.tex. Keep all the .tex files in the same
+directory. The document is a standard 11 pt LaTeX article on A4 paper.
+Its bibliography, numerical tables and diagram are included. There are
+no external figures or system-font dependencies.
+
+To reproduce the PDF with a TeX installation run
+
+    tectonic -X compile --keep-logs main.tex
+
+The displayed manuscript was built with Tectonic 0.17.1. Once the
+standard bundle resources have been cached the build can run offline
+with --only-cached. A standard XeLaTeX installation with the packages
+named in preamble.tex can also be used. Run xelatex main.tex three times
+or until the contents and cross-references settle. No bibliography
+processor or shell-escape is required.
+
+The computation package is Cao-Nash-Verification.zip. The same files
+are in the five-rows directory of the project repository. Run the
+commands in Appendix X from the directory containing ReplayUpper.py.
+The included README.md explains the extent of each check.

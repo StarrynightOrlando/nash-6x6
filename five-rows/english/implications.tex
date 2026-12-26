@@ -1,0 +1,143 @@
+\section{Regular complementary complexes}
+\label{sec:regular}
+
+\subsection{A translation to an extremal problem for simplices}
+
+The use of two simultaneous facet tests has a counterpart in the
+polyhedral construction of positive solutions to sparse polynomial
+systems by Bihan, Santos and Spaenlehauer~\cite{BSS}. The counts in
+that problem refer to simplices. The following observation specifies
+how the artificial pair and the requirement of a proper subcomplex
+affect the translation.
+
+Let $\Gamma$ be a family of $d$-sets on $m=d+n$ labels, regarded
+as the maximal simplices of a pure complex, and
+$\overline\Gamma=\{F^c:F\in\Gamma\}$. Unused labels are allowed.
+A complex is regular in the sense of~\cite[Definition~4.2]{BSS}
+when it embeds in a regular triangulation of a point configuration
+of the same dimension. Equivalently it embeds as a \emph{proper}
+subcomplex of the boundary of a simplicial polytope one dimension
+higher~\cite[Proposition~4.3]{BSS}. Write $R_{d,n}$ for the maximum
+of $|\Gamma|$ when both complexes are regular, as in
+\cite[Section~8]{BSS}.
+
+\begin{proposition}\label{prop:regular}
+For $d,n\ge2$ one has
+\[
+             E(d,n)-1\le R_{d,n}\le E(d,n),\qquad
+             E(d,n)=2\left\lceil R_{d,n}/2\right\rceil .
+\]
+For $d=5,6$ and even $n\ge6$ one has $R_{d,n}=E(d,n)$.
+In particular $R_{5,6}=40$ and $R_{6,6}=76$.
+\end{proposition}
+
+\begin{proof}
+Take an extremal game. If its selected family is proper on both
+sides we already have $E(d,n)$ complementary regular simplices.
+If either boundary is used in full, omit a single pair. Both
+subcomplexes are then proper. This proves the lower estimate.
+
+Conversely, suppose $|\Gamma|\ge2$. Take the two boundary
+realizations furnished by regularity and place their vertices in
+general position. On each side retain the points appearing in the
+specified facets. Each of the at least two distinct facets remains
+strictly supported, and their union contains at least one more
+point than the dimension. Thus both hulls are full-dimensional and
+simplicial. Labels unused on one side can be represented by interior
+points there. Lemma~\ref{lem:polar} gives a game with at least
+$|\Gamma|$ pairs. The upper estimate is immediate for $|\Gamma|<2$.
+The evenness of $E(d,n)$ proves the rounding formula.
+
+To prove the last assertion, it suffices to show that a maximizing
+game cannot use an entire boundary on either side. For a fully
+selected side of dimension $r$ its facet graph is bipartite.
+Thus its vertices are properly $r$-colored, by the propagation
+argument of Lemma~\ref{lem:fourcolour} in dimension $r$ or
+\cite[Theorem~4.5]{Joswig}. Each color occurs at least twice, and
+a two-element color class gives a suspension. In particular the
+vertex count $v$ satisfies $v\ge2r$. This rules out the
+$n$-dimensional side whenever $n>d$.
+
+For $d=5$, $v=10$ gives at most $2^5=32$ facets. With $v=11$
+the color sizes are $2,2,2,2,3$. Removing the four suspension
+pairs would leave a zero-sphere on three vertices. For $m=n+5\ge13$
+a five-coloring gives at most $2v^2/5$ edges. Lemma~\ref{lem:volume}
+bounds the number of facets by
+\[
+          \frac45 m^2-6m+12 < m^2-8m+7=n^2+2n-8 .
+\]
+The right side is attained by Theorem~\ref{thm:seven}, and the
+strict inequality follows from $m^2-10m-25>0$.
+
+For dimension six let $e',t'$ count the edges and triangles of
+the complete six-partite graph with the given color sizes, each
+at least two. Let $e,t$ be the actual edge and triangular face
+counts. Each absent cross-color edge destroys at least eight
+three-color triangles, each charged at most three times. Hence
+$t'-t\ge8(e'-e)/3$, and
+\[
+ f_5=t-2e+2v\le t'-2e'+2v
+                  \le\frac5{54}v^3-\frac56 v^2+2v .
+\]
+For fixed sum of any two color sizes, the coefficient of their
+product in $t'-2e'$ is the sum of the other four sizes minus two,
+which is positive. Averaging the two sizes increases the expression
+until equality of the sizes is reached. The displayed bound is
+increasing for $v\ge12$. At $m=n+6$ the excess of
+\eqref{eq:sixswap} over this bound evaluated at $m$ is
+\[
+             m\left(\frac{2m^2}{27}-\frac{7m}{6}+\frac{13}{3}\right)>0
+                    \qquad(m\ge12).
+\]
+This also handles the second side when $d=n=6$.
+No maximizer in the stated range can fill either boundary.
+\end{proof}
+
+In \cite[Lemma~4.6]{BSS}, positive decoration is expressed by the
+boundary embedding of the complementary complex. The columns of
+a decorating matrix play the role of the rows of $G$ in
+\eqref{eq:Gtest}. This interpretation explains why a bipartite
+induced graph alone need not furnish the required second-side
+geometry.
+
+Write $\Xi_{a,b}$ for the supremum of the numbers of nondegenerate
+positive solutions of $a$ polynomial equations in $a$ variables
+with at most $a+b+1$ distinct monomials in total. By
+\cite[Theorem~4.10(2)]{BSS} and the symmetry of $R$,
+\[
+                \min\{\Xi_{d-1,n},\Xi_{n-1,d}\}\ge R_{d,n}.
+\]
+For every even $n\ge6$ it follows in particular that
+\[
+                \min\{\Xi_{4,n},\Xi_{n-1,5}\}\ge n^2+2n-8 .
+\]
+This is a transferred lower bound. An upper bound on $R_{d,n}$
+gives no corresponding upper bound on general polynomial systems.
+
+\subsection{What is left open}
+
+The examples in Theorem~\ref{thm:seven} leave two natural questions.
+Is their count optimal for any even $n>6$? If it is not, what
+geometric feature permits a further increase? The restricted
+optimality results below locate some of the obstacles to such
+an increase. For example, fixing one of the two facet tables
+can suffice to rule it out.
+
+For six rows, a general counterexample to the even-even swap bound
+would need a large projected family and a compatible lift. In
+particular, at least one label would occur more than $n^2+2$ times
+on the first side, so its projection would have at least $n^2+4$
+pairs. A useful general sufficient condition for the swap bound
+would be the following. For every such projected family $\Sel$,
+bound the number of exterior contributions left after cancellation
+by $N_\star(6,n)+1-|\Sel|$. This would give $N_6\le N_\star(6,n)$
+by evenness. At $n=6$ the certificates give two units of slack
+beyond this sufficient condition.
+
+The appendices develop several approaches to these questions.
+They treat explicit realizations, comparisons of fixed and variable
+configurations, deletion and contraction of several labels, and
+bounds for six-row games with specified geometric properties.
+The exact six-column proof ends in Section~\ref{sec:lift}. The
+remaining results have their own hypotheses and do not extrapolate
+that finite proof to larger sizes.

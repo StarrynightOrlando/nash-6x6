@@ -1,0 +1,347 @@
+\section{Beyond the cyclic bound}\label{sec:counter}
+
+The cyclic argument groups facets using one linear order. Even with
+six columns a different first polar can do better. We give a small
+example before developing a uniform construction. The two games
+with 39 equilibria in this section have different support counts.
+
+\subsection{A counterexample with entries from 0 to 10}
+
+\begin{proposition}\label{prop:integer}
+The following $5\times6$ game is nondegenerate and has exactly
+39 Nash equilibria.
+\begingroup\setlength{\arraycolsep}{3.6pt}
+\begin{equation}\label{eq:integer}
+ A=\begin{pmatrix}
+ 0&1&3&6&5&8\\8&0&0&8&0&0\\6&8&1&7&4&1\\
+ 3&3&7&0&8&4\\4&2&4&5&7&5
+ \end{pmatrix},\qquad
+ B=\begin{pmatrix}
+ 0&8&6&5&1&10\\2&0&3&9&8&7\\7&8&6&1&2&0\\
+ 0&4&9&8&5&1\\10&7&0&6&8&9
+ \end{pmatrix}.
+\end{equation}
+\endgroup
+\end{proposition}
+
+\begin{proof}
+Here is the full finite test. For $M=A$ or $B^\top$ let
+$\Delta_M(R,S)$ be the matrix on columns $S$ formed by subtracting
+the first row of the ordered set $R$ from its remaining rows.
+For $|R|=k+1$, $|S|=k$, a nonzero vector on $S$ cannot give a tie
+on all of $R$ if $\det\Delta_M(R,S)\ne0$. Evaluating all these
+determinants gives the following counts and least absolute values.
+\[
+\begin{array}{c|rrrrr}
+ k&1&2&3&4&5\\ \hline
+ A\text{ count}     &60&150&100&15&0\\
+ A\text{ minimum}   &1&1&1&37&\text{--}\\
+ B^\top\text{ count}&75&200&150&30&1\\
+ B^\top\text{ minimum}&1&1&1&6&620
+\end{array}
+\]
+All 781 tests are nonzero, so the game is nondegenerate.
+
+Now let $|R|=|S|=k$. Form the vector of signed maximal minors
+of the $(k-1)\times k$ matrix $\Delta_M(R,S)$, using sign $(-1)^j$
+when deleting column $j$ in positions starting at zero. The previous
+test makes every such minor nonzero. Keep the vector only when all
+signs agree. Turn it positive, multiply the full payoff matrix on
+columns $S$ by this vector, and check that every row outside $R$
+scores strictly less than the common value on $R$.
+For every pair of supports $I,J$ use $(M,R,S)=(B^\top,J,I)$ for
+$x$ and $(A,I,J)$ for $y$. The counts are
+\[
+\begin{array}{c|rrrrr|r}
+ k&1&2&3&4&5&\text{Total}\\ \hline
+ \text{Pairs tried}&30&150&200&75&6&461\\
+ x\text{ passes}&5&16&20&11&1&53\\
+ y\text{ passes}&6&20&26&12&0&64\\
+ \text{Both pass}&4&12&14&9&0&39
+\end{array}
+\]
+The two positive vectors are unique up to scale. Normalization
+gives exactly one equilibrium for each joint success. All the
+integer computations here are reproduced in \file{verify39.py}
+in the \file{certificates} directory. The actual weights are also
+given in Appendix~\ref{app:witness}.
+\end{proof}
+
+\subsection{A pair of fixed tables and a variable number of pairs}
+
+One way to extend a finite example is to keep a fixed set of
+labels and add pairs of points on a polynomial curve. There are two
+different requirements. The first table must support the chosen
+facets against \emph{all} exterior rows. In the second table it is
+the rows \emph{inside} the facet that must give a positive relation.
+The order and the signs of the added rows can be chosen separately
+in the two tests. An eleven-label version of this idea gives $n^2+3$
+equilibria, as described in Appendix~\ref{app:eleven}. The next
+choice reduces the fixed part to seven labels and yields a larger
+count for $n>6$.
+
+\begin{theorem}\label{thm:seven}
+For every even $n\ge6$ there is a nondegenerate $5\times n$ game
+with positive rational payoffs and exactly $n^2+2n-9$ equilibria.
+In increasing order of common support size the counts are
+\begin{equation}\label{eq:sevensupport}
+           3,\qquad 2n-1,\qquad 6n-21,\qquad n^2-6n+10,\qquad 0 .
+\end{equation}
+The games can be chosen as successive initial segments of the same
+two infinite payoff tables.
+\end{theorem}
+
+Write $n=2+2t$, $t\ge2$. On the seven fixed labels $0,\ldots,6$
+take the following rows in order.
+\begingroup\setlength{\arraycolsep}{3.65pt}
+\begin{equation}\label{eq:core}
+ K^0=\begin{pmatrix}
+ -4&1&-4&3&0&2\\
+ 1&1&0&2&0&0\\
+ 1&3&-3&0&0&0\\
+ 1&4&3&-1&0&-1\\
+ -1&4&0&-1&-3&0\\
+ -3&3&-2&1&1&0\\
+ -1&5&-3&0&-5&0
+ \end{pmatrix},\qquad
+ G^0=\begin{pmatrix}
+ 4&-1&1&-2\\
+ 1&1&-2&1\\
+ -1&2&4&3\\
+ -1&-6&1&-6\\
+ 2&0&3&1\\
+ -2&2&1&-1\\
+ -5&-2&1&0
+ \end{pmatrix}.
+\end{equation}
+\endgroup
+For $0\le s<2t$ put $T_s=512+2t-s$. Write $s^*=s+1$ for even $s$
+and $s^*=s-1$ for odd $s$. Use the polynomial rows
+\[
+                         P_D(T)=\bigl((-1)^{j+1}T^j\bigr)_{j=0}^{D-1}.
+\]
+Complete the two tables by
+\begin{equation}\label{eq:arc}
+                k_{7+s}=P_6(T_s),\qquad
+                g_{7+s}=(-1)^s P_4(T_{s^*}).
+\end{equation}
+Thus the two new rows in each block exchange places in the second
+order and one is negated. The second coordinate is positive
+throughout $K$, so its rows can be normalized to affine points.
+We use $I=(0,1,2,5,6)$ as the row labels in
+\eqref{eq:payoffinverse}.
+
+\subsection{Determining all mixed determinant signs}
+
+For an ordered list $H$ of $a$ distinct fixed labels, let
+$\chi_D(H)$ be the sign of the $a\times a$ determinant on those
+rows and the first $a$ columns of the appropriate fixed table,
+$K^0$ for $D=6$ and $G^0$ for $D=4$. The empty list has sign $+1$.
+
+\begin{lemma}[Prefix minors]\label{lem:flag}
+Let $a+r=D$ and take the fixed rows $H$ followed by
+$P_D(T_1'),\ldots,P_D(T_r')$ with
+$T_1'>\cdots>T_r'>512$. The determinant has nonzero sign
+$\chi_D(H)$. For the actual $G$ rows one must multiply back the
+external signs in \eqref{eq:arc}, and for either table one must
+account for any permutation of rows.
+\end{lemma}
+
+\begin{proof}
+Expand $P_D(512+x)=\sum_{k=0}^{D-1} x^k W_k$, where
+\[
+ (W_k)_j=
+ \begin{cases}
+    (-1)^{j+1}\binom{j}{k}512^{j-k},&j\ge k,\\
+    0,&j<k.
+ \end{cases}
+\]
+The following finite integer inequalities hold for all increasing
+lists $H$ and $0\le k_1<\cdots<k_r<D$,
+\begin{equation}\label{eq:flagfinite}
+   (-1)^{\binom r2}\chi_D(H)\det(H,W_{k_1},\ldots,W_{k_r})>0 .
+\end{equation}
+Inside the determinant $H$ denotes the full rows. To specify the
+arithmetic check completely, for $a=0,\ldots,D$ run through all
+$a$-subsets of $\{0,\ldots,6\}$ in increasing order. Evaluate the
+leading minor $h$. For each $(D-a)$-subset of $\{0,\ldots,D-1\}$
+evaluate the displayed determinant $b$ and count the signs of
+$(-1)^{\binom{D-a}2}hb$. Both evaluations can use the recurrence
+\[
+  \det X=\sum_{i=0}^{s-1}(-1)^{i+s-1}X_{i,s-1}
+                            \det X_{\widehat i,\widehat{s-1}}
+                   \quad (X\text{ of order }s),\qquad \det\varnothing=1 .
+\]
+The totals are
+\[
+\begin{array}{c|r|rrr}
+ D&\text{Nonzero prefix minors}&\text{Positive}&
+                               \text{Zero}&\text{Negative}\\ \hline
+ 6&127&1716&0&0\\
+ 4&99 &330 &0&0
+\end{array}
+\]
+There are $\binom{7+D}{D}$ products for each $D$.
+These fixed checks, also provided as integer statements checked
+in Lean, are independent of $n$.
+
+By multilinearity the multiplier of
+$\det(H,W_{k_1},\ldots,W_{k_r})$ is $\det(x_i^{k_j})_{i,j=1}^r$
+with $x_i=T_i'-512$. For strictly increasing positive $x_i$ this
+determinant is positive. Indeed, a polynomial with at most $r$
+nonzero terms cannot have $r$ distinct positive zeros. Divide out
+the lowest power and apply Rolle's theorem inductively. This proves
+nonvanishing. The sign is constant on the connected domain and is
+positive for $x_i=L^i$ with $L$ sufficiently large, since the unique
+highest power comes from the identity permutation. Our parameters
+are decreasing, so the multiplier acquires $(-1)^{\binom r2}$.
+All terms now have the claimed strict sign by \eqref{eq:flagfinite}.
+\end{proof}
+\subsection{Counting by a two-state rule}\label{sec:blockrule}
+
+\begin{proof}[Proof of Theorem~\ref{thm:seven}]
+For a candidate $F$ put $H=F\cap\{0,\ldots,6\}$ in increasing
+order, $a=|H|$, $k=5-a$. First impose the tests involving fixed
+positions. All $\chi_6(H,j)$ for fixed $j\notin H$ must agree,
+where $j$ is appended at the end. Call their sign $\sigma$.
+The choice $a=0$ already fails by the first column of $K^0$.
+For $H=(i_0,\ldots,i_{a-1})$ require all
+$(-1)^b\chi_4(H\setm i_b)$ to agree and call their sign $\tau$.
+Put
+\begin{equation}\label{eq:eg}
+           e=\sigma\chi_6(H),\qquad
+           g=(-1)^a\tau\chi_4(H)\quad\text{when }a<5 .
+\end{equation}
+For $a=5$ we need only $e=+$ since there are no added positions
+in $F$. Substitution in the two small tables gives the following
+complete list. Each string denotes a set of fixed labels.
+\begingroup\setlength{\arraycolsep}{4.25pt}
+\[
+\begin{array}{c|l|l|l}
+ a &(e,g)=(+,-)&(e,g)=(-,+)& e=+,\ a=5\\ \hline
+ 1&0,\ 1&&\\
+ 2&02,\ 12&03,\ 13&\\
+ 3&026,\ 035,\ 056,\ 123,\ 234,\ 246,\ 345,\ 456&&\\
+ 4&0126,\ 0146,\ 1236,\ 1346&0135,\ 1235&\\
+ 5&&&01256,\ 01456,\ 12356,\ 13456
+\end{array}
+\]
+\endgroup
+In particular $I$ passes both tests. To verify the list one loops
+over the subsets $H$ of size at most five, appends each exterior
+fixed label for the first test and deletes one entry at a time
+for the second. Only the prefix determinants of
+Lemma~\ref{lem:flag} enter.
+
+An unused new index $s$ with $b$ chosen new indices before it in
+the first order must have $(-1)^b=e$. Indeed, comparing the two
+appended rows in \eqref{eq:Ktest}, a fixed exterior row moves
+past $k$ new rows and this new exterior row moves past $k-b$.
+For \eqref{eq:Gtest}, write $j_0,\ldots,j_{k-1}$ for the chosen
+new indices sorted in \emph{decreasing} $T_{s^*}$ order.
+The condition is $(-1)^{v+j_v}=g$ for $0\le v<k$. In the
+cofactor deleting this position, the position sign and the missing
+external row sign give the factor $(-1)^{a+v+j_v}$ after pulling
+out the common product of external signs. All tests have now
+been imposed.
+
+Group the new indices into blocks $(2j,2j+1)$, called left and
+right. On entering a block let $u=(-1)^b$ where $b$ counts the
+previously chosen new indices. Initially $u=+$. Direct application
+of the two conditions gives
+\begin{equation}\label{eq:automaton}
+\begin{array}{l|c|c}
+ \text{Choice}&\text{Necessary and sufficient condition}&
+                      \text{New state}\\ \hline
+ \text{Neither}&u=e&u\\
+ \text{Left only}&u=-e=g&-u\\
+ \text{Right only}&u=e=-g&-u\\
+ \text{Both}&u=-g&u
+\end{array}
+\end{equation}
+When $(e,g)=(+,-)$, one can leave a block empty, take both
+positions, or take the right position followed immediately by the
+left position in the next block. A right position can be taken
+alone at the last block. For $(-,+)$ the first block must contribute
+just its left position. From then on the choices are the same,
+with the state signs reversed.
+
+A selection of two new positions returning to the starting state
+can be placed in $A_1(t)=2t-1$ ways. Two such operations can be
+placed in
+\[
+ A_2(t)=\binom t2+2\binom{t-1}2+\binom{t-2}2=2t^2-6t+5
+\]
+ways. The three terms count zero, one and two operations using a
+successive right and left position. For three new positions with
+$(e,g)=(+,-)$, the last block has just its right position and
+the first $t-1$ blocks contribute a pair. For $(-,+)$ the required
+initial left position leaves $t-1$ blocks for a pair. Thus the
+contributions are
+\[
+\begin{array}{c|rrrrr}
+ a&1&2&3&4&5\\ \hline
+ k&4&3&2&1&0\\
+ \text{Count}&2A_2(t)&4(2t-3)&8(2t-1)&6&4 .
+\end{array}
+\]
+Adding the five contributions gives
+\begin{equation}\label{eq:sevennumber}
+                      N=4t^2+12t=n^2+2n-8 .
+\end{equation}
+For the support count weight each fixed set in the list by
+$z^{|I\setm H|}$. A common support has size $|I\setm H|$ by
+Proposition~\ref{prop:gale}. In order of decreasing $a$ the
+contributions to the polynomial are
+\[
+\begin{array}{c|l}
+5&1+2z+z^2\\
+4&z+4z^2+z^3\\
+3&(2t-1)(2z^2+4z^3+2z^4)\\
+2&(2t-3)(2z^3+2z^4)\\
+1&2A_2(t)z^4 .
+\end{array}
+\]
+Removing the constant term gives \eqref{eq:sevensupport}.
+The payoff construction \eqref{eq:payoffinverse} now proves
+the equilibrium assertion.
+
+For the simultaneous choice of matrices, always take the fixed
+column $3$ for the reference $j_0$ in \eqref{eq:payoffinverse},
+normalize the dependence on $I$ in the same way and expand $g_j$
+in the fixed rows with labels $1,2,5,6$. Each pair of payoff
+columns depends only on the parameters of that pair. The new
+parameters as a set are $513,\ldots,512+2t$. Since $T_s$ and
+$s$ have the same parity, each row in \eqref{eq:arc}, including
+its swap and external sign, is determined by its parameter alone.
+Keep the two fixed columns $3,4$ first and order the others by
+increasing parameter. Appendix~\ref{app:nested} gives a positive
+normalization independent of $n$, using $O(\log n)$ bits per entry.
+\end{proof}
+
+\subsection{Keeping the old columns}
+
+\begin{corollary}\label{cor:survival}
+On extending these matrices from $n$ to $n+2$ columns, $n^2-1$
+equilibria retain all their probabilities, $2n-8$ disappear and
+$6n$ new equilibria appear. Among the new ones, $2n$ use the
+first added column alone, $2n-4$ the second alone, and $2n+4$
+both, with arbitrary use of old columns.
+\end{corollary}
+
+\begin{proof}
+In decreasing parameter order the new block comes first. Its right
+position is the first appended column. The old selections survive
+exactly when this block can be left empty, that is, when $e=+$.
+The two size-two and two size-four fixed sets with $e=-$ account
+for $2(2t-3)+2=2n-8$ losses. The surviving equilibria have unchanged
+probabilities by uniqueness on each support. Conversely an equilibrium
+using neither new column was an equilibrium before extension.
+
+Taking just the left position in the new block requires $e=-$,
+so with $t+1$ blocks the count is $2(2t-1)+2=2n-4$.
+Taking both positions uses $(+,-)$ with $a=1,2,3$ and requires
+two, one or zero further positions respectively, for a total of
+$2(2t-1)+2+8=2n+4$. Subtraction from the new total gives $2n$
+for just the right position.
+\end{proof}

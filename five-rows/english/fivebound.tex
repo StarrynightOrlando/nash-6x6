@@ -1,0 +1,1247 @@
+\section{An upper bound in dimension five}
+\label{fb:section}
+
+We now bound the number of facets of a five-dimensional polar that can
+survive the test on the other side of the game. Two losses have to be
+distinguished. A missing edge lowers the number of available facets.
+An omitted facet is already present in the polytope and fails the test
+for selection. The proof relates the two losses by deleting vertices,
+sometimes in pairs.
+
+\begin{theorem}\label{thm:fiveupper}
+Let $n\ge 8$. For even $n$,
+\[
+ E(5,n)\ \le\ (n+1)(n+2)-2\left\lceil\frac{3(n+5)}8\right\rceil .
+\]
+For every $n\ge8$, including odd $n$,
+\[
+ E(5,n)\ \le\ (n+1)(n+2)-2\left\lceil\frac{n+6}3\right\rceil .
+\]
+Both bounds count the artificial pair.
+\end{theorem}
+
+For a fixed game put $m=n+5$, $U=(m-3)(m-4)$ and $D=U-N$.
+By Lemma~\ref{lem:polar} and Proposition~\ref{prop:gale}, we may take
+the simplicial polar $K$ in general affine position and the rows
+$g_i$ of $G$ in general linear position in $\R^4$. We use general
+position separately in the two configurations. If $K$ has fewer than
+$m$ vertices, the facet count in Lemma~\ref{lem:volume} gives
+$D\ge U-(m-4)(m-5)=2m-8$, which suffices. Henceforth every label is a
+vertex of $K$.
+
+Write $q$ for the number of missing edges of $K$, and $u$ for the
+number of omitted facets. In dimension five the number of facets is
+$2f_1-6m+12$, so
+\begin{equation}\label{fb:defect}
+                       D=2q+u .
+\end{equation}
+We will prove $4D\ge3m$ for odd $m$, and $3D>2m$ for all $m\ge13$.
+Throughout the proof we may assume $q<3m/8$, since otherwise
+\eqref{fb:defect} gives both assertions immediately. The parity of $N$
+will give the rounding in Theorem~\ref{thm:fiveupper}.
+
+The proof aims to account for four units at each label. Most of
+these units come from incidences with omitted facets. Labels with
+at most two effective incidences force a restored edge. A label
+with three incidences and no restoration leaves one unit to be
+accounted for. We first handle repeated columns by a simultaneous
+deletion. The remaining labels of weight three will be counted
+through the other positions of the rows they occupy.
+
+\subsection{A signed record of the omitted facets}
+\label{fb:record}
+
+Fix a coherent orientation of the boundary of $K$. On an ordered
+facet $F=(i_0,\ldots,i_4)$ use the signs of Lemma~\ref{lem:color},
+\[
+ s_F(i_j)=\theta(F)(-1)^j\sgn [F\setm\{i_j\}]_G ,
+\]
+where the remaining rows are in the displayed order and $\theta(F)$
+compares this order with the chosen orientation. The signs are
+independent of the ordering. A selected facet has five equal signs.
+For an omitted facet write $\eps_F$ for the majority sign. Its type
+is $(4,1)$ or $(3,2)$ according to the numbers of majority and
+minority positions. We write, for example, $(i,a,b\mid c,d)$ for
+a row of type $(3,2)$ with the indicated majority on the left.
+Let $p$ be the number of rows of type $(4,1)$.
+
+Associate one row of a matrix to each omitted facet, and one column
+to each label. The letters at positions of the facet are given by
+\[
+\begin{array}{c|cc}
+ \text{type}&\text{majority position}&\text{minority position}\\ \hline
+ (4,1)&1&0\\
+ (3,2)&2&1
+\end{array}
+\]
+and an absent label also has letter zero. We call a nonzero entry an
+\emph{effective occurrence}. The weight $w_i$ of column $i$ is its
+number of effective occurrences. In particular,
+\begin{equation}\label{fb:weight}
+                   \sum_i w_i=5u-p .
+\end{equation}
+This convention has a geometric meaning. After taking the quotient
+by $g_i$, the omitted facets through $i$ that still fail positive
+dependence are exactly the effective occurrences of $i$. The unique
+minority of a row of type $(4,1)$ disappears from the count because
+the four remaining coefficients have equal signs.
+
+In a row $F$ mark a pair $ij$ if deleting the two positions leaves
+both signs among the other three. Set $R_i(F)$ equal to the set of
+partners of $i$ in marked pairs. We take it to be empty at a zero
+entry. On type $(4,1)$ the marked pairs form the complete graph on
+the four majority positions. On type $(3,2)$ they form the complete
+graph on the five positions with the minority pair removed. Thus
+letters $1,2$ have respectively three and four partners.
+
+\begin{lemma}\label{fb:balances}
+Within each of the two row types there are equally many positive and
+negative majority signs. In every column the row signs at letters
+$1$ sum to zero. For each pair of columns the following contributions,
+summed over all rows, also give zero.
+\[
+\begin{array}{c|c|c}
+ \text{type}&\text{positions of the pair}&\text{contribution}\\ \hline
+ (4,1)&\text{two majority}&\eps_F\\
+ (3,2)&\text{one of each}&\eps_F\\
+ (3,2)&\text{two majority}&-\eps_F
+\end{array}
+\]
+Every other contribution is zero. Two distinct rows sharing four
+effective labels have opposite dependence signs at their respective
+fifth positions. No three rows share four effective labels.
+\end{lemma}
+
+\begin{proof}
+For a set $T$ of at most two labels, sum the signs outside $T$ over
+all facets containing $T$. This sum vanishes. Each ridge containing
+$T$ contributes twice, with opposite signs. When $T$ is a face,
+pass to its link and quotient the Gale rows by the span of the rows
+on $T$. The dependence signs on the remaining positions agree with
+the old ones up to one common factor. By Lemma~\ref{lem:color}, the
+facets that are positive dependences after this operation contribute
+zero in total. The same sum is empty when $T$ is a nonface.
+
+For $T$ empty the two types of omitted row contribute $3\eps_F$ and
+$\eps_F$. For $T=\{i\}$ the only nonzero contributions left are
+$2\eps_F$ at letters $1$. For $|T|=2$ the three nonzero cases give
+the displayed table. Write $X,Y$ for the sums of majority signs in
+the two types in order. The empty set gives $3X+Y=0$. Adding the
+single-column equations after division by two gives $4X+2Y=0$.
+Thus $X=Y=0$. Finally, four shared labels form an actual ridge. Its
+two incident facets induce opposite orientations on it.
+\end{proof}
+
+In particular $p$ is even. A marked pair occurs an even number of
+times. Using $\triangle$ for symmetric difference, we have
+\begin{equation}\label{fb:xor}
+            \mathop{\triangle}_{F}R_i(F)=\varnothing .
+\end{equation}
+Weight one is impossible. At weight two the two partner sets must
+coincide. They cannot both have size four, since this would give the
+same five labels on two facets. Thus both entries of a weight-two
+column are $1$.
+
+\subsection{A deletion test and an equal-column lemma}
+\label{fb:deletion}
+
+We identify the boundary complex of a vertex figure $K_i$ with
+$\lk_K(i)$, and write $a_i$ for the number of original missing edges
+restored on passing to $K_{-i}$. The visible facets of $K_{-i}$ as
+seen from $i$ will be called the visible simplices at $i$. Their
+union is a ball with boundary $\lk_K(i)$ by Lemma~\ref{lem:patch}.
+Every vertex of the link is in a visible simplex. Every edge of a
+visible simplex that was already present in $K$ lies in the link.
+In particular, if $a_i=0$, every visible simplex gives a clique on
+five vertices in the graph of the link.
+
+If $w_i\le2$, the tetrahedra of $\lk_K(i)$ with positive dependence
+after quotienting by $g_i$ have bipartite ridge adjacency and at
+most two exceptions. Lemma~\ref{lem:fourcolour} gives a proper
+four-coloring of the link. Consequently every visible simplex
+contains a restored edge, and $a_i\ge1$. This implication uses the
+effective count $w_i$ even when additional omitted facets have $i$
+as their sole minority.
+
+We recall the color propagation argument for a triangulated
+three-ball. If its tetrahedra have bipartite adjacency across
+triangles, assign four colors on one tetrahedron and transport them
+across each triangle by keeping its three colors. Around an interior
+edge only the other two colors can exchange, and the dual circuit
+has even length. These circuits suffice for path independence. In
+the barycentric subdivision the open ball retracts to the union of
+the dual blocks of its interior faces, by setting the coordinates
+of boundary faces to zero in each chain and renormalizing. Its
+two-dimensional skeleton gives all relations between edge paths.
+The open ball is simply connected. Finally the tetrahedra through
+any vertex are connected across triangles through that vertex.
+This gives a proper coloring of the vertices, including the
+boundary. This form of color propagation is also described in the
+language of projectivities of simplicial complexes
+\cite{Joswig,IJ}.
+
+\begin{lemma}[Equal columns]\label{fb:twins}
+Suppose $x\ne y$, $a_x=a_y=0$ and the two columns in the signed
+record have the same letters in every row. Deleting $x,y$ together
+restores at least one original missing edge. In particular, for
+$q=0$ all columns are distinct.
+\end{lemma}
+
+\begin{proof}
+Both columns have weight at least three, so $xy$ is an edge.
+Let $U_x$ be the closed antistar of $y$ in $\lk_K(x)$, consisting
+of all its faces avoiding $y$. This is a three-ball with boundary
+$S=\lk_K(xy)$. One can see the ball by projecting the boundary of the
+convex vertex figure from $y$ onto a section of its tangent cone.
+All tetrahedra of $U_x$ are positive dependences modulo $g_x$,
+since every effective occurrence of $x$ includes $y$. The ball
+therefore has a proper four-coloring.
+
+Every visible simplex at $x$ contains $y$. Otherwise all ten of its
+edges would be in $U_x$. The visible ball is precisely $y*U_x$,
+where $*$ denotes the simplicial join, whose faces are the unions
+of one face from each factor. Indeed, the ridge opposite $y$ in a
+visible simplex is on the boundary, since another simplex containing
+$y$ cannot meet it across that ridge. Conversely every boundary
+tetrahedron avoiding $y$ is such a ridge. Each vertex of $U_x$ is
+joined to $y$ by an edge in the visible ball, hence in $\lk_K(x)$.
+Thus all vertices of $U_x$ are on $S$. Interchanging the labels
+gives a second ball $U_y$ with the same vertex set and boundary.
+
+We must check that the two colorings can be matched on the entire
+sphere $S$. For adjacent triangles $ija,ijb$ of $S$, the link of
+$ij$ in $U_x$ is a path with endpoints $a,b$. Its number of edges
+is $t_{xij}-2$, where $t_{xij}$ counts facets of $K$ through $xij$.
+The two subtracted tetrahedra in $\lk_K(x)$ are $yija,yijb$.
+Only two colors are available along the path. Thus $a,b$ have
+equal colors precisely when $t_{xij}$ is even.
+
+Quotient the Gale rows by $g_x,g_i,g_j$. In the resulting rank one
+configuration a positive dependence on an edge of the link circle
+amounts to a change of sign between its endpoints. The total number
+of such changes is even. Hence the parity of $t_{xij}$ equals the
+parity of the number of facets through $xij$ on which the two
+remaining dependence signs differ. Only omitted facets can
+contribute. When $x$ occurs effectively, $y$ is present with the
+same sign, and exchanging $x,y$ leaves the test unchanged. If $x$
+is the sole minority of a row, deleting it already leaves equal
+signs. Thus $t_{xij}$ and $t_{yij}$ have the same parity.
+
+Match the two colorings on a single triangle. At every step across
+an edge the parity just computed decides whether to reuse the old
+opposite color or take the fourth color. The triangles of $S$ are
+connected across edges, so the colorings match everywhere. The
+link of $y$ after deleting $x$ is precisely $U_y\cup U_x$, from the
+old facets and the visible simplices respectively. Its graph is
+four-colorable. The five-vertex clique test now forces a restored
+edge on deleting $y$. It was missing originally, since deletion
+preserves every face avoiding the deleted vertex.
+\end{proof}
+
+The next observation permits grouping columns by support before
+examining their letters.
+
+\begin{lemma}\label{fb:shortcolumns}
+Two columns of weight three with the same effective support have
+the same letters.
+\end{lemma}
+
+\begin{proof}
+Let $X$ consist of common rows where the two letters differ. Each
+is of type $(3,2)$ with one of the two labels in the minority.
+Subtracting the two equations at letter $1$ in
+Lemma~\ref{fb:balances} shows that $|X|$ is even. Thus if $X$ is
+nonempty it has two rows. In the difference of the pair equations
+for $xz$ and $yz$, as $z$ ranges over all other labels, each such
+row has three nonzero coordinates. Up to an overall sign the
+entries are $2,2,-1$, with the last at the other minority.
+All rows outside $X$ cancel. The two rows of $X$ must therefore
+use the same other three labels. They would be the same facet.
+\end{proof}
+
+\subsection{How many deletions can be charged to one edge?}
+\label{fb:budgetsec}
+
+Put $A_\Sigma=\sum_i a_i$. On the labels with $a_i=0$ form a graph
+$J$ by joining two labels whenever their simultaneous deletion
+restores some original missing edge. Write $\tau$ for the minimum
+size of a vertex cover, a set meeting every edge of a graph.
+
+\begin{lemma}[Joint deletion bound]\label{fb:budget}
+For $m\ge13$ one has
+\[
+                         A_\Sigma+\tau(J)\le4q .
+\]
+\end{lemma}
+
+\begin{proof}
+Fix a missing edge $e=xy$ and let $R_e$ be its set of single
+restorers. Translate $x$ to zero and quotient by the line spanned
+by $y$. The other $m-2$ points give vectors in dimension four, any
+four independent. The edge is missing exactly when the origin is
+in their convex hull. A minimal positive dependence has five
+members, and every such support contains all of $R_e$. Every label
+outside $e$ belongs to such a support. Indeed, the vectors of one
+minimal positive dependence positively span the whole space.
+The negative of any outside vector is a nonnegative combination of
+at most four of them, and independence gives the assertion.
+
+Let $J_e$ consist of the edges of $J$ restoring $e$, with their
+endpoints. It has no vertex in $R_e$. Every five-element support
+just described meets every edge of $J_e$. Thus
+$\tau(J_e)\le5-|R_e|$.
+
+We use the elementary fact that the union of all minimum vertex
+covers of any graph with cover number $c$ has size at most $2c$.
+Fix one minimum cover $C$ and let $I$ be its complement, a maximum
+independent set. For another minimum cover $C'$ the set
+$P=C\setm C'$ is independent, and its neighbors in $I$ form a
+subset of $C'\cap I$. Every independent subset $T$ of $C$ has at
+least $|T|$ neighbors in $I$, since otherwise replacing those
+neighbors by $T$ enlarges $I$. It follows that
+$N_I(P)=C'\cap I$ and $|N_I(P)|=|P|$. In forming the union $P_*$
+of all such sets $P$, each new set contributes at most as many
+new neighbors as new vertices. Apply the preceding inequality to
+its intersection with the union so far, an independent subset of
+the new set. Thus $|N_I(P_*)|\le |P_*|$. The union of all minimum
+covers lies in $C\cup N_I(P_*)$, proving the fact.
+
+If $\tau(J_e)=5-|R_e|$, each five-element support with $R_e$
+removed is a minimum cover. Since the supports together contain
+all $m-2$ labels, we get
+\[
+                 m-2\le |R_e|+2(5-|R_e|)\le10 ,
+\]
+a contradiction. Hence $|R_e|+\tau(J_e)\le4$. A union of covers
+of all $J_e$ covers $J$, and $\sum_e|R_e|=A_\Sigma$.
+\end{proof}
+
+\subsection{Restoring an edge in a common vertex figure}
+\label{fb:figures}
+
+Among vertices of weight at most two, those restoring only one
+edge will require a separate count. For each missing edge $e$ set
+\[
+ B_e=\{i\in R_e\mid a_i=1,\ w_i\le2\},\qquad
+ B_*=\bigcup_e B_e,\qquad b=|B_*| .
+\]
+For $i\in B_e$, all visible simplices at $i$ contain $e$, by the
+four-coloring test. Conversely all facets of $K_{-i}$ containing
+$e$ are visible, since an invisible one would retain $e$ in $K$.
+The visible ball and its boundary are therefore
+\begin{equation}\label{fb:suspension}
+           e*S_i,\qquad \lk_K(i)=\partial e*S_i ,
+\end{equation}
+where $S_i=\lk_{K_{-i}}(e)$ is a triangulated two-sphere and
+$\partial e$ consists of the two isolated endpoints. As the link
+has a four-coloring, $S_i$ has a three-coloring. Each color
+class on $S_i$ has at least two vertices. Otherwise an edge of
+the other two colors would have only one possible incident triangle.
+If one class has exactly two vertices, $S_i$ is a suspension with
+these two poles. Every triangle uses one of them, and every edge
+opposite one must be completed by the other.
+
+\begin{lemma}\label{fb:common}
+For a nonempty set $H\subseteq B_e$ and a label
+$k\notin H\cup e$ adjacent in $K$ to all of $H$, one has
+\[
+          (H\setm\{h\})\cup\{k\}\in S_h\qquad(h\in H).
+\]
+In the range $q<3m/8$ every $B_e$ has at most two members.
+\end{lemma}
+
+\begin{proof}
+First apply the forced-face assertion of Lemma~\ref{lem:restore}
+in $K$ at $h\in B_e$. The face $e\cup(R_e\setm\{h\})$ of
+$K_{-h}$ lies in the visible ball. Thus $R_e\setm\{h\}$ is a
+face of $S_h$, and $R_e$ itself is a face of $K$. In particular the
+members of $H$ are pairwise adjacent.
+
+For each $h\in H$, $k$ belongs to $S_h$. Formula
+\eqref{fb:suspension} shows that $k$ was already adjacent to both
+endpoints of $e$, and that $e\cup\{k\}$ is a triangle after
+deleting $h$. Thus all members of $H$ restore $e$ in the
+\emph{same} vertex figure $K_k$. To clarify this geometric point,
+put $k$ at the origin and divide every other point by the value
+of a fixed linear functional strictly positive there. The convex
+hull of these normalized points is a vertex figure. Its vertices
+are the old neighbors of $k$ and any five projected points are
+affinely independent. This figure has at least $m-1-q\ge8$
+vertices. A supporting hyperplane for the restored
+triangle gives strict support for $e$ even on retaining only the
+old neighbors other than $h$.
+
+For the converse passage one must also control newly exposed
+neighbors. Here $h$ restores only $e$, and $k$ is not an endpoint.
+The neighbors of $k$ other than $h$ therefore give exactly the
+vertices of the section after deletion. With the very same
+coordinates, $(K_{-h})_k=(K_k)_{-h}$. Apply
+Lemma~\ref{lem:restore} in the four-dimensional figure, using the
+restorers in $H$. The resulting face
+$e\cup(H\setm\{h\})$ after deleting $h$ lifts to a face with $k$
+adjoined in $K_{-h}$. This face contains $e$ and hence lies in
+$e*S_h$, proving the assertion.
+
+If three members were available, choose them as $H$. At least
+$m-5-(q-1)=m-4-q>2$ labels qualify as $k$. In $S_h$ the edge
+on the other two members would lie in more than two triangles.
+\end{proof}
+
+\begin{lemma}\label{fb:groups}
+For $m\ge13$ and $q<3m/8$ one has $b\le2q$. When $m$ is odd,
+\[
+             3b\le4q,\qquad b\le q\ \text{ if }q\le3 .
+\]
+For odd $m$ and $q\le3$ each $B_e$ has at most one member.
+\end{lemma}
+
+\begin{proof}
+The first bound follows from Lemma~\ref{fb:common}.
+Write $\delta_v$ for the number of missing edges incident to $v$.
+Suppose $B_e=\{h,j\}$. Every nonneighbor of $j$ in $S_h$ is
+also a nonneighbor in $K$, by Lemma~\ref{fb:common} with
+$H=\{h,j\}$. The color class of $j$ gives at least one such point.
+Similarly $h$ has a nonneighbor. These two missing edges are
+different, and neither is $e$.
+
+Now take $m$ odd. For $v\in B_f$ one has
+\[
+           |V(S_v)|=m-3-\delta_v\ge m-2-q>6 .
+\]
+If $S_v$ is a suspension, the equatorial cycle has length greater
+than four and the two poles are uniquely determined by their degrees.
+Its three-coloring forces this cycle to have even length
+$m-5-\delta_v$, so $\delta_v$ is even. The two members $h,j$ of
+$B_e$ cannot both have missing degree one. In that case $j$ has
+just one nonneighbor in $S_h$, so its color class has size two
+and $S_h$ is a suspension, contradicting $\delta_h=1$.
+Thus $\delta_h+\delta_j\ge3$. This already excludes a group of
+two for $q\le3$, since their incident missing edges all differ
+from $e$ and no one edge is incident to both members.
+
+For the general count, draw an arrow from the group indexed by $e$
+to that indexed by $f$ if some $h\in B_e$ is an endpoint of $f$.
+There is at most one such $h$. The members of a group are adjacent
+to one another, whereas the endpoints of $f$ are not. For
+$v\in B_f$ with $v\notin e$, the two descriptions of the common
+link give
+\begin{equation}\label{fb:arrows}
+           S_v=\lk_K(hv)=\partial e*\lk_{S_h}(v).
+\end{equation}
+Indeed $h$ is a pole in $\lk_K(v)$, so $v$ is adjacent to $h$,
+and $v\notin e$ places $v$ in $S_h$. The last factor is a cycle.
+
+Consider an arrow with no reverse arrow. It cannot end at a group
+$B_f=\{v,w\}$ of two. Otherwise $v,w$ both lie outside $e$ and
+$w$ is an equatorial vertex of the suspension $S_v$ in
+\eqref{fb:arrows}. It has degree four there. By
+Lemma~\ref{fb:common}, $\delta_w\ge |V(S_v)|-5$, so
+$\delta_v+\delta_w\ge m-8>q-1$. This is impossible since $v,w$
+are adjacent and $f$ meets neither. A group with one member can
+receive at most one arrow without a reverse arrow, by uniqueness
+of the poles in \eqref{fb:arrows}. An empty group can receive at
+most two, one for each endpoint.
+
+Finally consider the arrows leaving a group $B_e=\{h,j\}$. If an
+arrow due to $h\in f$ has a reverse arrow, apply
+\eqref{fb:arrows} to the reverse arrow at $j$, which is outside $f$.
+Then $S_j$ has poles $f$. Thus $h$ can give at most one arrow with
+a reverse arrow, and in that event $\delta_j$ is even. If both
+members give such arrows, their two positive degrees are even
+and sum to at least four. Otherwise their sum is at least three.
+In either case at least two arrows leaving this group have no
+reverse arrow. If $d_2,d_1,d_0$ count groups of the three sizes,
+we have $2d_2\le d_1+2d_0$. Using $b=2d_2+d_1$ and
+$q=d_2+d_1+d_0$ gives $3b\le4q$.
+\end{proof}
+
+\subsection{Columns of weight three}
+\label{fb:local}
+
+Call a label \emph{light} if $w_i=3$ and $a_i=0$. Partition the
+light labels by their sets of three effective rows. Let $X$ consist
+of the labels in singleton classes and let $\ell=|X|$. By
+Lemmas~\ref{fb:twins} and~\ref{fb:shortcolumns} each nonsingleton
+class is a clique in the graph $J$ of Lemma~\ref{fb:budget}. Write
+$t_3$ for the sum of class size minus one over these classes. There
+are at most $\ell+2t_3$ light labels. Two distinct labels of $X$
+cannot share three effective rows.
+
+The purpose of isolating $X$ is that its incidences must fit in a
+small number of rows. For a row $T$ let $d(T)$ count its labels
+in $X$, always using effective occurrences. The next two lemmas
+give the local constraints on these counts. In local displays
+lower-case letters denote labels, independently of their use for
+global counts elsewhere.
+
+A label $i\in X$ has one of two patterns, by the balance at
+letter $1$.
+\begin{itemize}
+\item In pattern I all three letters are $2$. Any two partner sets
+meet in two labels by \eqref{fb:xor}. Each of the four partners
+in one row recurs in exactly one of the other two, two in each.
+\item In pattern II there are two letters $1$ and one letter $2$.
+Write $H$ for the row with letter $2$, $F$ for the row of letter
+$1$ with the same majority sign as $H$, and $G$ for the remaining
+row. Thus $\eps_F=\eps_H=-\eps_G$. The sets of three partners in
+$F,G$ intersect in a single label $x$ by \eqref{fb:xor}. Write
+these sets as $\{x,a,b\}$ and $\{x,c,d\}$, respectively. The six
+labels $i,x,a,b,c,d$ are distinct. The partner set in $H$ must
+be $\{a,b,c,d\}$. The pair equations with $i$ force $a,b$ to be
+majority positions of $H$ and $c,d$ to be minority positions.
+\end{itemize}
+We will use the following table for pattern II. A star stands for
+a minority position whose label is left unspecified.
+\begin{equation}\label{fb:pattern}
+\begin{array}{c|cc}
+  & (3,2)&(4,1)\\ \hline
+ F &(x,a,b\mid i,v)&(i,x,a,b\mid *)\\
+ G &(x,c,d\mid i,w)&(i,x,c,d\mid *)\\
+ H &(i,a,b\mid c,d)&\text{impossible}
+\end{array}
+\end{equation}
+The symbols $v,w$ are used only when the corresponding row has
+type $(3,2)$. They may coincide or occur in other rows.
+
+\begin{lemma}\label{fb:minor}
+In \eqref{fb:pattern} the following properties hold.
+\begin{enumerate}
+\item If $F$ has type $(3,2)$, then $w_a,w_b\ge4$ and $d(F)\le2$.
+\item If $G$ has type $(3,2)$, at most one of $c,d$ belongs to
+$X$. If one belongs to $X$, then $w\in\{a,b\}$ and $w\notin X$.
+\item When $F,G$ both have type $(3,2)$ and $x\in X$, one has
+$v=w$ and $v\notin X$. If just $G$ has type $(3,2)$ and $x\in X$,
+then $w\in\{a,b\}$ and $w\notin X$. The symmetric statement
+holds if just $F$ has type $(3,2)$.
+\item A row $G$ of type $(3,2)$ has at most three labels in $X$.
+If there are three, we may exchange $a,b$ and $c,d$ within their
+pairs to obtain four rows
+\begin{equation}\label{fb:mixed}
+\begin{aligned}
+ F&=(i,x,a,b\mid *),& G&=(x,c,d\mid i,a),\\
+ H&=(i,a,b\mid c,d),& J'&=(x,b,c,d\mid *).
+\end{aligned}
+\end{equation}
+Here $i,x,c$ are in $X$ and $J'$ has the same sign as $G$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+If $F$ has type $(3,2)$, the pair $ab$ contributes
+$-\eps_F$ in both $F$ and $H$. At least two further contributions
+are needed. Thus $w_a,w_b\ge4$.
+
+When $G$ has type $(3,2)$, the pair $cd$ is marked in $G$ and
+unmarked in $H$. If both belonged to $X$, they would have to be
+marked together in a third row, giving the same support. If
+$c\in X$, the two sets
+\[
+                R_c(G)=\{x,d,i,w\},\qquad R_c(H)=\{i,a,b\}
+\]
+must have two common elements. Thus $w\in\{a,b\}$. It occurs in
+$F,G,H$ and cannot belong to $X$, since $i$ already has this
+support. Interchanging $c,d$ proves the other case.
+
+Suppose $x\in X$ and $F,G$ both have type $(3,2)$. Then $x$ has
+pattern I and the sets
+\[
+              R_x(F)=\{i,v,a,b\},\qquad R_x(G)=\{i,w,c,d\}
+\]
+intersect in two points. If $v\in\{c,d\}$, the pair $xv$
+contributes $\eps_F$ in $F$ and $-\eps_G=\eps_F$ in $G$,
+impossible at weight three. Similarly $w\notin\{a,b\}$. Hence
+$v=w$. If $v$ also belongs to $X$, the third rows of $x$ and of
+$v$ both have partner set $\{a,b,c,d\}$ at their respective
+labels. Together with $H$ these are three distinct facets sharing
+four labels. This is impossible. If $F$ has type $(4,1)$ and $G$
+type $(3,2)$, then $\{i,a,b\}$ and $\{i,w,c,d\}$ must intersect
+in two points. Thus $w\in\{a,b\}$ and $w\notin X$ as before.
+The reverse case is the same. In particular, when $F$ has type
+$(3,2)$, $x$ and $v$ cannot both be in $X$. With $a,b$ already
+excluded this proves $d(F)\le2$.
+
+The assertions proved so far imply that three labels of $X$ on a
+row $G$ of type $(3,2)$ must be $i,x$ and one of $c,d$, say $c$.
+There is no room for a fourth. We may take $w=a$. Then $F$ must
+have type $(4,1)$, since otherwise $x\in X$ forces $v=w$, whereas
+$v\ne a$. For $x$ and $c$ let $J_x,J_c$ denote the remaining
+letter-$1$ rows, after $F,G$ for $x$ and $G,H$ for $c$. Both have
+the sign of $G$. By \eqref{fb:xor},
+\[
+              R_x(J_x)=\{b,c,d\},\qquad R_c(J_c)=\{b,x,d\}.
+\]
+Both rows effectively contain $x,b,c,d$. In either possible row
+type the fifth position is a minority. If the rows differed, the
+two fifth positions would have equal signs, contrary to
+Lemma~\ref{fb:balances}. Thus $J_x=J_c$. On this row $x,c$ have
+letter $1$ and form a marked pair. This requires type $(4,1)$
+and gives \eqref{fb:mixed}.
+\end{proof}
+
+\begin{lemma}\label{fb:three}
+Every row satisfies $d(T)\le3$. Every row of type $(3,2)$ with
+$d(T)=3$ has at least two majority labels from $X$. They occur
+together on a row of type $(4,1)$ with the same sign. More
+generally, if two majority labels from $X$ meet again on a row
+of type $(4,1)$, this last row can serve only one such row of
+type $(3,2)$. In particular
+\begin{equation}\label{fb:threecount}
+                          3\ell\le2u+2p .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+If all four effective positions of a row of type $(4,1)$ belonged
+to $X$, each of the four would meet two of the other three in one
+further row and the last one in another. This follows from the two
+intersection sizes for a letter-$1$ row in pattern II. No other row
+can contain all four effectively, since at least one of them would
+then be marked with all three of its former partners. Two distinct
+triples meeting again on different rows would have two common
+labels and give them identical three-row supports. Hence at most
+one triple could meet again, which cannot cover the four labels.
+
+Lemma~\ref{fb:minor} handles every row of type $(3,2)$ with a
+minority in $X$. It remains to discuss a row with three majority
+labels $i,j,k$ from $X$. Suppose first that all three have pattern I.
+If a second row contains them all, they are again the majority
+triple. The two pairs of minority labels must be disjoint, since
+the two partner sets at $i$ already share $j,k$. Then the third
+row of each of $i,j,k$ contains the same four minority labels by
+\eqref{fb:xor}, contradicting the ridge condition.
+
+Otherwise each of the pairs $ij,ik,jk$ meets again in a separate
+row. On meeting again each endpoint must also meet one of the
+original two minority labels. The two endpoints have to choose
+the same label, since both endpoints are majority positions and
+would otherwise each meet three former partners. Thus the three
+edges of a triangle would be colored with two colors, with
+different colors incident at each vertex. This is impossible.
+
+Consequently at least one of the three has pattern II. Call it $i$
+and use $H$ in \eqref{fb:pattern} for the row under consideration.
+Its other two majority labels $a,b$ belong to $X$, so $F$ has
+type $(4,1)$ by Lemma~\ref{fb:minor}. All three occur there.
+
+Finally two majority labels from $X$ that recur on a row of type
+$(4,1)$ each have pattern II. The pair balance makes the signs of
+the two rows equal. Each of these labels has only one letter-$2$
+row. Hence two different rows of type $(3,2)$ served by the same
+row of type $(4,1)$ would require at least four labels of $X$ on
+the latter. This proves the stated uniqueness. Starting from two
+occurrences per row, only the $p$ rows of type $(4,1)$ and at most
+$p$ rows of type $(3,2)$ can contribute one more each.
+\end{proof}
+
+\subsection{Counting the excess over one occurrence per row}
+\label{fb:charging}
+
+The estimate \eqref{fb:threecount} bounds the number of light
+labels with unique support among light labels. A stronger estimate uses the other labels
+beside them. If two or three labels of $X$ occur on a row, some of
+their partners must occur often elsewhere. We now count the
+excesses on both sides of this observation.
+
+For a label $z$ define
+\begin{equation}\label{fb:slack}
+ \sigma_z=w_z+2a_z+2\mathbf1_{\{z\in B_*\}}
+                 +\mathbf1_{\{z\text{ light}\}}-4,\qquad
+ \sigma=\sum_z\sigma_z .
+\end{equation}
+These numbers are nonnegative. For $a_z=0$ use $w_z\ge3$, for
+$a_z=1$ use the definition of $B_*$, and for $a_z\ge2$ use
+$2a_z\ge4$. In particular a weight-three label outside $X$
+that has no other light label of identical support must have
+$a_z\ge1$, so $\sigma_z\ge1$.
+
+Partition the labels with $w_z=4,a_z=0$ by equality of their
+\emph{whole columns}. Let $t_4$ be the sum of the class sizes
+minus one per class. These cliques in $J$ are disjoint from the
+weight-three cliques counted by $t_3$. Lemma~\ref{fb:budget}
+therefore gives
+\begin{equation}\label{fb:tcharge}
+                     A_\Sigma+t_3+t_4\le4q .
+\end{equation}
+Summing \eqref{fb:slack} and using \eqref{fb:weight} and the bound
+$\ell+2t_3$ on the number of light labels gives
+\begin{equation}\label{fb:sum}
+                4m\le5u-p+\ell+2(A_\Sigma+t_3)+2b-\sigma .
+\end{equation}
+Already \eqref{fb:threecount} and \eqref{fb:tcharge} imply
+\begin{equation}\label{fb:firstestimate}
+                     17D\ge12m+p+10q-6b .
+\end{equation}
+To improve the coefficient of $D$, we will use $\sigma$ to pay for
+rows containing more than one label of $X$. This will replace the
+estimate $3\ell\le2u+2p$ by one with coefficient one on $u$.
+
+\begin{lemma}\label{fb:rowcharge}
+Writing $r_+=\max(r,0)$, one has
+\begin{equation}\label{fb:rowineq}
+        \sum_T(d(T)-1)_+\ \le\ 3p+3\sigma+4t_4 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We describe an assignment of the units on the left to the three
+terms on the right. Each row of type $(4,1)$ uses at most two of
+its three units for itself. Assign one further unit to it whenever
+a row of type $(3,2)$ has two majority labels from $X$ meeting
+again on this row of type $(4,1)$. Count this only once for a
+given row of type $(3,2)$. By Lemma~\ref{fb:three} there is at
+most one such assignment to each row of type $(4,1)$, and every
+row of type $(3,2)$ with three labels of $X$ has now had one
+unit assigned. Each remaining row thus needs at most one unit.
+
+We will assign this unit to effective labels of the row outside
+$X$, or to a class counted by $t_4$. The following limits explain
+the factors in \eqref{fb:rowineq}.
+\begin{itemize}
+\item A label $z$ with $w_z\ge6$, with $w_z=4$ and $a_z>0$, or
+with $w_z=3$ and $\sigma_z>0$, can absorb one unit on each of
+its rows. In all three cases $3\sigma_z\ge w_z$.
+\item A label of weight five can absorb half a unit on each of
+its rows. We will allow it a full unit only when two specified
+other rows containing it receive no assignments to labels. If a
+full unit is ever assigned to it, there are at most three rows
+on which it can be charged at all. Either way the total is at
+most $3\sigma_z$.
+\item A class of at least two identical weight-four columns with
+$a_z=0$ can absorb one unit on each of its four rows. This
+requires at most $4t_4$ units in all.
+\end{itemize}
+In particular a pair of effective labels of positive $\sigma_z$
+can absorb half a unit each in all the cases used below.
+
+\paragraph{A rule for two majority positions.}
+Suppose $a,b$ are majority labels in two rows of type $(3,2)$
+with the same sign. They can absorb a unit on either or both of
+these rows. Indeed, they have weight at least four by the pair
+balance. If both have weight at least five, use half a unit each.
+Otherwise take $w_b=4$. The two other occurrences of $b$ must
+both be marked with $a$, and their two contributions must be
+equal and opposite to those on the first two rows. Neither
+occurrence of $b$ can have letter $1$. If one did, both would
+by single-column balance, and the two contributions would have
+opposite signs. Thus $b$ has letter $2$ throughout.
+
+If $w_a=4$, the columns coincide by symmetry. Use the class
+counted by $t_4$ or a member with positive $a_z$. If $w_a=5$,
+the two further common rows cannot both have $a$ in the minority.
+They would then have equal row signs and the last occurrence of
+$a$ could not balance them. If $a$ is a majority on both rows,
+the two columns agree throughout the support of $b$. The fifth
+occurrence of $a$ has a partner $z$, contradicting the difference
+of the pair equations for $az,bz$. If $a$ is in the minority on
+just one of the two common rows, choose there a majority label
+$z\ne b$. The contributions for $az,bz$ differ by two on that
+row. They agree elsewhere on the support of $b$ and the fifth
+row of $a$ cannot compensate. Thus $w_a=5$ is impossible and
+$w_a\ge6$ suffices for a full unit.
+
+We next verify that the assignments cover all possibilities.
+One useful test follows directly from \eqref{fb:xor}. At a
+label appearing in three specified rows, take the symmetric
+difference of the three partner sets. If that difference has one
+or two members, the weight is at least five. If it is empty,
+the weight cannot be four.
+
+\paragraph{Three labels of $X$.}
+If all three are majority labels, their rows include
+$(i,a,b\mid c,d)$ and $(i,x,a,b\mid *)$ by the proof of
+Lemma~\ref{fb:three}. At each of $i,a,b$ the third row has
+partner set $\{x,c,d\}$. These third rows are distinct because
+the three supports are distinct. They all mark $cd$, which is
+unmarked on $(i,a,b\mid c,d)$. A further marking is necessary.
+Thus $c,d$ have weight at least five and split the remaining unit.
+
+Otherwise use \eqref{fb:mixed}. For $a$ the three partner sets
+on $F,G,H$ have empty symmetric difference, as do those for $d$
+on $G,H,J'$. Neither weight is four. At weight three they would
+have respectively the same support as $i,c$ in $X$, so would
+have positive single restoration counts. Thus $a,d$ can split
+the remaining unit on $G$.
+
+\paragraph{Two labels of $X$, both majority.}
+Suppose their second meeting is not on a row of type $(4,1)$,
+which was already covered. Then they must again be majority
+labels. Indeed, if one is now a minority, the two rows have the
+same sign by the pair balance. They would be $H,F$ in
+\eqref{fb:pattern} for this label, making the other label one
+of the two majority labels of weight at least four.
+
+Both labels $i,j$ consequently have pattern I. Denote their two
+common rows by $T,T'$ and their respective third rows by $H_i,H_j$.
+The common rows have opposite signs, and exactly one further label
+$x$ in common. It has the same status in both by the pair equation
+with $i$. Write $a,b,c,d$ for the remaining four labels. The two
+third rows have actual sets $iabcd,jabcd$ by \eqref{fb:xor},
+so their row signs are opposite by the ridge condition.
+Both common rows have just two labels of $X$, since the majority
+labels from $X$ in a row with three such labels have pattern II.
+Each $H_i,H_j$ has just one label of $X$. Any further one would
+have to be marked again with $i$ or $j$ on a common row.
+
+By reversing all signs and interchanging $i,j$ if necessary,
+take $\eps_T=\eps_{H_i}=+1$. The pair equations give the following
+two possibilities, up to names.
+\[
+\begin{array}{c|cc}
+ & x\text{ a majority} & x\text{ a minority}\\ \hline
+ T &(i,j,x\mid a,b)&(i,j,a\mid x,b)\\
+ T'&(i,j,x\mid c,d)&(i,j,c\mid x,d)\\
+ H_i&(i,a,b\mid c,d)&(i,b,c\mid a,d)\\
+ H_j&(j,c,d\mid a,b)&(j,a,d\mid b,c)
+\end{array}
+\]
+The symmetric difference for $b$ on $T,H_i,H_j$ is $\{x,a\}$
+in the first column and $\{a,c\}$ in the second. The corresponding
+difference for $d$ on $T',H_i,H_j$ also has size two. Thus $b,d$
+have weight at least five. Assign $T$ to $b$ and $T'$ to $d$.
+The two rows $H_i,H_j$ require no units.
+
+\paragraph{Two labels of $X$, one of each sign.}
+Call the minority label $i$ and use \eqref{fb:pattern}. If the
+current row is $F$, then $a,b$ occur as majority labels on $F,H$
+with equal row signs. Apply the rule for two majority positions.
+
+Suppose it is $G$ and the other label of $X$ is $x$. If $F$ has
+type $(3,2)$, Lemma~\ref{fb:minor} gives $v=w$.
+The third row at $x$ is $J'=(x,a,b\mid c,d)$, with sign opposite
+to $H$. This follows from \eqref{fb:xor}, the common ridge with
+$H$, and the pair equations with $x$. At $c$ the partner sets on
+$G,H,J'$ have symmetric difference $\{d,w\}$, and likewise at
+$d$ the difference is $\{c,w\}$. Both weights are at least five,
+so use half a unit each.
+
+If instead $F$ has type $(4,1)$, choose names so that $w=a$.
+The partner sets at $a$ on $F,G,H$ have empty symmetric difference.
+At weight three $a$ would have the support of $i$, so $\sigma_a>0$.
+The empty difference rules out weight four. This label can
+absorb the entire unit since
+$F,H$ require no assignments to labels. Indeed $F$ has type
+$(4,1)$. On $H$ only $b$ could join $i$ in $X$, since $c,d$ are
+outside $X$ on $G$. If $b\in X$, the pair $i,b$ already meets
+on $F$.
+
+There remains $G$ with the other label of $X$ equal to $c$ or
+$d$, say $c$. Again write $w=a$. At $a$ on $F,G,H$ the symmetric
+difference is empty or $\{v\}$, so $a$ cannot have weight four.
+At weight three it shares the support of $i$. For $c$ the
+remaining letter-$1$ row $J'$ has partner set $\{x,b,d\}$, the
+symmetric difference of its partner sets on $G,H$. This row differs
+from $F$, since otherwise $c,i$ would have the same support.
+
+The three partner sets of $x$ on $F,G,J'$ have symmetric difference
+of size at most two. In fact their fixed parts are
+$\{i,a,b\}$, $\{c,d,i,a\}$ and $\{c,b,d\}$, whose symmetric
+difference is empty. The only possible additions are the other
+minority position in either of $F,J'$ when it has type $(3,2)$.
+Thus $x$ cannot have weight four. At weight three it has no
+weight-three partner of the same support. Every other label in
+$G$ also occurs in $H$, which is outside the three rows of $x$.
+Since $x\notin X$, it must in that case have $a_x>0$. We can
+therefore split the unit between $x$ and $a$.
+
+\paragraph{Two labels of $X$, both minority.}
+If the current row is $F$ in \eqref{fb:pattern} for either of
+them, the rule for two majority positions again applies. Suppose
+both $i,j$ take the current row $T$ as their row $G$. Set
+$\eps_T=-1$. Their respective rows $F_i,H_i,F_j,H_j$ have positive
+signs. The rows $H_i,H_j$ differ, since otherwise $i,j$ would be
+marked there, unmarked on $T$, and forced to share a third row.
+
+If the common partner of the two letter-$1$ rows is the same for
+$i$ and $j$, the two remaining majority labels of $T$ are minority
+labels on both $H_i,H_j$. Each needs two more letter-$1$
+occurrences with negative sign, so both have weight at least five
+and split the unit.
+
+Otherwise denote the two common partners by $x,y$ and the remaining
+majority label by $h$. We have
+\[
+ T=(x,y,h\mid i,j),\quad H_i=(i,a,b\mid y,h),\quad
+ H_j=(j,c,d\mid x,h).
+\]
+The row $F_i$ is $(x,a,b\mid i,r)$ or $(i,x,a,b\mid *)$.
+The corresponding choices for $F_j$ are $(y,c,d\mid j,s)$
+and $(j,y,c,d\mid *)$. The two sets $\{a,b\}$ and $\{c,d\}$ may
+intersect. Each is disjoint from $\{x,y,h\}$.
+
+As above $w_h\ge5$. At weight at least six $h$ can absorb the
+unit. The label $x$ has weight at least four. Indeed it is a
+majority in $T$ and a minority in $H_j$. If $F_i$ has type $(4,1)$,
+then $x$ already has two positive letter-$1$ occurrences, forcing
+weight at least five. Otherwise exactly one of its three displayed
+occurrences has letter $1$, so another is necessary. The same
+argument applies to $y$. If either has weight at least five it can
+share the unit with $h$.
+
+We finish by excluding $w_h=5$ and $w_x=w_y=4$. Both $F_i,F_j$
+now have type $(3,2)$. The remaining occurrence of each of $x,y$
+and the two remaining occurrences of $h$ must be negative
+letter-$1$ entries. In particular $r\notin\{y,h\}$ and
+$s\notin\{x,h\}$. The partners in the fourth row of $x$ form the
+set
+\[
+ R_x(T)\triangle R_x(F_i)\triangle R_x(H_j)
+       =\{y,h\}\triangle\{a,b\}\triangle\{c,d\}\triangle\{r\}.
+\]
+It contains $y,h$. The fourth row of $y$ likewise has $x,h$ as
+partners. These fourth rows coincide, since apart from $T$ none
+of the three displayed occurrences of either $x$ or $y$ contains
+both the other label and $h$. The two letter-$1$ positions are
+marked with one another. Thus the row has type $(4,1)$ and reads
+$(x,y,h,z\mid *)$, where
+\[
+               \{z\}=\{a,b\}\triangle\{c,d\}\triangle\{r\}.
+\]
+The symmetric difference of the partner sets of $h$ on
+$T,H_i,H_j$ and this last row is then
+$\{a,b\}\triangle\{c,d\}\triangle\{z\}=\{r\}$.
+Its fifth row cannot have a singleton partner set. This proves
+the last exclusion and completes the assignment in
+\eqref{fb:rowineq}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:fiveupper}]
+The difference $3\ell-u=\sum_T(d(T)-1)$ is at most the left side of
+\eqref{fb:rowineq}. Multiply \eqref{fb:sum} by three and apply
+Lemmas~\ref{fb:rowcharge} and~\ref{fb:budget} in the form
+\eqref{fb:tcharge}. We obtain
+\[
+ \begin{aligned}
+ 12m&\le16u+6(A_\Sigma+t_3)+4t_4+6b\\
+    &\le16u+24q+6b .
+ \end{aligned}
+\]
+For odd $m$, Lemma~\ref{fb:groups} bounds the last line by
+$16u+32q=16D$. For all $m$ it is at most $16u+36q=16D+4q$.
+Since $q<3m/8$ was assumed, to prove the second assertion we may
+further restrict to $q<m/3$. This gives $12m<16D+4m/3$ and
+hence $3D>2m$. For $q>m/3$ the conclusion follows at once
+from $D\ge2q$. At $q=m/3$ equality would require $u=0$. Then
+the entire facet adjacency graph is bipartite and propagation of
+five colors on the boundary sphere gives a proper coloring.
+Deleting one endpoint of each missing edge leaves a clique on
+at least $m-q>5$ vertices, a contradiction.
+
+Finally $D$ is even by Lemma~\ref{lem:color} and the definition of
+$U$. Thus for odd $m$ we have $D\ge2\lceil3m/8\rceil$, and for
+all $m$ we have $D\ge2\lceil(m+1)/3\rceil$. Substituting $m=n+5$
+proves both claims.
+\end{proof}
+
+For example, the analytic bound gives $N\le120$ at ten columns
+and $N\le168$ at twelve columns. Subtracting the artificial pair
+gives the respective bounds $119$ and $167$ for real equilibria.
+The additional argument in Appendices~\ref{ten:entry}--\ref{ten:positive}
+improves the first of these to 117.
+
+\section{A finite refinement for eight columns}
+\label{fb:eightsec}
+
+The record has only one row per omitted facet. Close to the upper
+bound its size can be small enough for exhaustive generation, even
+when the set of possible polytopes is large. The geometric
+information used after generation is essential. A table satisfying
+the signed equations need not be the record of any game.
+
+\begin{theorem}[Computer-assisted]\label{thm:eight}
+The maximum number of real equilibria with five rows and eight
+columns satisfies
+\[
+                              71\le M(5,8)\le77 .
+\]
+\end{theorem}
+
+Here $m=13$ and $U=90$. The lower bound is
+Theorem~\ref{thm:seven}. Theorem~\ref{thm:fiveupper} gives
+$D\ge10$, so it suffices to rule out $D=10$. If $K$ has fewer
+than thirteen vertices its facet count is at most $72$. With all
+labels present, $u=10-2q$ and $q\le5$. When $q\ge4$, every vertex
+figure has at most two effective exceptions and is four-colorable.
+In the link of any vertex of a triangle of $K$, the remaining edge
+has an even link circle, since its other two colors alternate.
+Thus every triangle of $K$ has even link length. Propagating
+colors across ridges on the four-sphere now gives five colors on
+the whole graph. This contradicts the clique of size at least
+$13-q\ge8$. We have reduced the calculation to $0\le q\le3$.
+
+\subsection{The finite record calculation}
+\label{fb:eightcalc}
+
+Let $z$ count labels of weight less than three. Partition
+\emph{all} columns of weight three by their effective support, and
+let $r$ be the sum of class size minus one per class. The classes
+here may include labels with positive restoration counts. The
+necessary bound used in the search is
+\begin{equation}\label{fb:zr}
+                           z+r\le4q .
+\end{equation}
+Every label counted by $z$ contributes at least one to $A_\Sigma$.
+In a weight-three class of size $h$, those with $a_i>0$ each
+contribute at least one there. If $k>0$ of the class have $a_i=0$,
+their clique contributes $k-1$ to the cover bound. These
+contributions total at least $h-1$. This proves \eqref{fb:zr}
+by Lemma~\ref{fb:budget}. Keeping the actual minimum contributions
+of the low weights gives the stronger inequality
+\begin{equation}\label{fb:strongzr}
+                     2z-b+r\le4q ,
+\end{equation}
+because precisely $b$ of those labels restore only one edge.
+
+\begin{lemma}[Finite record calculation]\label{fb:eightdata}
+For the thirteen-column tables satisfying the tests below, the
+following conclusions hold.
+\begin{enumerate}
+\item If $q=0$, some two columns are identical.
+\item If $q=1$, then $z\ge2$.
+\item If $q=2$, then $z\ge5$. When $z=5$ and $r=0$, among the
+eight columns of weight at least three there is exactly one pair
+with disjoint effective supports.
+\item If $q=3$, then $2z+r\ge16$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}[Verification and coverage]
+For each $u=10-2q$ take every even $p$ from zero to $u$. Prescribe
+the four blocks of rows by type and majority sign, using equal
+numbers of signs in each type. A row of type $(4,1)$ needs four
+letters $1$. A row of type $(3,2)$ needs two letters $1$ and three
+letters $2$. A zero on a row of type $(4,1)$ does not specify
+which label is the minority. All tests of row intersection use
+only effective positions.
+
+Generate every single column satisfying the letter-$1$ balance,
+excluding weight one and excluding weight two unless both letters
+are $1$. For $q=0$ all weights are at least three by
+\eqref{fb:zr}. A single weight is then at most $5u-p-36$, since
+twelve further columns must still be provided. Generate columns
+in nondecreasing weight, with a fixed lexicographic order for equal
+weights. Apply the following tests on adding a column.
+\begin{enumerate}
+\item Check the pair equations in Lemma~\ref{fb:balances} with
+all earlier columns. Subtract the used letters from the row
+requirements. Reject negative remainders or any row requiring
+more positions than there are columns left.
+\item A fifth common effective label on two rows is impossible.
+At their fourth common label the signs of the two remaining
+positions must be opposite. On type $(4,1)$ the remaining
+position is the minority. On type $(3,2)$ it is a majority
+precisely when both minority positions are already shared.
+Also reject four common positions on any three rows.
+\item Check \eqref{fb:zr} on the prefix. Increase $z$ for a weight
+below three and increase $r$ at a weight-three column precisely
+when its support has already occurred. Neither number can decrease.
+\end{enumerate}
+Among rows of the same type and sign we require the same
+lexicographic ordering on their prefixes as the one used among
+columns of the same weight. Every relabeling class is represented.
+Indeed, with the weights in order, concatenate the columns and
+minimize the resulting word over allowed row and column permutations.
+A pair of rows out of order within a block could be exchanged to
+make the first differing letter smaller. The same reasoning works
+for a reversed order by maximizing.
+
+For clarity about the implementation, the pool of possible later
+columns may keep the current column itself whenever repetition is
+allowed. A row that needs one entry in every remaining column must
+be hit by each. If a needed letter occurs in no remaining candidate
+for that row, the prefix fails. For $L$ columns still to be filled,
+remaining weight $T$, and current minimum weight $w$, one needs
+$Lw\le T$ and no next column can exceed $T-(L-1)w$. The Python
+implementation also uses the remaining budget in \eqref{fb:zr}
+to bound the number of later weights below three. These tests
+discard no completion. At length thirteen the capacities must be
+exhausted and the four assertions can be checked directly.
+
+The C++ implementation is in \file{search/eight/defect.cpp}.
+The independent implementation in
+\file{audit/adversarial/defect_all.py} changes the symbol order
+and the order of columns within each weight. The counts are
+\[
+\begin{array}{c@{\quad}c@{\quad}r@{\quad}r@{\quad}r}
+\toprule
+q&u&\text{C++ tables}&\text{Python tables}&\text{signed classes}\\
+\midrule
+0&10&4&4&2\\
+1&8&3\,226&2\,145&931\\
+2&6&130&130&106\\
+3&4&6&6&6\\
+\bottomrule
+\end{array}
+\]
+Prefix ordering need not give a unique representative. For the
+last column the comparison permutes labels and rows within each
+fixed type and sign, without identifying a simultaneous sign
+reversal. It checks equality of complete reordered matrices.
+The two sets of classes agree, and the conclusions hold for every
+table before this final comparison.
+
+For the first assertion one can inspect the entire surviving
+output in the C++ order. All four entries have $p=2$. Numbering
+columns from zero, columns $7,8$ coincide on the first two tables,
+and $6,7$ coincide on the last two. For the other assertions the
+tests require only the support sizes, multiplicities of three-row
+supports, and intersections of pairs of supports.
+
+The command \file{python -B Verify8.py} regenerates the Python
+tables and compares them with \file{search/eight/defect-all.txt}.
+The option \file{--cpp} also compiles and reruns the C++ search.
+Run with assertions enabled. A timeout or an interrupted enumeration
+does not certify the table.
+\end{proof}
+
+\subsection{The two missing edges}
+\label{fb:twoedges}
+
+Only one entry of the finite calculation needs more than the
+equal-column and counting bounds. We give the geometric argument
+separately.
+
+\begin{lemma}\label{fb:two}
+Suppose $m=13$ and the missing edges are $e,f$. Suppose exactly
+five vertices have weight below three. Of these, three vertices
+forming a set $T$ each restore both edges, and $j\in B_e$,
+$k\in B_f$ are the other two. If among the remaining eight
+labels at most one pair has disjoint effective supports, these
+data are impossible.
+\end{lemma}
+
+\begin{proof}
+Neither missing edge meets $T$. Its two endpoints cannot occur
+together on a facet. If both missing edges were among the remaining
+eight vertices, there would be at least two pairs of disjoint
+supports. Thus, interchanging the edges if necessary, $j\in f$.
+
+The forced-face argument of Lemma~\ref{fb:common} gives $T$ as a
+triangle of both $S_j$ and $S_k$. In the link circle of $T$ in $K$,
+the two neighbors of $j$ are the endpoints of $e$ by
+\eqref{fb:suspension}, and the two neighbors of $k$ are the
+endpoints of $f$. Since $j\in f$, also $k\in e$. Write
+$e=kx$ and $f=jy$. Here $x\ne y$, as $j$ is adjacent to both
+endpoints of $e$. Consequently
+\[
+                       S_j=\lk_K(jk)=S_k
+\]
+has the nine vertices other than $j,k,x,y$.
+
+Choose one of the six vertices $v$ of this sphere outside $T$.
+For each $i\in T$ the edge $iv$ is present, so some visible
+simplex at $i$ contains $v$. Since $w_i<3$, the link of $i$ is
+four-colorable. This simplex must use a restored edge. Thus
+$K_{-i}$ has a triangle $e\cup\{v\}$ or $f\cup\{v\}$. For two
+members $i,i'$ of $T$ we can choose the same edge, say $e$.
+
+In the fixed figure $K_v$, the three labels $j,i,i'$ all restore
+$e$. For $i,i'$ this follows from the restored triangles, and
+for $j$ it follows from $v\in S_j$. The forward passage to the
+figure in Lemma~\ref{fb:common} allows $i,i'$ to restore more
+than one edge. Apply Lemma~\ref{lem:restore} there, deleting $j$,
+to get the face $e\cup\{i,i'\}$. Only the passage back at $j$
+requires that no new neighbors of $v$ be introduced, and $j$
+restores just $e$. Thus $ii'v$ is a triangle of $S_j$. If the
+common choice was $f$, the same argument gives a triangle in
+$S_k=S_j$. Each edge of $T$ has only one other incident triangle
+in this sphere. There is room for at most three different $v$,
+whereas all six were available.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:eight}]
+For $q=0$, Lemma~\ref{fb:eightdata} contradicts
+Lemma~\ref{fb:twins}. For $1\le q\le3$ we have $b\le q$ by
+Lemma~\ref{fb:groups}, so \eqref{fb:strongzr} implies
+$2z+r\le5q$. This excludes $q=3$. For $q=1$ every label of
+weight below three has to restore the unique missing edge, so
+$z=b\le1$, also impossible.
+
+For $q=2$, the inequalities force $z=5$, $r=0$ and $b=2$.
+There is one label in each of $B_e,B_f$. The other three
+low-weight labels must each restore both edges. The disjoint
+support count from Lemma~\ref{fb:eightdata} is precisely the
+hypothesis of Lemma~\ref{fb:two}. This last contradiction excludes
+$D=10$. By parity $D\ge12$, whence $N\le78$ and $M(5,8)\le77$.
+\end{proof}
+
+\section{Twelve columns and an independent check by short prefixes}
+\label{fb:twelvesec}
+
+\begin{theorem}\label{thm:twelve}
+For nondegenerate games with five rows and twelve columns,
+\[
+                         159\le M(5,12)\le167.
+\]
+\end{theorem}
+
+\begin{proof}
+Theorem~\ref{thm:seven} gives the lower bound. With $m=17$ and
+$U=182$, Theorem~\ref{thm:fiveupper} gives $D\ge14$ and hence
+$N\le168$.
+\end{proof}
+
+There is a second way to exclude $D=12$ that bypasses the
+assignment in Lemma~\ref{fb:rowcharge}. We give it to separate
+the local combinatorics of low weights from the more detailed
+count of their partners. For $D\le12$ all labels must be vertices
+and $q\le6<3m/8$. The preliminary count
+\eqref{fb:firstestimate} gives
+\[
+             17D\ge12m+p+10q-6b\ge12m+p+2q .
+\]
+Here the second inequality uses Lemma~\ref{fb:groups}. Thus the
+only remaining case has $D=12$, $q=0$ and $p=0$. The following
+short computation covers this case and, independently of the
+last display, all records with $D=12$ and $q\le1$.
+
+For $q=0$ each column has weight at least three and no two
+weight-three supports can coincide. Therefore $60-p\ge51$ and
+$p\le8$. For $q=1$ the low-weight labels all belong to the only
+group $B_e$, so at most one exists. Since $50-p<51$, exactly
+one exists and has weight zero or two. The other sixteen columns
+require $50-p\ge48$, hence $p\le2$. We allow repeated
+weight-three supports in this second branch.
+
+Enumerate only the prefix consisting of columns of weight at most
+three. As in Section~\ref{fb:eightcalc}, order by increasing weight
+and then lexicographically, breaking row symmetries by the same
+ordering on row prefixes. This time we use only row capacities,
+the single-column and pair equations, and the preceding low-weight
+conditions. Neither the sign test across a ridge nor the restriction
+on three rows sharing a ridge is needed. If $L$ columns and total
+weight $T$ remain, the small-column prefix can end here only when
+$T\ge4L$. Test every such stopping point, and still try all longer
+prefixes.
+
+At every possible stopping point the program verifies $L>0$ and
+$4\le T-4(L-1)\le8-p$. Every remaining column has weight from
+four through $T-4(L-1)$. Form all single columns in this range
+that satisfy the signed equations against every prefix column and
+use no exhausted entry of a row. For each outstanding letter
+require at least one such column that supplies it. This test
+allows the prospective columns to be mutually incompatible. Even
+with this relaxation no prefix survives.
+\[
+\begin{array}{c@{\quad}c@{\quad}r@{\quad}r@{\quad}r}
+\toprule
+ q&p&\text{small column types}&\text{stopping points}&\text{survivors}\\
+\midrule
+ 0&0&580&18\,561&0\\
+ 0&2&420&1\,179&0\\
+ 0&4&296&8&0\\
+ 0&6&200&0&0\\
+ 0&8&124&0&0\\
+ 1&0&346&0&0\\
+ 1&2&242&0&0\\
+\bottomrule
+\end{array}
+\]
+For instance, the first row has $\binom{12}{3}=220$ columns using
+only the letter $2$ on their support. There are another
+$6\cdot6\cdot10=360$ with one positive and one negative letter-$1$
+position and a third position carrying $2$. The prefix lengths
+at the stopping points range from eight to twelve. The verification
+in \file{audit/adversarial/defect17.py} uses only the Python
+standard library. Run it with assertions enabled. The computation
+is an independent check of the indicated branches and is not
+required for Theorem~\ref{thm:twelve}.

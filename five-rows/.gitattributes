@@ -1,0 +1,2 @@
+# Preserve the exact bytes read by the manifest on every platform.
+* -text
